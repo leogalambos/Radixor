@@ -1,4 +1,4 @@
-# Why Radixor Is Different
+# Why Radixor is different
 
 Radixor is **dictionary-trained, not dictionary-bound**.
 
@@ -23,7 +23,7 @@ Radixor instead derives a transformation that can be represented conceptually as
 running -> <patch command> -> run
 ```
 
-Many word forms share the same transformation behaviour. Radixor organizes those
+Many word forms share the same transformation behavior. Radixor organizes those
 commands in a trie, reduces structurally equivalent regions, contracts uniform
 preferred-command subtrees, and freezes the result into an immutable compiled
 runtime structure.
@@ -31,18 +31,18 @@ runtime structure.
 The pipeline is therefore:
 
 ```mermaid
-flowchart TD
-    evidence[Lexical evidence]
-    transformations[Word-to-root transformations]
-    commands[Patch commands]
-    mutable[Mutable trie]
-    reduction[Subtree contraction and semantic reduction]
-    compiled[Compiled trie]
-    runtime[Runtime command selection and application]
+flowchart TB
+    accTitle: Radixor model preparation pipeline
+    accDescr: Lexical evidence becomes form-to-root transformations, stored patch commands, a mutable trie, a reduced trie, and an immutable compiled trie used for runtime command selection.
 
-    evidence --> transformations --> commands --> mutable
-    mutable --> reduction --> compiled --> runtime
+    EVIDENCE["Lexical evidence: grouped forms"] --> TRANSFORM["Form-to-root transformations"]
+    TRANSFORM --> COMMANDS["Patch commands: stored values, not final stems"]
+    COMMANDS --> MUTABLE["Mutable trie: ranked construction evidence"]
+    MUTABLE --> REDUCED["Reduced trie: equivalent behavior"]
+    REDUCED --> COMPILED["Compiled trie: immutable runtime structure"]
 ```
+
+In words: preparation derives patch commands from lexical form-to-root evidence, ranks them in a mutable trie, reduces equivalent structure, and freezes the result. Runtime selects a stored command and applies it to the original token; the trie does not store a closed table of final stems.
 
 The dictionary is important because it supplies the linguistic evidence. It does
 **not** define a closed runtime vocabulary.
@@ -126,7 +126,7 @@ object rather than interpreting the serialized text repeatedly.
 
 ## What happens to an unseen word?
 
-The compiled trie selects transformation behaviour rather than storing a full
+The compiled trie selects transformation behavior rather than storing a full
 lemma string for every possible input.
 
 Uniform subtrees can be contracted into accepting leaves. When lookup reaches an
@@ -140,8 +140,9 @@ stem. No practical stemmer can make that guarantee. The important property is
 that Radixor is **not limited to exact dictionary membership**.
 
 The measured boundary is published rather than implied: the independent
-[20-language dictionary-family experiment](benchmarks/generalization.md) evaluates five frozen
-splits at every 10% knowledge step, while the
+[143-language dictionary-family report](benchmarks/generalization.md) preserves the frozen
+20-language campaign and its separately measured 123-language continuation. Both use five
+predeclared splits at every 10% knowledge step, while the
 [edit-cost experiment](benchmarks/edit-cost-sensitivity.md) tests how relative command costs and
 trie structure interact with that transfer. Because the results differ by dictionary, every
 [language page](benchmarks/languages/index.md) contains its own evidence and bounded conclusions.
@@ -155,7 +156,7 @@ to return*.
 
 That gives the runtime model several useful properties:
 
-- repeated transformation behaviour can be shared;
+- repeated transformation behavior can be shared;
 - trie paths share structural information between related inputs;
 - equivalent subtrees can be reduced;
 - the final command is applied directly to the original token;
@@ -171,7 +172,7 @@ flat dictionary or a handwritten suffix list.
 The trie is not just a storage container around a dictionary.
 
 It is the structure that makes the learned transformations reusable. Shared
-paths represent shared input structure; reduction merges equivalent behaviour;
+paths represent shared input structure; reduction merges equivalent behavior;
 uniform-subtree contraction can terminate preferred-result lookup early.
 
 This is also why the source dictionary may be very large while the deployed
@@ -185,7 +186,7 @@ A closed dictionary lemmatizer primarily asks whether the current surface form
 exists in a lexicon or automaton and, if it does, returns stored analyses.
 
 Radixor uses lexical resources differently: it **compiles transformation
-behaviour from them**.
+behavior from them**.
 
 ### It is not another fixed suffix-rule stemmer
 
@@ -193,8 +194,8 @@ Porter- and Snowball-family stemmers encode explicit rules for a language.
 Those systems can generalize because the rules apply to unseen text, but the
 rules themselves are fixed algorithmic knowledge.
 
-Radixor learns its transformation behaviour from language data and then compiles
-that behaviour into its runtime trie.
+Radixor learns its transformation behavior from language data and then compiles
+that behavior into its runtime trie.
 
 ### It is not a full morphological analyzer
 
@@ -202,7 +203,7 @@ A full analyzer may return lemmas, parts of speech, grammatical tags, and
 multiple analyses. That is valuable when applications need morphological
 interpretation.
 
-Radixor has a narrower search-oriented objective: produce compact, high-quality
+Radixor has a narrower search-oriented objective: produce compact,
 term conflation with predictable runtime cost. It can preserve multiple stemming
 candidates, but it does not attempt to become a general-purpose morphological
 analysis framework.
@@ -237,7 +238,7 @@ for current software:
 - binary persistence;
 - independent language-model versioning and integrity verification;
 - reopening and extending compiled structures;
-- a flagship Java runtime plus native Python and Python-C runtimes;
+- a complete Java reference runtime plus native Python and Python-C runtimes;
 - reproducible quality and performance benchmark infrastructure.
 
 For the historical lineage and how Stempel, Morfologik, Snowball, and other

@@ -29,17 +29,17 @@ Choose `radixor` when:
 - large batches are the primary workload—its strongest throughput comes from
   amortizing the Python/native boundary with batch calls;
 - Python must compile a text dictionary into a compiled Radixor model;
-- you want the Python implementation that will progressively receive the
-  broader Java feature set.
+- the application needs the broader PyO3 API described in
+  [Python usage and API](../python/usage.md).
 
-Choose Java for the flagship API, including reopening and extending compiled
+Choose Java for the complete reference API, including reopening and extending compiled
 tries, selectable reduction modes and the complete model toolchain. This is a
 capability distinction, not a model-quality distinction.
 
 ## Documentation
 
-- [Python-C Quick Start](quick-start.md)
-- [Python-C Installation and Builds](installation.md)
-- [Python-C Usage and API](usage.md)
+- [Python-C quick start](quick-start.md)
+- [Python-C installation and builds](installation.md)
+- [Python-C usage and API](usage.md)
 - [Shared Python Performance](../python/performance.md)
 - [Shared Data Formats](../data-formats.md)

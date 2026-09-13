@@ -1,4 +1,4 @@
-# Extending and Persisting Compiled Tries
+# Extending and persisting compiled tries
 
 This document explains how compiled Radixor tries can be reopened, extended
 with domain vocabulary, rebuilt, and stored for deployment. The Java API is

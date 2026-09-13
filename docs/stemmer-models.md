@@ -1,6 +1,11 @@
-# Stemmer Models
+# Stemmer models
 
-This page defines the model artifact and its maintenance lifecycle. Application developers should begin with [Model Selection and Loading](model-selection-and-loading.md); the generated [model catalog](stemmer-model-catalog.md) is the detailed inventory.
+This page defines model artifact identity, packaging, compatibility axes, and
+maintenance lifecycle. Application developers should begin with [Model
+Selection and Loading](model-selection-and-loading.md). Choose an alias or
+default in [Built-in Languages](built-in-languages.md), inspect exact published
+provenance in the generated [model catalog](stemmer-model-catalog.md), and use
+[Dictionary Format](dictionary-format.md) only when authoring source data.
 
 ## Terminology
 

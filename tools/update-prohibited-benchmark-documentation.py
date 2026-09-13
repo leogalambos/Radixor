@@ -486,7 +486,7 @@ def render_page(model: Model, quarantine: tuple[str, str], corpus_rows: list[dic
             f"{float(snowball_speed['Score Error (99.9%)']) / 1_000_000:.3f} | "
             f"{float(snowball_speed['Score']) / timing:.1f} |"
         )
-    return f"""# {model.name} Stemmer Benchmarks {rating(model.stars, model.forms)}
+    return f"""# {model.name} stemmer benchmarks {rating(model.stars, model.forms)}
 
 !!! warning "Benchmark-only dictionary — not distributed"
     `{model.model_id}` is privately retained for reproducible measurement only. Radixor does not distribute, install, publish, register, or support this dictionary because file-applicable redistribution rights are unresolved. It has no Maven coordinates, BOM/catalog entry, standard-package membership, or Python package.
@@ -499,25 +499,25 @@ Dictionary size: {rating(model.stars, model.forms)}. The exact count is **{model
 
 The corpus, quality, generalization, and speed evidence below belongs to the private `{date}` Radixor/Java `{release}` documentation snapshot. It is never placed on a production or release classpath.
 
-## Dictionary Corpus
+## Dictionary corpus
 
 | Model ID | Private version | Language | Dictionary rows | Distinct usable forms | Complete tokens | Already-root | Changed | Timing workload | Timing tokens |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- | ---: |
 | `{model.model_id}` | `{model.version}` | `{model.language}` | {model.rows:,} | {model.forms:,} | {int(corpus['Total tokens']):,} | {int(corpus['Already-root tokens']):,} | {int(corpus['Changed tokens']):,} | {corpus['Speed timing workload']} | {timing:,} |
 
-## Radixor Patch Command Distribution
+## Radixor patch-command distribution
 
 | Command class | Complete-corpus forms |
 | --- | ---: |
 {commands}
 
-## Exact-root Accuracy
+## Exact-root accuracy
 
 | Stemmer | All exact | Changed exact | Root preserved |
 | --- | ---: | ---: | ---: |
 {chr(10).join(accuracy_lines)}
 
-## Pairwise Linguistic Quality
+## Pairwise linguistic quality
 
 OI and UI report over-stemming and under-stemming with raw numerators and denominators. A zero denominator is `n/a`.
 
@@ -525,13 +525,15 @@ OI and UI report over-stemming and under-stemming with raw numerators and denomi
 | --- | --- | ---: | ---: | ---: | ---: |
 {chr(10).join(quality_lines)}
 
-## Dictionary-family Generalization
+## Dictionary-family generalization
 
 This frozen five-seed curve measures transfer to withheld lexical families; it does not establish redistribution or support status.
 
 {render_generalization(generalization)}
 
-## Speed
+<span id="speed"></span>
+
+## Runtime timing
 
 JMH average time uses 3 one-second warmup iterations, 5 one-second measurement iterations, 3 independent forks, and 1 thread.
 
@@ -616,17 +618,11 @@ def update_indexes(docs: Path, models: list[Model], publication: Publication) ->
 
     navigation = docs.parent / "mkdocs.yml"
     text = navigation.read_text(encoding="utf-8")
-    nav_lines = ["        - Benchmark-only prohibited models:"]
-    nav_lines.extend(
-        f"           - {model.name}: benchmarks/languages/{model.page}"
-        for model in sorted(models, key=lambda item: (item.name.casefold(), item.model_id))
-    )
-    nav_block = "\n".join(nav_lines) + "\n"
-    marker = "     - Methods and Reproduction:\n"
-    text = re.sub(r"        - Benchmark-only prohibited models:\n(?:           - .*\n)+", "", text)
-    if marker not in text:
-        raise ValueError("MkDocs language navigation marker is missing")
-    publication.write(navigation, text.replace(marker, nav_block + marker, 1))
+    if text.count("      - Language explorer: benchmarks/languages/index.md") != 1:
+        raise ValueError("MkDocs navigation must contain exactly one language catalog entry")
+    if re.search(r"^\s*-\s+[^:]+:\s+benchmarks/languages/(?!index\.md)[^\s]+\.md$", text, re.MULTILINE):
+        raise ValueError("Benchmark-only language pages must not be added to global navigation")
+    publication.write(navigation, text)
 
 
 def update_active_ratings(docs: Path, active_sizes: dict[str, int], stars: dict[str, int],

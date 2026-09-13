@@ -112,19 +112,22 @@ final class StemmingQualityDocumentationPublisherTest {
     void activeSnapshotPreservesLegacyRowsAndRendersZeroDenominators() throws IOException {
         final Path documentationRoot = Path.of("docs");
         final Path archive = documentationRoot.resolve("benchmarks/data/stemming-quality.csv");
-        final Path active = documentationRoot.resolve("benchmarks/data/stemming-quality-2026-09-11.csv");
+        final Path active = documentationRoot.resolve("benchmarks/data/stemming-quality-2026-09-13.csv");
         final Path overview = documentationRoot.resolve("benchmarks/index.md");
-        final Set<String> activeRows = new HashSet<>(Files.readAllLines(active, StandardCharsets.UTF_8));
+        final Path appendix = documentationRoot.resolve("benchmarks/reference/quality-results.md");
+        final Set<String> activeRows = new HashSet<>(Files.readAllLines(active, StandardCharsets.UTF_8)
+                .stream().map(row -> row.replace("\"", "")).toList());
         final List<String> archiveRows = Files.readAllLines(archive, StandardCharsets.UTF_8);
         final String originalOverview = Files.readString(overview, StandardCharsets.UTF_8);
 
-        assertTrue(activeRows.containsAll(archiveRows.subList(1, archiveRows.size())));
+        assertTrue(activeRows.containsAll(archiveRows.subList(1, archiveRows.size())
+                .stream().map(row -> row.replace("\"", "")).toList()));
         assertDoesNotThrow(() -> StemmingQualityDocumentationPublisher.publish(
-                active, documentationRoot, false, "stemming-quality-2026-09-11.csv"));
+                active, documentationRoot, false, "stemming-quality-2026-09-13.csv"));
         assertTrue(originalOverview.contains(
                 "<!-- STEMMING-QUALITY-OVERVIEW:END -->\n\n## Java Radixor and Snowball runtime comparison"));
         assertDoesNotThrow(() -> StemmingQualityDocumentationPublisher.publish(
-                active, documentationRoot, false, "stemming-quality-2026-09-11.csv"));
+                active, documentationRoot, false, "stemming-quality-2026-09-13.csv"));
         assertEquals(originalOverview, Files.readString(overview, StandardCharsets.UTF_8));
 
         final String manx = Files.readString(
@@ -132,6 +135,57 @@ final class StemmingQualityDocumentationPublisherTest {
         assertTrue(manx.contains("balanced-accuracy ranking is **n/a**"));
         assertTrue(manx.contains("|0 / 0|"));
         assertTrue(manx.contains("|n/a|Radixor|n/a|"));
+
+        final String afrikaans = Files.readString(
+                documentationRoot.resolve("benchmarks/languages/af-za.md"), StandardCharsets.UTF_8);
+        assertTrue(afrikaans.contains("No same-language comparative ranking is available"));
+        assertTrue(afrikaans.contains("#### `PRIMARY_OUTPUT` result (no same-language comparator)"));
+        assertTrue(afrikaans.contains("|n/a|Radixor|"));
+        assertTrue(!afrikaans.contains("among 1 deterministic stemmers"));
+        assertTrue(afrikaans.contains("id=\"output-policies-and-metric-definitions\""));
+
+        final String generatedOverview = Files.readString(overview, StandardCharsets.UTF_8);
+        assertTrue(generatedOverview.contains("66 language-mode matrices across 33 unique languages"));
+        assertTrue(generatedOverview.contains(
+                "Across the directly comparable cohort, Radixor achieved the highest balanced accuracy"));
+        assertTrue(!generatedOverview.contains("for every documented language"));
+        assertTrue(generatedOverview.contains("same-resource agreement, not independent external linguistic validity"));
+        assertTrue(generatedOverview.contains(
+                "216 additional matrices contain only Radixor and establish no comparative rank; 4 matrices have undefined balanced accuracy"));
+
+        final String generatedAppendix = Files.readString(appendix, StandardCharsets.UTF_8);
+        assertTrue(generatedAppendix.contains(
+                "for all 33 languages in both `ALL_WORDS` and `LOWERCASE_GROUPS_ONLY`"));
+        assertTrue(generatedAppendix.contains(
+                "first place in all 66 directly compared language-mode matrices"));
+        assertTrue(!generatedAppendix.contains("for every documented language"));
+        assertTrue(generatedAppendix.contains(
+                "[Machine-readable quality snapshot](../data/stemming-quality-2026-09-13.csv)"));
+        assertTrue(generatedAppendix.contains(
+                "[Linguistic quality methodology](linguistic-quality.md)"));
+        assertTrue(generatedAppendix.contains("|Afrikaans (`AF_ZA`)|ALL_WORDS|Radixor|0.982452|n/a|n/a|not compared|1|"));
+        final String matrix = generatedAppendix.substring(
+                generatedAppendix.indexOf("### Per-language result matrix"),
+                generatedAppendix.indexOf("### Secondary-metric trade-offs"));
+        assertEquals(286, matrix.lines().filter(line -> line.matches("\\|.*\\|[0-9]+\\|")).count());
+        assertTrue(!generatedOverview.contains("first place in all 282 evaluated language-mode matrices"));
+    }
+
+    /** Verifies generated count prose uses singular and plural noun forms. */
+    @Test
+    void formatsGeneratedCountsGrammatically() {
+        assertEquals("1 result row", StemmingQualityDocumentationPublisher.counted(
+                1, "result row", "result rows"));
+        assertEquals("2 result rows", StemmingQualityDocumentationPublisher.counted(
+                2, "result row", "result rows"));
+        assertEquals("1 evaluated stemmer", StemmingQualityDocumentationPublisher.counted(
+                1, "evaluated stemmer", "evaluated stemmers"));
+        assertEquals("2 evaluated stemmers", StemmingQualityDocumentationPublisher.counted(
+                2, "evaluated stemmer", "evaluated stemmers"));
+        assertEquals("1 output policy", StemmingQualityDocumentationPublisher.counted(
+                1, "output policy", "output policies"));
+        assertEquals("2 output policies", StemmingQualityDocumentationPublisher.counted(
+                2, "output policy", "output policies"));
     }
 
     /** Returns the exact frozen default-language set. */

@@ -35,6 +35,7 @@
 from __future__ import annotations
 
 import importlib.util
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -82,6 +83,50 @@ class LanguagePageIndexTest(unittest.TestCase):
 
             with self.assertRaisesRegex(ValueError, "duplicate prohibited-model"):
                 MODULE.read_language_pages(path)
+
+
+class GeneralizationRenderingTest(unittest.TestCase):
+    """Keeps the summary concise and the generated appendix lossless."""
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        repository = Path(__file__).resolve().parents[2]
+        docs = repository / "docs"
+        data = docs / "benchmarks" / "data"
+        MODULE.LANGUAGES, MODULE.LANGUAGE_PAGES = MODULE.read_language_pages(
+            docs / "benchmarks" / "languages" / "index.md"
+        )
+        cls.rows = MODULE.read_and_validate(
+            data / "dictionary-generalization-2026-09-11.csv",
+            data / "java-benchmark-corpora-2026-09-11.csv",
+        )
+        cls.appendix = MODULE.render(
+            cls.rows,
+            "0" * 64,
+            "dictionary-generalization-2026-09-11.csv",
+        )
+        cls.summary = MODULE.render_summary(
+            cls.rows,
+            "0" * 64,
+            "dictionary-generalization-2026-09-11.csv",
+        )
+
+    def test_summary_keeps_macro_and_outlier_findings_without_language_tables(self) -> None:
+        self.assertIn("## All-language summary", self.summary)
+        self.assertIn("The language range is material", self.summary)
+        self.assertNotIn("## Per-language curves", self.summary)
+        self.assertIn("143 languages × 10 training levels", self.summary)
+
+    def test_appendix_has_all_143_by_10_aggregate_rows(self) -> None:
+        language_curves = self.appendix.split("## Per-language curves", maxsplit=1)[1]
+        language_curves = language_curves.split("## Provenance", maxsplit=1)[0]
+        aggregate_rows = [
+            line for line in language_curves.splitlines()
+            if re.match(r"^\| (?:100|90|80|70|60|50|40|30|20|10)% \|", line)
+        ]
+        self.assertEqual(1_430, len(aggregate_rows))
+        self.assertEqual(143, self.appendix.count('<details markdown="block">'))
+        self.assertEqual(143, language_curves.count("| 100% |"))
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-# Java Quick Start
+# Java quick start
 
 This guide introduces the fastest practical path to using **Radixor in Java**.
 Python users have an equivalent application-oriented path in the

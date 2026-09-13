@@ -1,4 +1,9 @@
-# Built-in Languages and Default Models
+# Built-in languages and default models
+
+Use this page to choose a language alias, Java enum, default model ID, and
+aggregate package. The exhaustive artifact provenance and checksums live in the
+[generated model catalog](stemmer-model-catalog.md); executable loading examples
+live in [Model Selection and Loading](model-selection-and-loading.md).
 
 “Registered language” means that the repository maintains a dictionary and a
 stable Java runtime mapping for that language. Packaging differs by runtime:

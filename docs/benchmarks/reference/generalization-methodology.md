@@ -1,4 +1,4 @@
-# Generalization Methodology
+# Generalization methodology
 
 The dictionary-family generalization experiment asks a deliberately narrower
 question than the competitor benchmarks: how accurately does the production
@@ -9,7 +9,7 @@ It does not compare competitors. Other stemmers were not trained from the
 Radixor dictionaries and do not expose a commensurate training-coverage control.
 Their quality and runtime remain in the [language benchmark matrix](../languages/index.md).
 
-## Frozen Split Protocol
+## Frozen split protocol
 
 The publication uses protocol `radixor-generalization-v1`:
 
@@ -39,7 +39,7 @@ sensitivity to the selected families; it is not timing uncertainty or a
 statistical confidence interval. Five splits are especially important for small
 resources such as Persian (69 rows) and Yiddish (802 rows).
 
-## Evaluation Scopes
+## Evaluation scopes
 
 Three raw scopes are retained:
 
@@ -73,7 +73,7 @@ summary first takes the median across five splits for each language, then the
 arithmetic mean across languages. This language-macro calculation prevents large
 English and Finnish dictionaries from dominating small resources.
 
-## Reproducibility and Validation
+## Reproducibility and validation
 
 Run:
 

@@ -1,4 +1,4 @@
-# Hungarian Stemmer Benchmarks <span class="dictionary-rating" role="img" aria-label="Relative dictionary size 5 of 5; 910,688 distinct usable word forms" title="Relative dictionary size 5 of 5; 910,688 distinct usable word forms">★★★★★</span>
+# Hungarian stemmer benchmarks <span class="dictionary-rating" role="img" aria-label="Relative dictionary size 5 of 5; 910,688 distinct usable word forms" title="Relative dictionary size 5 of 5; 910,688 distinct usable word forms">★★★★★</span>
 
 This page reports same-language stemming benchmarks for Hungarian. Accuracy is listed first because speed without root agreement is not enough to interpret stemmer quality.
 
@@ -15,13 +15,13 @@ All speed values are environment-specific and were measured on the hardware and 
 
 Runtime and exact-root agreement measure different properties. Light, minimal, possessive, and other rule-based filters intentionally have different transformation scopes, so a lower runtime can coexist with lower dictionary-root agreement. Read the speed and accuracy tables together. The Radixor rows in this refresh use the contracted compiled patch trie: compilation collapses uniform patch-command subtrees into accepting leaves, reducing hot lookup depth while preserving the preferred stemming result measured by the accuracy pass. The [EnglishRadixorDictionaryCoverageBenchmark](../reference/english-coverage.md) shows the resulting quality/speed envelope explicitly.
 
-## Dictionary Corpus
+## Dictionary corpus
 
 | Model ID | Model version | Language | Dictionary rows | Distinct usable forms | Complete quality tokens | Already-root tokens | Changed tokens | Timing workload | JMH timing tokens |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- | ---: |
 | `hu-hu-default` | `1.0.0` | `HU_HU` | 19,406 | 910,688 | 935,713 | 38,775 | 896,938 | changed tokens | 896,938 |
 
-## Radixor Patch Command Distribution
+## Radixor patch-command distribution
 
 Radixor stores the preferred transformation for each normalized dictionary word form as a compiled patch command. This distribution shows which runtime command class is selected by the trained trie for the complete default-model dictionary. The total number of preferred patch commands analyzed for this language is **935,713**.
 
@@ -55,7 +55,7 @@ Speed uses JMH average time, 3 warmup iterations, 5 measurement iterations, 3 in
 | Official Snowball direct (Java) | `snowballDirect[HUNGARIAN]` | 173.558 | 15.453 | 193.5 | 2.634 | Official Snowball generated Java stemmer; direct API. |
 | Lucene SnowballFilter | `luceneSnowballFilter[HUNGARIAN]` | 199.175 | 20.436 | 222.1 | 3.023 | Lucene TokenFilter path around Snowball; includes TokenStream overhead. |
 
-## Interpretation Notes
+## Interpretation notes
 
 - Radixor is a dictionary-trained patch-command stemmer. Its learned transformations can generalize beyond the word forms listed in the training resource.
 - Light, minimal, plural, and possessive filters are narrow baselines. They can be fast because they intentionally perform less linguistic work.
@@ -65,7 +65,7 @@ Speed uses JMH average time, 3 warmup iterations, 5 measurement iterations, 3 in
 
 <!-- DICTIONARY-GENERALIZATION:START -->
 
-## Dictionary-Family Generalization Conclusion
+## Dictionary-family generalization conclusion
 
 This is the language-specific conclusion from the independent `radixor-generalization-v1` baseline
 experiment. It is intentionally separate from the wider edit-cost protocol below; values from
@@ -98,7 +98,7 @@ also appeared in training. Parentheses show the observed split minimum–maximum
   does not estimate unrelated domains, misspellings, arbitrary compounds, or external corpora.
 
 The complete ten-level table and split ranges remain in the
-[independent generalization report](../generalization.md); raw counters and provenance are in
+[complete generalization appendix](../generalization-results.md); raw counters and provenance are in
 [active machine-readable snapshot](../data/dictionary-generalization-2026-09-11.csv). The
 [frozen methodology](../reference/generalization-methodology.md) defines family-level
 splitting, unseen-surface leakage control, aggregation, and the limits of the claim.
@@ -107,7 +107,7 @@ splitting, unseen-surface leakage control, aggregation, and the limits of the cl
 
 <!-- EDIT-COST-GENERALIZATION:START -->
 
-## Edit Costs and Dictionary-Knowledge Generalization
+## Edit costs and dictionary-knowledge generalization
 
 This section interprets the edit-cost and held-out-family experiment for `HU_HU`
 separately from the cross-language macro summary. Each knowledge point is the median of
@@ -188,13 +188,15 @@ The complete evidence is available in the [raw logical matrix](../data/edit-cost
 
 <!-- STEMMING-QUALITY:START -->
 
-## Stemming Quality
+## Stemming quality
 
-Runtime performance and linguistic grouping quality are independent dimensions. This section evaluates language `HU_HU` using the complete validated stemming-quality result matrix. Every distinct surface form is one evaluated item and can belong to several dictionary groups. Two forms are a positive pair when their group-membership sets intersect and a negative pair when those sets are disjoint. A pair shared through several groups is counted once. Exact equality with a predetermined lemma is not required.
+Runtime performance and linguistic grouping quality are independent dimensions. This section evaluates language `HU_HU` using the complete validated stemming-quality result matrix and the canonical [linguistic-quality methodology](../reference/linguistic-quality.md), including its overlapping-group relation, dictionary modes, output policies, metrics, and ranking rules.
 
-`ALL_WORDS` includes every valid group and its original forms. `LOWERCASE_GROUPS_ONLY` excludes an entire group when any Unicode code point is uppercase or titlecase; retained words are not lowercased or otherwise rewritten. This isolates case-handling effects without changing retained inputs. [Download the complete machine-readable result snapshot](../data/stemming-quality-2026-09-11.csv).
+Radixor's model was trained from the same lexical resource that defines this benchmark's dictionary-reference relation. The result therefore measures same-resource agreement, not independent external linguistic validity. Third-party adapters receive the same evaluated forms but were not trained by this benchmark.
 
-### Evaluation Scope and Key Findings
+The tables retain both canonical dictionary-processing modes and every applicable output policy without redefining them on each language page. [Download the complete machine-readable result snapshot](../data/stemming-quality-2026-09-13.csv).
+
+### Evaluation scope and key findings
 
 The default model is `hu-hu-default`, loaded from classpath resource `org/egothor/stemmer/models/hu-hu-default/stemmer.gz`. The following findings compare only deterministic `PRIMARY_OUTPUT` rows over identical included groups; candidate policies are reported separately as capability analyses.
 
@@ -202,7 +204,7 @@ The default model is `hu-hu-default`, loaded from classpath resource `org/egotho
 - **LOWERCASE_GROUPS_ONLY:** `Radixor` ranks first by balanced accuracy at **0.996227** among 4 deterministic stemmers. The runner-up is `SNOWBALL HUNGARIAN DIRECT` at 0.822077, a difference of 0.174151. This rank does not imply leadership in throughput or every secondary metric.
 ### `ALL_WORDS`
 
-This mode contains **6 result rows**, **4 evaluated stemmers**, and **3 output policies**. Applied-row and form counts are shown per row because adapters share the language corpus but policy rows remain independently auditable. `PRIMARY_OUTPUT` and `ALL_CANDIDATES` rankings are ordered by unrounded balanced accuracy, followed by MCC, F1, over-stemming rate, over-stemming count, under-stemming rate, and stemmer. `ANY_CANDIDATE` has no single rank metric and is listed alphabetically. Balanced accuracy is a navigation metric, not a universally authoritative quality score.
+This mode contains **6 result rows**, **4 evaluated stemmers**, and **3 output policies**. Applied-row and form counts are shown per row because adapters share the language corpus but policy rows remain independently auditable. Where at least two deterministic rows are available, `PRIMARY_OUTPUT` and `ALL_CANDIDATES` rankings are ordered by unrounded balanced accuracy, followed by MCC, F1, over-stemming rate, over-stemming count, under-stemming rate, and stemmer. `ANY_CANDIDATE` has no single rank metric and is listed alphabetically. Balanced accuracy is a navigation metric, not a universally authoritative quality score.
 
 #### `PRIMARY_OUTPUT` ranking
 
@@ -270,13 +272,15 @@ These results are measured, not missing. `ANY_CANDIDATE` answers two separate op
 
 </details>
 
-#### `ALL_CANDIDATES` ranking
+<span id="all_candidates-ranking"></span>
+
+#### `ALL_CANDIDATES` result (no same-language comparator)
 
 <div class="quality-summary" markdown="1">
 
 | Rank | Stemmer | Balanced accuracy | Over-stemming (OI) | Under-stemming (UI) |
 |---:|---|---:|---:|---:|
-|1|Radixor|1.000000|&lt;0.000001%|0.000000%|
+|n/a|Radixor|1.000000|&lt;0.000001%|0.000000%|
 
 </div>
 
@@ -284,7 +288,7 @@ These results are measured, not missing. `ANY_CANDIDATE` answers two separate op
 
 | Rank | Stemmer | Output policy | Precision | Recall | Specificity | Balanced accuracy | Pairwise accuracy | Error rate |
 |---:|---|---|---:|---:|---:|---:|---:|---:|
-|1|Radixor|ALL_CANDIDATES|0.999991|1.000000|1.000000|1.000000|1.000000|0.000000|
+|n/a|Radixor|ALL_CANDIDATES|0.999991|1.000000|1.000000|1.000000|1.000000|0.000000|
 
 </details>
 
@@ -292,7 +296,7 @@ These results are measured, not missing. `ANY_CANDIDATE` answers two separate op
 
 | Rank | Stemmer | Output policy | F0.5 | F1 | F2 | Jaccard | Fowlkes–Mallows | MCC |
 |---:|---|---|---:|---:|---:|---:|---:|---:|
-|1|Radixor|ALL_CANDIDATES|0.999993|0.999996|0.999998|0.999991|0.999996|0.999996|
+|n/a|Radixor|ALL_CANDIDATES|0.999993|0.999996|0.999998|0.999991|0.999996|0.999996|
 
 </details>
 
@@ -300,7 +304,7 @@ These results are measured, not missing. `ANY_CANDIDATE` answers two separate op
 
 | Rank | Stemmer | Output policy | TP | FP | FN | TN | Over error / possible | Under error / possible |
 |---:|---|---|---:|---:|---:|---:|---:|---:|
-|1|Radixor|ALL_CANDIDATES|22117855|192|0|414653743281|192 / 414653743473|0 / 22117855|
+|n/a|Radixor|ALL_CANDIDATES|22117855|192|0|414653743281|192 / 414653743473|0 / 22117855|
 
 </details>
 
@@ -314,7 +318,7 @@ Alternative candidates are capability analyses, not replacements for the determi
 
 ### `LOWERCASE_GROUPS_ONLY`
 
-This mode contains **6 result rows**, **4 evaluated stemmers**, and **3 output policies**. Applied-row and form counts are shown per row because adapters share the language corpus but policy rows remain independently auditable. `PRIMARY_OUTPUT` and `ALL_CANDIDATES` rankings are ordered by unrounded balanced accuracy, followed by MCC, F1, over-stemming rate, over-stemming count, under-stemming rate, and stemmer. `ANY_CANDIDATE` has no single rank metric and is listed alphabetically. Balanced accuracy is a navigation metric, not a universally authoritative quality score.
+This mode contains **6 result rows**, **4 evaluated stemmers**, and **3 output policies**. Applied-row and form counts are shown per row because adapters share the language corpus but policy rows remain independently auditable. Where at least two deterministic rows are available, `PRIMARY_OUTPUT` and `ALL_CANDIDATES` rankings are ordered by unrounded balanced accuracy, followed by MCC, F1, over-stemming rate, over-stemming count, under-stemming rate, and stemmer. `ANY_CANDIDATE` has no single rank metric and is listed alphabetically. Balanced accuracy is a navigation metric, not a universally authoritative quality score.
 
 #### `PRIMARY_OUTPUT` ranking
 
@@ -382,13 +386,15 @@ These results are measured, not missing. `ANY_CANDIDATE` answers two separate op
 
 </details>
 
-#### `ALL_CANDIDATES` ranking
+<span id="all_candidates-ranking_1"></span>
+
+#### `ALL_CANDIDATES` result (no same-language comparator)
 
 <div class="quality-summary" markdown="1">
 
 | Rank | Stemmer | Balanced accuracy | Over-stemming (OI) | Under-stemming (UI) |
 |---:|---|---:|---:|---:|
-|1|Radixor|1.000000|&lt;0.000001%|0.000000%|
+|n/a|Radixor|1.000000|&lt;0.000001%|0.000000%|
 
 </div>
 
@@ -396,7 +402,7 @@ These results are measured, not missing. `ANY_CANDIDATE` answers two separate op
 
 | Rank | Stemmer | Output policy | Precision | Recall | Specificity | Balanced accuracy | Pairwise accuracy | Error rate |
 |---:|---|---|---:|---:|---:|---:|---:|---:|
-|1|Radixor|ALL_CANDIDATES|0.999991|1.000000|1.000000|1.000000|1.000000|0.000000|
+|n/a|Radixor|ALL_CANDIDATES|0.999991|1.000000|1.000000|1.000000|1.000000|0.000000|
 
 </details>
 
@@ -404,7 +410,7 @@ These results are measured, not missing. `ANY_CANDIDATE` answers two separate op
 
 | Rank | Stemmer | Output policy | F0.5 | F1 | F2 | Jaccard | Fowlkes–Mallows | MCC |
 |---:|---|---|---:|---:|---:|---:|---:|---:|
-|1|Radixor|ALL_CANDIDATES|0.999993|0.999996|0.999998|0.999991|0.999996|0.999996|
+|n/a|Radixor|ALL_CANDIDATES|0.999993|0.999996|0.999998|0.999991|0.999996|0.999996|
 
 </details>
 
@@ -412,7 +418,7 @@ These results are measured, not missing. `ANY_CANDIDATE` answers two separate op
 
 | Rank | Stemmer | Output policy | TP | FP | FN | TN | Over error / possible | Under error / possible |
 |---:|---|---|---:|---:|---:|---:|---:|---:|
-|1|Radixor|ALL_CANDIDATES|21367317|192|0|380936197494|192 / 380936197686|0 / 21367317|
+|n/a|Radixor|ALL_CANDIDATES|21367317|192|0|380936197494|192 / 380936197686|0 / 21367317|
 
 </details>
 
@@ -424,31 +430,18 @@ Alternative candidates are capability analyses, not replacements for the determi
 |---|---:|---:|---:|---:|---:|---:|---:|
 |Radixor|161230|39|153|5518|0.632162%|5|878574|
 
-### Output Policies and Metric Definitions
+<span id="output-policies-and-metric-definitions"></span>
 
-Each distinct surface form is one item and may belong to several gold groups. Two forms are gold-related when their membership sets intersect; a relation shared by several groups is counted once. `PRIMARY_OUTPUT` uses one deterministic stem per form. `ANY_CANDIDATE` is an optimistic oracle-assisted pairwise upper bound: a gold-related pair succeeds when candidates intersect, while a gold-negative pair succeeds when a non-colliding selection exists. Candidate choices may differ between pairs, so this is not deterministic runtime behaviour and does not define one confusion matrix. `ALL_CANDIDATES` activates every returned candidate; forms are related when candidate sets intersect.
+### Method and interpretation boundaries
 
-For `PRIMARY_OUTPUT` and `ALL_CANDIDATES`, `TP = underPossiblePairs - underErrorPairs`, `FN = underErrorPairs`, `FP = overErrorPairs`, and `TN = overPossiblePairs - overErrorPairs`. `ANY_CANDIDATE` publishes only its separate oracle-assisted under/over bounds; confusion-derived metrics are mathematically inapplicable and are not presented in its language-page section. Their machine-readable CSV fields remain empty. Undefined metric denominators in otherwise applicable policies are rendered as `n/a`.
+The [linguistic-quality methodology](../reference/linguistic-quality.md) defines the overlapping gold relation, both dictionary-processing modes, all three output policies, confusion counts, formulas, undefined denominators, aggregation, ranking, and inapplicable partition metrics. The [candidate-policy reference](../reference/candidates.md) explains why `ANY_CANDIDATE` is an oracle-assisted capability bound rather than deterministic runtime behavior.
 
-- Under-stemming rate (Paice UI): `FN / (TP + FN)`, the false-negative rate over gold-related pairs.
-- Over-stemming rate (Paice OI): `FP / (TN + FP)`, the false-positive rate over gold-negative pairs.
-- Pairwise precision: `TP / (TP + FP)`, the fraction of predicted conflations that are gold-standard positive pairs.
-- Pairwise recall: `TP / (TP + FN)`, the fraction of gold-standard positive pairs successfully connected.
-- Pairwise specificity: `TN / (TN + FP)`, the fraction of gold-negative pairs correctly separated.
-- Balanced accuracy: `(recall + specificity) / 2`. It gives equal weight to positive and negative pair classes and is less dominated by the large true-negative class than ordinary accuracy. It does not replace the raw errors or other metrics.
-- Pairwise F-beta: `((1 + betaSquared) * TP) / (((1 + betaSquared) * TP) + (betaSquared * FN) + FP)`. F0.5 emphasizes precision and penalizes over-stemming more; F1 weights precision and recall equally; F2 emphasizes recall and penalizes under-stemming more.
-- MCC: `(TP * TN - FP * FN) / sqrt((TP + FP) * (TP + FN) * (TN + FP) * (TN + FN))`. It uses all confusion counts and remains useful under class imbalance, except when its denominator is degenerate.
-- Jaccard index: `TP / (TP + FP + FN)`.
-- Fowlkes–Mallows index: `sqrt(precision * recall)`.
-- Pairwise accuracy: `(TP + TN) / (TP + TN + FP + FN)`. It can be dominated by true-negative cross-group pairs.
-- Pairwise error rate: `(FP + FN) / (TP + TN + FP + FN)`.
-
-Standard ARI, homogeneity, completeness, V-measure, and NMI are not calculated: their usual contingency-table definitions require an exclusive gold partition, while this gold standard is an overlapping cover.
+This page preserves the language-specific raw counts, metrics, candidate distributions, comparison availability, and caveats. The machine-readable CSV remains authoritative for every field.
 
 ### Provenance
 
-- Authoritative source: `docs/benchmarks/data/stemming-quality-2026-09-11.csv`
-- Source SHA-256: `24bddfeed06a60bb3eeed58e1bfc93aed46c1d32e7bebd293aec2dacfddfef5b`
+- Authoritative source: `docs/benchmarks/data/stemming-quality-2026-09-13.csv`
+- Source SHA-256: `d41e00160cda44758e806c37d210f2d9b90b1ebad22eebe5ece89a40f4ed9ab0`
 - Evaluation command: `./gradlew stemmingQuality --no-daemon`
 - Dictionary language: `HU_HU`
 - Processing modes: `ALL_WORDS`, `LOWERCASE_GROUPS_ONLY`

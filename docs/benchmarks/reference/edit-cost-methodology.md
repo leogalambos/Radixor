@@ -1,4 +1,4 @@
-# Edit-Cost Experiment Methodology
+# Edit-cost experiment methodology
 
 ## Question and frozen design
 
@@ -157,8 +157,8 @@ over-stemming or median unseen under-stemming relative to `D1I1R1M0`. It then ma
 unseen F0.5, with lower over-stemming and under-stemming as tie-breakers. These selectors are
 post-experiment descriptive optima inside the measured grid, not predeclared production choices.
 
-The central report summarizes all 900 language × seed × partial-knowledge strata. Each language
-page also reports a separate distribution across its 45 seed × knowledge strata. A language-level
+The central report summarizes the selected language × seed × partial-knowledge strata. Each
+language page also reports a separate distribution across its 45 seed × knowledge strata. A language-level
 association is called stable only when the coefficient is defined in all 45 strata and the central
 95% empirical interval retains one sign. Partial coverage remains visible but cannot support that
 claim. When a quality outcome is constant across cost configurations, the absence of a coefficient

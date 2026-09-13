@@ -33,8 +33,10 @@
 
 from __future__ import annotations
 
+import gzip
 import importlib.util
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -55,6 +57,27 @@ class EditCostDocumentationTest(unittest.TestCase):
         self.assertEqual(234, len(grid))
         self.assertIn("D1I1R1M0", grid)
         self.assertNotIn("D10I10R10M0", grid)
+
+    def test_language_scopes_preserve_archive_and_follow_standard_package(self) -> None:
+        self.assertEqual(20, len(MODULE.HISTORICAL_LANGUAGES))
+        self.assertEqual(31, len(MODULE.STANDARD_LANGUAGES))
+        self.assertEqual(MODULE.STANDARD_LANGUAGES, set(MODULE.STANDARD_MODEL_IDS))
+        self.assertLess(MODULE.HISTORICAL_LANGUAGES, MODULE.STANDARD_LANGUAGES)
+        self.assertEqual(
+            {"AR", "CA_ES", "EL_GR", "ET_EE", "GA_IE", "HY_AM", "ID_ID",
+             "LT_LT", "RO_RO", "ST_ZA", "TR_TR"},
+            MODULE.STANDARD_LANGUAGES - MODULE.HISTORICAL_LANGUAGES,
+        )
+
+    def test_standard_language_requires_its_exact_distribution_model(self) -> None:
+        MODULE.validate_standard_model_id("PL_PL", "pl-pl-unimorph")
+        with self.assertRaisesRegex(ValueError, "pl-pl-unimorph"):
+            MODULE.validate_standard_model_id("PL_PL", "pl-pl-polimorf")
+
+    def test_methodology_does_not_claim_a_fixed_language_count(self) -> None:
+        documented = MODULE.methodology()
+        self.assertIn("selected language × seed × partial-knowledge strata", documented)
+        self.assertNotIn("all 900 language", documented)
 
     def test_ranks_average_ties(self) -> None:
         self.assertEqual([0.0, 1.5, 1.5, 3.0], MODULE.ranks([1.0, 2.0, 2.0, 4.0]))
@@ -77,6 +100,20 @@ class EditCostDocumentationTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "source must differ"):
             MODULE.validate_update_paths(archive, archive, "update")
         MODULE.validate_update_paths(archive, archive, "verify")
+
+    def test_deterministic_gzip_does_not_nest_a_gzip_source(self) -> None:
+        payload = b"header\nvalue\n"
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "source.csv.gz"
+            destination = root / "destination.csv.gz"
+            with gzip.open(source, "wb") as handle:
+                handle.write(payload)
+
+            MODULE.deterministic_gzip(source, destination)
+
+            with gzip.open(destination, "rb") as handle:
+                self.assertEqual(payload, handle.read())
 
     def test_language_section_is_inserted_and_replaced_once(self) -> None:
         document = "# Language\n\n<!-- STEMMING-QUALITY:START -->\nquality\n"

@@ -1,4 +1,4 @@
-# Filtered Candidate Models
+# Filtered candidate models
 
 Radixor keeps a set of locally buildable candidate models for dictionaries in
 which the baseline compiler found more than 500 distinct patch commands. These

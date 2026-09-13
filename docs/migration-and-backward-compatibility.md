@@ -1,4 +1,4 @@
-# Migration and Backward Compatibility
+# Migration and backward compatibility
 
 ## Radixor 3.x to 4.x architecture migration
 
@@ -175,7 +175,7 @@ Runtime stemming should no longer repeatedly apply those serialized strings dire
 
 The reason is performance. The old API parses the serialized P-command every time it is applied. `CompiledPatchCommand` parses it once and stores a concrete immutable command object, so repeated stemming avoids the same analysis work.
 
-## Deprecated Runtime APIs
+## Deprecated runtime APIs
 
 The following API family is kept for source compatibility but is no longer the preferred runtime path:
 
@@ -194,7 +194,7 @@ Use the compiled equivalents for runtime stemming:
 - `StemmerPatchTrieLoader.loadCompiled(...)`
 - `StemmerPatchTrieLoader.loadBinaryCompiled(...)`
 
-## Loading A Text Dictionary
+## Loading a text dictionary
 
 Old runtime code:
 
@@ -224,7 +224,7 @@ CompiledPatchCommand patch = trie.get(word);
 String stem = patch == null ? word : patch.apply(word);
 ```
 
-## Loading A Binary Artifact
+## Loading a binary artifact
 
 Old runtime code:
 
@@ -251,7 +251,7 @@ String stem = patch == null ? word : patch.apply(word);
 
 Existing binary artifacts remain readable. `loadBinaryCompiled(...)` reads the stored serialized patch strings and compiles them during load setup, before live stemming begins.
 
-## Manual Patch Encoding
+## Manual patch encoding
 
 Encoding still produces a serialized patch command because that is the compact stored representation:
 
@@ -273,7 +273,7 @@ CompiledPatchCommand compiled = encoder.compile(patch);
 String stem = compiled.apply("running");
 ```
 
-## Caller-Owned Output Buffers
+## Caller-owned output buffers
 
 Old buffer-oriented code:
 
@@ -298,7 +298,7 @@ int length = compiled.applyTo("running", output, 0, output.length);
 
 Both APIs return `CompiledPatchCommand.APPLY_INSUFFICIENT_CAPACITY` when the caller-owned output range is too small.
 
-## Compatibility Rules
+## Compatibility rules
 
 Serialized patch strings remain part of the dictionary and artifact format. The deprecation is about repeated runtime application of serialized strings, not about the stored representation itself.
 
@@ -306,7 +306,7 @@ Compatibility tests may continue to exercise the deprecated API to prove that ol
 
 The command-line compiler still writes artifacts containing serialized patch commands. Runtime loaders can expose those commands as compiled immutable objects through `loadCompiled(...)` and `loadBinaryCompiled(...)`.
 
-## Contracted Trie Artifacts
+## Contracted trie artifacts
 
 Current compiled loaders and freshly written binary artifacts can use contracted compiled tries.
 Contraction replaces a subtree with an accepting leaf when every reachable entry below that subtree

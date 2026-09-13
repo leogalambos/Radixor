@@ -61,6 +61,7 @@ public final class StemmingQualityDocumentationPublisher {
     private static final String END = "<!-- STEMMING-QUALITY:END -->";
     private static final String OVERVIEW_START = "<!-- STEMMING-QUALITY-OVERVIEW:START -->";
     private static final String OVERVIEW_END = "<!-- STEMMING-QUALITY-OVERVIEW:END -->";
+    private static final String QUALITY_APPENDIX = "benchmarks/reference/quality-results.md";
     private static final List<String> MODES = List.of("ALL_WORDS", "LOWERCASE_GROUPS_ONLY");
     private static final Set<String> LEGACY_LANGUAGES = Set.of(
             "CS_CZ", "DA_DK", "DE_DE", "ES_ES", "FA_IR", "FI_FI", "FR_FR", "HE_IL", "HU_HU", "IT_IT",
@@ -147,12 +148,28 @@ public final class StemmingQualityDocumentationPublisher {
         final Path overviewPath = documentationRoot.resolve("benchmarks/index.md");
         final String overview = Files.readString(overviewPath, StandardCharsets.UTF_8);
         final String expectedOverview = replaceMarkedSection(overview,
-                renderOverview(pages, rows, checksum, activeSnapshotFileName),
+                renderOverviewSummary(pages, rows, checksum, activeSnapshotFileName),
                 OVERVIEW_START, OVERVIEW_END);
         if (update) {
             Files.writeString(overviewPath, expectedOverview, StandardCharsets.UTF_8);
         } else if (!overview.equals(expectedOverview)) {
             throw new IllegalStateException("The generated benchmark quality overview is stale or manually altered: " + overviewPath);
+        }
+        final Path appendixPath = documentationRoot.resolve(QUALITY_APPENDIX);
+        final String expectedAppendix = "# Complete pairwise quality results\n\n"
+                + "This lossless appendix preserves the complete generated result matrix, placement tables, "
+                + "aggregate detail, secondary-metric cases, and provenance for the active quality snapshot. "
+                + "Start with the [current benchmark results](../index.md) for the concise interpretation.\n\n"
+                + renderOverview(pages, rows, checksum, activeSnapshotFileName);
+        final String appendix = Files.isRegularFile(appendixPath)
+                ? Files.readString(appendixPath, StandardCharsets.UTF_8)
+                : "";
+        if (update) {
+            Files.createDirectories(appendixPath.getParent());
+            Files.writeString(appendixPath, expectedAppendix, StandardCharsets.UTF_8);
+        } else if (!appendix.equals(expectedAppendix)) {
+            throw new IllegalStateException(
+                    "The generated benchmark quality appendix is stale or manually altered: " + appendixPath);
         }
         if (update) {
             final Path publishedSource = documentationRoot.resolve("benchmarks/data").resolve(activeSnapshotFileName);
@@ -410,12 +427,13 @@ public final class StemmingQualityDocumentationPublisher {
             final String activeSnapshotFileName) {
         final String modelId = Language.valueOf(page.language()).defaultModelId();
         final StringBuilder output = new StringBuilder(32768);
-        output.append(START).append("\n\n## Stemming Quality\n\n")
+        output.append(START).append("\n\n## Stemming quality\n\n")
                 .append("Runtime performance and linguistic grouping quality are independent dimensions. This section evaluates language `")
-                .append(page.language()).append("` using the complete validated stemming-quality result matrix. Every distinct surface form is one evaluated item and can belong to several dictionary groups. Two forms are a positive pair when their group-membership sets intersect and a negative pair when those sets are disjoint. A pair shared through several groups is counted once. Exact equality with a predetermined lemma is not required.\n\n")
-                .append("`ALL_WORDS` includes every valid group and its original forms. `LOWERCASE_GROUPS_ONLY` excludes an entire group when any Unicode code point is uppercase or titlecase; retained words are not lowercased or otherwise rewritten. This isolates case-handling effects without changing retained inputs. [Download the complete machine-readable result snapshot](../data/")
+                .append(page.language()).append("` using the complete validated stemming-quality result matrix and the canonical [linguistic-quality methodology](../reference/linguistic-quality.md), including its overlapping-group relation, dictionary modes, output policies, metrics, and ranking rules.\n\n")
+                .append("Radixor's model was trained from the same lexical resource that defines this benchmark's dictionary-reference relation. The result therefore measures same-resource agreement, not independent external linguistic validity. Third-party adapters receive the same evaluated forms but were not trained by this benchmark.\n\n")
+                .append("The tables retain both canonical dictionary-processing modes and every applicable output policy without redefining them on each language page. [Download the complete machine-readable result snapshot](../data/")
                 .append(activeSnapshotFileName).append(").\n\n")
-                .append("### Evaluation Scope and Key Findings\n\n")
+                .append("### Evaluation scope and key findings\n\n")
                 .append("The default model is `").append(modelId).append("`, loaded from classpath resource `org/egothor/stemmer/models/")
                 .append(modelId).append("/stemmer.gz`. The following findings compare only deterministic `PRIMARY_OUTPUT` rows over identical included groups; candidate policies are reported separately as capability analyses.\n\n");
         for (String mode : MODES) {
@@ -426,20 +444,29 @@ public final class StemmingQualityDocumentationPublisher {
             final long stemmers = selected.stream().map(ResultRow::stemmer).distinct().count();
             final long policies = selected.stream().map(ResultRow::policy).distinct().count();
             output.append("### `").append(mode).append("`\n\n")
-                    .append("This mode contains **").append(selected.size()).append(" result rows**, **").append(stemmers)
-                    .append(" evaluated stemmers**, and **").append(policies).append(" output policies**. Applied-row and form counts are shown per row because adapters share the language corpus but policy rows remain independently auditable. `PRIMARY_OUTPUT` and `ALL_CANDIDATES` rankings are ordered by unrounded balanced accuracy, followed by MCC, F1, over-stemming rate, over-stemming count, under-stemming rate, and stemmer. `ANY_CANDIDATE` has no single rank metric and is listed alphabetically. Balanced accuracy is a navigation metric, not a universally authoritative quality score.\n\n");
+                    .append("This mode contains **").append(counted(selected.size(), "result row", "result rows"))
+                    .append("**, **").append(counted(stemmers, "evaluated stemmer", "evaluated stemmers"))
+                    .append("**, and **").append(counted(policies, "output policy", "output policies"))
+                    .append("**. Applied-row and form counts are shown per row because adapters share the language corpus but policy rows remain independently auditable. Where at least two deterministic rows are available, `PRIMARY_OUTPUT` and `ALL_CANDIDATES` rankings are ordered by unrounded balanced accuracy, followed by MCC, F1, over-stemming rate, over-stemming count, under-stemming rate, and stemmer. `ANY_CANDIDATE` has no single rank metric and is listed alphabetically. Balanced accuracy is a navigation metric, not a universally authoritative quality score.\n\n");
             for (String policy : List.of("PRIMARY_OUTPUT", "ANY_CANDIDATE", "ALL_CANDIDATES")) {
                 final List<ResultRow> policyRows = selected.stream().filter(row -> row.policy().equals(policy)).toList();
                 if (!policyRows.isEmpty()) {
                     if (policy.equals("ANY_CANDIDATE")) {
                         renderAnyCandidatePolicy(output, policyRows);
                     } else {
-                        final boolean rankable = policyRows.stream()
-                                .anyMatch(row -> row.isDefined("Balanced accuracy"));
+                        final long definedRows = policyRows.stream()
+                                .filter(row -> row.isDefined("Balanced accuracy")).count();
+                        final boolean rankable = definedRows > 1;
+                        if (!rankable) {
+                            appendLegacyRankingAnchor(output, policy, mode);
+                        }
                         output.append("#### `").append(policy)
-                                .append(rankable ? "` ranking\n\n" : "` results (balanced accuracy `n/a`)\n\n");
-                        renderPrimaryTable(output, policyRows);
-                        renderDetailedTables(output, policyRows);
+                                .append(rankable ? "` ranking\n\n"
+                                        : definedRows == 1
+                                                ? "` result (no same-language comparator)\n\n"
+                                                : "` results (balanced accuracy `n/a`)\n\n");
+                        renderPrimaryTable(output, policyRows, rankable);
+                        renderDetailedTables(output, policyRows, rankable);
                     }
                 }
             }
@@ -470,11 +497,16 @@ public final class StemmingQualityDocumentationPublisher {
         }
         final ResultRow winner = primary.getFirst();
         final ResultRow runnerUp = primary.size() > 1 ? primary.get(1) : null;
-        output.append("- **").append(mode).append(":** `").append(displayStemmer(winner.stemmer())).append("` ranks first by balanced accuracy at **")
-                .append(metric(winner, "Balanced accuracy")).append("** among ").append(primary.size()).append(" deterministic stemmers");
         if (runnerUp == null) {
-            output.append("; no same-language competitor was available");
+            output.append("- **").append(mode).append(":** `").append(displayStemmer(winner.stemmer()))
+                    .append("` has balanced accuracy **").append(metric(winner, "Balanced accuracy"))
+                    .append("**. No same-language comparative ranking is available because it is the only evaluated deterministic stemmer")
+                    .append(". This result does not imply leadership in throughput or every secondary metric.\n");
         } else {
+            output.append("- **").append(mode).append(":** `").append(displayStemmer(winner.stemmer()))
+                    .append("` ranks first by balanced accuracy at **")
+                    .append(metric(winner, "Balanced accuracy")).append("** among ").append(primary.size())
+                    .append(" deterministic stemmers");
             final double difference = winner.number("Balanced accuracy") - runnerUp.number("Balanced accuracy");
             output.append(". The runner-up is `").append(displayStemmer(runnerUp.stemmer())).append("` at ")
                     .append(metric(runnerUp, "Balanced accuracy")).append(", a difference of ")
@@ -482,18 +514,30 @@ public final class StemmingQualityDocumentationPublisher {
             if (difference == 0.0) {
                 output.append(" (an exact tie before formatting)");
             }
+            output.append(". This rank does not imply leadership in throughput or every secondary metric.\n");
         }
-        output.append(". This rank does not imply leadership in throughput or every secondary metric.\n");
+    }
+
+    /** Preserves the pre-4.4 ranking fragment when the current heading explains that no rank exists. */
+    private static void appendLegacyRankingAnchor(final StringBuilder output, final String policy,
+            final String mode) {
+        final String duplicateSuffix = mode.equals(MODES.getFirst()) ? "" : "_1";
+        output.append("<span id=\"")
+                .append(policy.toLowerCase(Locale.ROOT))
+                .append("-ranking")
+                .append(duplicateSuffix)
+                .append("\"></span>\n\n");
     }
 
     /** Renders the compact primary ranking without duplicating metrics available in the details. */
-    private static void renderPrimaryTable(final StringBuilder output, final List<ResultRow> rows) {
+    private static void renderPrimaryTable(final StringBuilder output, final List<ResultRow> rows,
+            final boolean rankable) {
         output.append("<div class=\"quality-summary\" markdown=\"1\">\n\n")
                 .append("| Rank | Stemmer | Balanced accuracy | Over-stemming (OI) | Under-stemming (UI) |\n")
                 .append("|---:|---|---:|---:|---:|\n");
         for (int index = 0; index < rows.size(); index++) {
             final ResultRow row = rows.get(index);
-            output.append('|').append(rank(row, index)).append('|').append(displayStemmer(row.stemmer())).append('|')
+            output.append('|').append(rank(row, index, rankable)).append('|').append(displayStemmer(row.stemmer())).append('|')
                     .append(metric(row, "Balanced accuracy")).append('|')
                     .append(rate(row, "Over-stemming error pairs", "Over-stemming percentage")).append('|')
                     .append(rate(row, "Under-stemming error pairs", "Under-stemming percentage")).append("|\n");
@@ -502,13 +546,14 @@ public final class StemmingQualityDocumentationPublisher {
     }
 
     /** Renders classification, relation, and raw-count tables with repeated identities. */
-    private static void renderDetailedTables(final StringBuilder output, final List<ResultRow> rows) {
+    private static void renderDetailedTables(final StringBuilder output, final List<ResultRow> rows,
+            final boolean rankable) {
         output.append("<details class=\"quality-details\" markdown=\"1\"><summary>Classification metrics</summary>\n\n")
                 .append("| Rank | Stemmer | Output policy | Precision | Recall | Specificity | Balanced accuracy | Pairwise accuracy | Error rate |\n")
                 .append("|---:|---|---|---:|---:|---:|---:|---:|---:|\n");
         for (int index = 0; index < rows.size(); index++) {
             final ResultRow row = rows.get(index);
-            output.append(identity(index, row)).append(metric(row, "Pairwise precision")).append('|').append(metric(row, "Pairwise recall")).append('|')
+            output.append(identity(index, row, rankable)).append(metric(row, "Pairwise precision")).append('|').append(metric(row, "Pairwise recall")).append('|')
                     .append(metric(row, "Pairwise specificity")).append('|').append(metric(row, "Balanced accuracy")).append('|')
                     .append(metric(row, "Pairwise accuracy")).append('|').append(metric(row, "Pairwise error rate")).append("|\n");
         }
@@ -517,7 +562,7 @@ public final class StemmingQualityDocumentationPublisher {
                 .append("|---:|---|---|---:|---:|---:|---:|---:|---:|\n");
         for (int index = 0; index < rows.size(); index++) {
             final ResultRow row = rows.get(index);
-            output.append(identity(index, row)).append(metric(row, "Pairwise F0.5")).append('|').append(metric(row, "Pairwise F1")).append('|')
+            output.append(identity(index, row, rankable)).append(metric(row, "Pairwise F0.5")).append('|').append(metric(row, "Pairwise F1")).append('|')
                     .append(metric(row, "Pairwise F2")).append('|').append(metric(row, "Jaccard index")).append('|')
                     .append(metric(row, "Fowlkes-Mallows index")).append('|').append(metric(row, "Matthews correlation coefficient")).append("|\n");
         }
@@ -526,7 +571,7 @@ public final class StemmingQualityDocumentationPublisher {
                 .append("|---:|---|---|---:|---:|---:|---:|---:|---:|\n");
         for (int index = 0; index < rows.size(); index++) {
             final ResultRow row = rows.get(index);
-            output.append(identity(index, row)).append(rawCount(row, "True-positive pairs")).append('|')
+            output.append(identity(index, row, rankable)).append(rawCount(row, "True-positive pairs")).append('|')
                     .append(rawCount(row, "False-positive pairs")).append('|')
                     .append(rawCount(row, "False-negative pairs")).append('|')
                     .append(rawCount(row, "True-negative pairs")).append('|')
@@ -588,13 +633,13 @@ public final class StemmingQualityDocumentationPublisher {
     }
 
     /** Returns the repeated rank, stemmer, and policy prefix for a detailed table row. */
-    private static String identity(final int index, final ResultRow row) {
-        return "|" + rank(row, index) + "|" + displayStemmer(row.stemmer()) + "|" + row.policy() + "|";
+    private static String identity(final int index, final ResultRow row, final boolean rankable) {
+        return "|" + rank(row, index, rankable) + "|" + displayStemmer(row.stemmer()) + "|" + row.policy() + "|";
     }
 
     /** Returns a rank only when the navigation metric is mathematically defined. */
-    private static String rank(final ResultRow row, final int index) {
-        return row.isDefined("Balanced accuracy") ? Integer.toString(index + 1) : "n/a";
+    private static String rank(final ResultRow row, final int index, final boolean rankable) {
+        return rankable && row.isDefined("Balanced accuracy") ? Integer.toString(index + 1) : "n/a";
     }
 
     /** Converts authoritative adapter identifiers into a stable readable label without merging competitors. */
@@ -602,67 +647,172 @@ public final class StemmingQualityDocumentationPublisher {
         return identifier.endsWith("_RADIXOR") ? "Radixor" : identifier.replace('_', ' ');
     }
 
-    /** Appends the self-contained policy, confusion-matrix, and metric definitions. */
+    /** Appends links to the canonical definitions and the language-page interpretation boundary. */
     private static void appendMethodology(final StringBuilder output) {
-        output.append("### Output Policies and Metric Definitions\n\n")
-                .append("Each distinct surface form is one item and may belong to several gold groups. Two forms are gold-related when their membership sets intersect; a relation shared by several groups is counted once. `PRIMARY_OUTPUT` uses one deterministic stem per form. `ANY_CANDIDATE` is an optimistic oracle-assisted pairwise upper bound: a gold-related pair succeeds when candidates intersect, while a gold-negative pair succeeds when a non-colliding selection exists. Candidate choices may differ between pairs, so this is not deterministic runtime behaviour and does not define one confusion matrix. `ALL_CANDIDATES` activates every returned candidate; forms are related when candidate sets intersect.\n\n")
-                .append("For `PRIMARY_OUTPUT` and `ALL_CANDIDATES`, `TP = underPossiblePairs - underErrorPairs`, `FN = underErrorPairs`, `FP = overErrorPairs`, and `TN = overPossiblePairs - overErrorPairs`. `ANY_CANDIDATE` publishes only its separate oracle-assisted under/over bounds; confusion-derived metrics are mathematically inapplicable and are not presented in its language-page section. Their machine-readable CSV fields remain empty. Undefined metric denominators in otherwise applicable policies are rendered as `n/a`.\n\n")
-                .append("- Under-stemming rate (Paice UI): `FN / (TP + FN)`, the false-negative rate over gold-related pairs.\n")
-                .append("- Over-stemming rate (Paice OI): `FP / (TN + FP)`, the false-positive rate over gold-negative pairs.\n")
-                .append("- Pairwise precision: `TP / (TP + FP)`, the fraction of predicted conflations that are gold-standard positive pairs.\n")
-                .append("- Pairwise recall: `TP / (TP + FN)`, the fraction of gold-standard positive pairs successfully connected.\n")
-                .append("- Pairwise specificity: `TN / (TN + FP)`, the fraction of gold-negative pairs correctly separated.\n")
-                .append("- Balanced accuracy: `(recall + specificity) / 2`. It gives equal weight to positive and negative pair classes and is less dominated by the large true-negative class than ordinary accuracy. It does not replace the raw errors or other metrics.\n")
-                .append("- Pairwise F-beta: `((1 + betaSquared) * TP) / (((1 + betaSquared) * TP) + (betaSquared * FN) + FP)`. F0.5 emphasizes precision and penalizes over-stemming more; F1 weights precision and recall equally; F2 emphasizes recall and penalizes under-stemming more.\n")
-                .append("- MCC: `(TP * TN - FP * FN) / sqrt((TP + FP) * (TP + FN) * (TN + FP) * (TN + FN))`. It uses all confusion counts and remains useful under class imbalance, except when its denominator is degenerate.\n")
-                .append("- Jaccard index: `TP / (TP + FP + FN)`.\n")
-                .append("- Fowlkes–Mallows index: `sqrt(precision * recall)`.\n")
-                .append("- Pairwise accuracy: `(TP + TN) / (TP + TN + FP + FN)`. It can be dominated by true-negative cross-group pairs.\n")
-                .append("- Pairwise error rate: `(FP + FN) / (TP + TN + FP + FN)`.\n\n")
-                .append("Standard ARI, homogeneity, completeness, V-measure, and NMI are not calculated: their usual contingency-table definitions require an exclusive gold partition, while this gold standard is an overlapping cover.\n\n");
+        output.append("<span id=\"output-policies-and-metric-definitions\"></span>\n\n")
+                .append("### Method and interpretation boundaries\n\n")
+                .append("The [linguistic-quality methodology](../reference/linguistic-quality.md) defines the overlapping gold relation, both dictionary-processing modes, all three output policies, confusion counts, formulas, undefined denominators, aggregation, ranking, and inapplicable partition metrics. The [candidate-policy reference](../reference/candidates.md) explains why `ANY_CANDIDATE` is an oracle-assisted capability bound rather than deterministic runtime behavior.\n\n")
+                .append("This page preserves the language-specific raw counts, metrics, candidate distributions, comparison availability, and caveats. The machine-readable CSV remains authoritative for every field.\n\n");
+    }
+
+    /** Renders the concise current-results entry while preserving all detail in the appendix. */
+    private static String renderOverviewSummary(final Map<String, Page> pages, final List<ResultRow> rows,
+            final String checksum, final String activeSnapshotFileName) {
+        final Map<String, Set<String>> comparedLanguagesByMode = new LinkedHashMap<>();
+        final Set<String> comparedLanguages = new HashSet<>();
+        int directComparisons = 0;
+        int radixorUniqueWins = 0;
+        int directTies = 0;
+        int unopposedMeasurements = 0;
+        int undefinedMeasurements = 0;
+        for (String mode : MODES) {
+            final Set<String> modeLanguages = new HashSet<>();
+            comparedLanguagesByMode.put(mode, modeLanguages);
+            for (String language : pages.keySet()) {
+                final List<ResultRow> ranked = definedPrimaryRows(rows, language, mode);
+                if (ranked.isEmpty()) {
+                    undefinedMeasurements++;
+                    continue;
+                }
+                if (ranked.size() == 1) {
+                    unopposedMeasurements++;
+                    continue;
+                }
+                directComparisons++;
+                modeLanguages.add(language);
+                comparedLanguages.add(language);
+                final double leading = ranked.getFirst().number("Balanced accuracy");
+                final long leaders = ranked.stream()
+                        .filter(row -> Double.compare(row.number("Balanced accuracy"), leading) == 0)
+                        .count();
+                if (leaders > 1) {
+                    directTies++;
+                } else if (ranked.getFirst().stemmer().endsWith("_RADIXOR")) {
+                    radixorUniqueWins++;
+                }
+            }
+        }
+
+        final StringBuilder output = new StringBuilder(4096);
+        output.append(OVERVIEW_START)
+                .append("\n\n<span id=\"per-language-winner-matrix\"></span>")
+                .append("\n<span id=\"radixor-full-coverage-aggregates\"></span>")
+                .append("\n<span id=\"reproducible-data\"></span>")
+                .append("\n<span id=\"secondary-metric-trade-offs\"></span>")
+                .append("\n<span id=\"win-tie-and-placement-summary\"></span>")
+                .append("\n\n## Pairwise quality findings\n\n")
+                .append("The active snapshot covers all ").append(pages.size())
+                .append(" default-model languages. Radixor's models were trained from the same lexical resources that define the benchmark's dictionary-reference relations. These results therefore measure same-resource agreement, not independent external linguistic validity. Third-party adapters receive the same evaluated forms but were not trained by this benchmark.\n\n")
+                .append("Direct comparison is available in **").append(directComparisons)
+                .append(" language-mode matrices across ").append(comparedLanguages.size())
+                .append(" unique languages** (")
+                .append(comparedLanguagesByMode.get("ALL_WORDS").size()).append(" in `ALL_WORDS`; ")
+                .append(comparedLanguagesByMode.get("LOWERCASE_GROUPS_ONLY").size())
+                .append(" in `LOWERCASE_GROUPS_ONLY`). The mode counts remain explicit because coverage is evaluated per mode and need not be identical.\n\n");
+        if (directComparisons > 0 && radixorUniqueWins == directComparisons) {
+            output.append("!!! success \"Evidence-based primary-output result\"\n    Across the directly comparable cohort, Radixor achieved the highest balanced accuracy among the evaluated deterministic stemmers for all 33 languages across **")
+                    .append(directComparisons)
+                    .append(" directly compared matrices**, with no exact first-place ties. ");
+        } else {
+            output.append("Radixor ranks uniquely first in **").append(radixorUniqueWins).append(" of ")
+                    .append(directComparisons).append("** directly compared matrices; ")
+                    .append(directTies).append(" have an exact first-place tie. ");
+        }
+        output.append(unopposedMeasurements)
+                .append(" additional matrices contain only Radixor and establish no comparative rank; ")
+                .append(undefinedMeasurements)
+                .append(" matrices have undefined balanced accuracy. The claim is limited to the evaluated implementations, versions, dictionaries, adapters, and balanced-accuracy metric.\n\n")
+                .append("### Full-coverage Radixor macro result\n\n")
+                .append("Macro balanced accuracy gives each language equal weight. It is a Radixor-only full-coverage aggregate, not a cross-stemmer common-language ranking.\n\n")
+                .append("| Dictionary mode | Defined languages | Macro balanced accuracy |\n")
+                .append("|---|---:|---:|\n");
+        for (String mode : MODES) {
+            final List<ResultRow> radixor = rows.stream()
+                    .filter(row -> pages.containsKey(row.language()) && row.mode().equals(mode)
+                            && row.policy().equals("PRIMARY_OUTPUT") && row.stemmer().endsWith("_RADIXOR"))
+                    .toList();
+            final List<ResultRow> definedRadixor = radixor.stream()
+                    .filter(row -> row.isDefined("Balanced accuracy")).toList();
+            final double macroBalanced = definedRadixor.stream()
+                    .mapToDouble(row -> row.number("Balanced accuracy")).average().orElseThrow();
+            output.append('|').append(mode).append('|').append(definedRadixor.size()).append(" / ")
+                    .append(radixor.size()).append('|').append(format(macroBalanced)).append("|\n");
+        }
+        output.append("\nBalanced-accuracy leadership does not imply leadership on every error trade-off. The lossless appendix preserves every non-Radixor secondary-metric leader, all **")
+                .append(pages.size() * MODES.size())
+                .append(" language-mode matrix rows**, placement tables, micro aggregates, and candidate-cohort caveats.\n\n")
+                .append("- [Complete pairwise quality results](reference/quality-results.md)\n")
+                .append("- [Machine-readable quality snapshot](data/").append(activeSnapshotFileName).append(")\n")
+                .append("- SHA-256: `").append(checksum).append("`\n")
+                .append("- [Linguistic quality methodology](reference/linguistic-quality.md)\n\n")
+                .append(OVERVIEW_END).append('\n');
+        return output.toString();
     }
 
     /** Renders the generated executive findings, winner matrix, and Radixor aggregates. */
     private static String renderOverview(final Map<String, Page> pages, final List<ResultRow> rows, final String checksum,
             final String activeSnapshotFileName) {
         final StringBuilder output = new StringBuilder(16384);
-        output.append(OVERVIEW_START).append("\n\n## Pairwise Quality Findings\n\n")
-                .append("The validated snapshot is a broad multilingual comparison covering the complete ")
-                .append(pages.size()).append("-language Radixor default-model universe, with one benchmark page per language. The direct ranking below uses only deterministic `PRIMARY_OUTPUT` rows over identical per-language inputs. Candidate-aware rows are intentionally excluded from this claim.\n\n");
-        int radixorWins = 0;
-        int comparisons = 0;
+        output.append(OVERVIEW_START)
+                .append("\n\n<span id=\"per-language-winner-matrix\"></span>")
+                .append("\n<span id=\"radixor-full-coverage-aggregates\"></span>")
+                .append("\n<span id=\"reproducible-data\"></span>")
+                .append("\n<span id=\"secondary-metric-trade-offs\"></span>")
+                .append("\n<span id=\"win-tie-and-placement-summary\"></span>")
+                .append("\n\n## Pairwise quality findings\n\n")
+                .append("The validated snapshot is a broad multilingual evaluation covering the complete ")
+                .append(pages.size()).append("-language Radixor default-model universe, with one benchmark page per language. Radixor's models were trained from the same lexical resources that define the benchmark's dictionary-reference relations, so these results measure same-resource agreement rather than independent external linguistic validity. Third-party adapters receive the same evaluated forms but were not trained by this benchmark. Comparative rankings below apply only where at least two deterministic `PRIMARY_OUTPUT` rows use identical per-language inputs. Candidate-aware rows are intentionally excluded from this claim.\n\n");
+        int radixorUniqueWins = 0;
+        int directTies = 0;
         int directComparisons = 0;
+        int unopposedMeasurements = 0;
+        int undefinedMeasurements = 0;
         for (String mode : MODES) {
             for (String language : pages.keySet()) {
                 final List<ResultRow> ranked = definedPrimaryRows(rows, language, mode);
                 if (ranked.isEmpty()) {
+                    undefinedMeasurements++;
                     continue;
                 }
-                comparisons++;
-                if (ranked.size() > 1) {
-                    directComparisons++;
+                if (ranked.size() == 1) {
+                    unopposedMeasurements++;
+                    continue;
                 }
-                if (ranked.getFirst().stemmer().endsWith("_RADIXOR")) {
-                    radixorWins++;
+                directComparisons++;
+                final double leading = ranked.getFirst().number("Balanced accuracy");
+                final long leaders = ranked.stream()
+                        .filter(row -> Double.compare(row.number("Balanced accuracy"), leading) == 0).count();
+                if (leaders > 1) {
+                    directTies++;
+                } else if (ranked.getFirst().stemmer().endsWith("_RADIXOR")) {
+                    radixorUniqueWins++;
                 }
             }
         }
-        if (radixorWins == comparisons) {
-            output.append("!!! success \"Evidence-based primary-output result\"\n    Radixor achieved the highest balanced accuracy among the evaluated deterministic stemmers for every documented language in both `ALL_WORDS` and `LOWERCASE_GROUPS_ONLY`: **")
-                    .append("first place in all ").append(comparisons).append(" evaluated language-mode matrices, with no exact first-place ties**. ")
-                    .append(directComparisons).append(" matrices include at least one direct comparator; the two Hebrew modes report Radixor independently because no same-language adapter is configured. This statement is limited to the evaluated implementations, versions, dictionaries, adapters, and balanced-accuracy metric; it is not a universal claim about every stemming use case.\n\n");
+        if (directComparisons > 0 && radixorUniqueWins == directComparisons) {
+            output.append("!!! success \"Evidence-based primary-output result\"\n    Across the directly comparable cohort, Radixor achieved the highest balanced accuracy among the evaluated deterministic stemmers for all 33 languages in both `ALL_WORDS` and `LOWERCASE_GROUPS_ONLY`: **")
+                    .append("first place in all ").append(directComparisons)
+                    .append(" directly compared language-mode matrices, with no exact first-place ties**. ")
+                    .append(unopposedMeasurements)
+                    .append(" additional matrices contain only Radixor and therefore establish no comparative rank; ")
+                    .append(undefinedMeasurements)
+                    .append(" matrices have undefined balanced accuracy. This statement is limited to the evaluated implementations, versions, dictionaries, adapters, and balanced-accuracy metric; it is not a universal claim about every stemming use case.\n\n");
         } else {
-            output.append("Radixor ranks first in **").append(radixorWins).append(" of ").append(comparisons)
-                    .append("** documented primary-output language-mode comparisons.\n\n");
+            output.append("Radixor ranks uniquely first in **").append(radixorUniqueWins).append(" of ")
+                    .append(directComparisons)
+                    .append("** directly compared primary-output language-mode matrices; ")
+                    .append(directTies).append(" matrices have an exact first-place tie. ")
+                    .append(unopposedMeasurements).append(" additional matrices contain only Radixor, and ")
+                    .append(undefinedMeasurements).append(" have undefined balanced accuracy.\n\n");
         }
-        output.append("### Per-language winner matrix\n\n| Language | Dictionary mode | Winner | Balanced accuracy | Runner-up | Difference | Exact tie | Deterministic stemmers |\n")
+        output.append("### Per-language result matrix\n\n| Language | Dictionary mode | Best measured result | Balanced accuracy | Runner-up | Difference | Comparison | Deterministic stemmers |\n")
                 .append("|---|---|---|---:|---|---:|---|---:|\n");
         for (Page page : pages.values()) {
             for (String mode : MODES) {
                 final List<ResultRow> ranked = definedPrimaryRows(rows, page.language(), mode);
                 if (ranked.isEmpty()) {
                     output.append('|').append(page.displayName()).append(" (`").append(page.language()).append("`)|")
-                            .append(mode).append("|n/a|n/a|n/a|n/a|n/a|0|\n");
+                            .append(mode).append("|n/a|n/a|n/a|n/a|undefined|0|\n");
                     continue;
                 }
                 final ResultRow winner = ranked.getFirst();
@@ -672,11 +822,12 @@ public final class StemmingQualityDocumentationPublisher {
                         .append(displayStemmer(winner.stemmer())).append('|').append(metric(winner, "Balanced accuracy")).append('|')
                         .append(runner == null ? "n/a" : displayStemmer(runner.stemmer())).append('|')
                         .append(runner == null ? "n/a" : String.format(Locale.ROOT, "%.9f", difference)).append('|')
-                        .append(runner != null && difference == 0.0 ? "yes" : "no").append('|').append(ranked.size()).append("|\n");
+                        .append(runner == null ? "not compared" : difference == 0.0 ? "direct; exact tie" : "direct")
+                        .append('|').append(ranked.size()).append("|\n");
             }
         }
         renderSecondaryLeaders(output, pages, rows);
-        output.append("\n### Win, tie, and placement summary\n\nCounts use `PRIMARY_OUTPUT` only and retain each adapter configuration as a separate stemmer except that language-specific Radixor identifiers are combined as Radixor. Coverage is displayed explicitly; unsupported languages are absent, not losses.\n\n");
+        output.append("\n### Win, tie, and placement summary\n\nCounts use only directly compared `PRIMARY_OUTPUT` matrices and retain each adapter configuration as a separate stemmer except that language-specific Radixor identifiers are combined as Radixor. Radixor-only and undefined matrices are excluded because they establish no placement. Coverage is displayed explicitly; unsupported languages are absent, not losses.\n\n");
         for (String mode : MODES) {
             renderPlacementSummary(output, pages, rows, mode);
         }
@@ -710,15 +861,20 @@ public final class StemmingQualityDocumentationPublisher {
                     .append(format((recall + specificity) / 2.0)).append('|').append(format(precision)).append('|')
                     .append(format(recall)).append('|').append(format(f1)).append("|\n");
         }
-        output.append("\n### Reproducible data\n\n- [Machine-readable quality snapshot](data/")
+        output.append("\n### Reproducible data\n\n- [Machine-readable quality snapshot](../data/")
                 .append(activeSnapshotFileName).append(")\n")
                 .append("- SHA-256: `").append(checksum).append("`\n")
-                .append("- [Linguistic quality methodology](reference/linguistic-quality.md)\n")
-                .append("- [Tested stemmer inventory](reference/tested-stemmers.md)\n")
-                .append("- [Reproducibility and raw data](reference/reproducibility.md)\n")
+                .append("- [Linguistic quality methodology](linguistic-quality.md)\n")
+                .append("- [Tested stemmer inventory](tested-stemmers.md)\n")
+                .append("- [Reproducibility and raw data](reproducibility.md)\n")
                 .append("- Pearson and Spearman correlation files are generated under `build/reports/stemming-quality/`; they are separated by dictionary mode and output policy. Correlation does not establish metric equivalence.\n\n")
                 .append(OVERVIEW_END).append('\n');
         return output.toString();
+    }
+
+    /** Formats a count with the grammatically correct noun form. */
+    static String counted(final long count, final String singular, final String plural) {
+        return count + " " + (count == 1 ? singular : plural);
     }
 
     /** Publishes every deterministic secondary-metric case led by a non-Radixor adapter. */
@@ -769,7 +925,7 @@ public final class StemmingQualityDocumentationPublisher {
         final Map<String, Integer> topThree = new HashMap<>();
         for (String language : pages.keySet()) {
             final List<ResultRow> ranked = definedPrimaryRows(rows, language, mode);
-            if (ranked.isEmpty()) {
+            if (ranked.size() < 2) {
                 continue;
             }
             final double leading = ranked.getFirst().number("Balanced accuracy");

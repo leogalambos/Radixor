@@ -86,6 +86,11 @@ git tag -a "model/<model-id>@<model-version>" \
 git push origin "model/<model-id>@<model-version>"
 ```
 
+The tag-triggered workflow validates and packages only the selected model
+project. Building every dictionary was a one-time bootstrap operation for the
+initial model set, not part of routine releases; normal model updates therefore
+do not require a persistent self-hosted runner.
+
 Wait for **Model Release** to publish
 `org.egothor:radixor-model-<model-id>:<model-version>` successfully before
 publishing the updated catalog.

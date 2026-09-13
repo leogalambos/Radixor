@@ -1,4 +1,4 @@
-# Test Tag Taxonomy and Execution Guide
+# Test tag taxonomy and execution guide
 
 Radixor uses JUnit tags as an explicit execution policy for its test suite.
 

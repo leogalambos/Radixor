@@ -1,4 +1,4 @@
-# Python-C Usage and API
+# Python-C usage and API
 
 Radixor-C mirrors the public stemming API of `radixor` so an application can
 usually switch imports without changing its stemming calls:

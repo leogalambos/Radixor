@@ -38,12 +38,18 @@ import java.util.concurrent.TimeUnit;
 import org.apache.lucene.analysis.LowerCaseFilter;
 import org.apache.lucene.analysis.TokenStream;
 import org.apache.lucene.analysis.ar.ArabicNormalizationFilter;
+import org.apache.lucene.analysis.ar.ArabicStemFilter;
+import org.apache.lucene.analysis.bg.BulgarianStemFilter;
+import org.apache.lucene.analysis.bn.BengaliNormalizationFilter;
+import org.apache.lucene.analysis.bn.BengaliStemFilter;
 import org.apache.lucene.analysis.core.DecimalDigitFilter;
 import org.apache.lucene.analysis.cz.CzechStemFilter;
 import org.apache.lucene.analysis.de.GermanLightStemFilter;
 import org.apache.lucene.analysis.de.GermanMinimalStemFilter;
 import org.apache.lucene.analysis.de.GermanNormalizationFilter;
 import org.apache.lucene.analysis.de.GermanStemFilter;
+import org.apache.lucene.analysis.el.GreekLowerCaseFilter;
+import org.apache.lucene.analysis.el.GreekStemFilter;
 import org.apache.lucene.analysis.es.SpanishLightStemFilter;
 import org.apache.lucene.analysis.es.SpanishMinimalStemFilter;
 import org.apache.lucene.analysis.es.SpanishPluralStemFilter;
@@ -53,7 +59,10 @@ import org.apache.lucene.analysis.fi.FinnishLightStemFilter;
 import org.apache.lucene.analysis.fr.FrenchLightStemFilter;
 import org.apache.lucene.analysis.fr.FrenchMinimalStemFilter;
 import org.apache.lucene.analysis.hu.HungarianLightStemFilter;
+import org.apache.lucene.analysis.id.IndonesianStemFilter;
+import org.apache.lucene.analysis.in.IndicNormalizationFilter;
 import org.apache.lucene.analysis.it.ItalianLightStemFilter;
+import org.apache.lucene.analysis.lv.LatvianStemFilter;
 import org.apache.lucene.analysis.morfologik.MorfologikFilter;
 import org.apache.lucene.analysis.no.NorwegianLightStemFilter;
 import org.apache.lucene.analysis.no.NorwegianMinimalStemFilter;
@@ -114,6 +123,21 @@ public class MultiLanguageStemmerComparisonBenchmark {
     public static class SharedState {
 
         /**
+         * Arabic benchmark state.
+         */
+        private LanguageState arabic;
+
+        /**
+         * Bulgarian benchmark state.
+         */
+        private LanguageState bulgarian;
+
+        /**
+         * Bengali benchmark state.
+         */
+        private LanguageState bengali;
+
+        /**
          * Czech benchmark state.
          */
         private LanguageState czech;
@@ -122,6 +146,21 @@ public class MultiLanguageStemmerComparisonBenchmark {
          * German benchmark state.
          */
         private LanguageState german;
+
+        /**
+         * Greek benchmark state.
+         */
+        private LanguageState greek;
+
+        /**
+         * Indonesian benchmark state.
+         */
+        private LanguageState indonesian;
+
+        /**
+         * Latvian benchmark state.
+         */
+        private LanguageState latvian;
 
         /**
          * Spanish benchmark state.
@@ -195,8 +234,14 @@ public class MultiLanguageStemmerComparisonBenchmark {
          */
         @Setup(Level.Trial)
         public void setUp() throws IOException {
+            this.arabic = load(StemmerPatchTrieLoader.Language.AR);
+            this.bulgarian = load(StemmerPatchTrieLoader.Language.BG_BG);
+            this.bengali = load(StemmerPatchTrieLoader.Language.BN_BD);
             this.czech = load(StemmerPatchTrieLoader.Language.CS_CZ);
             this.german = load(StemmerPatchTrieLoader.Language.DE_DE);
+            this.greek = load(StemmerPatchTrieLoader.Language.EL_GR);
+            this.indonesian = load(StemmerPatchTrieLoader.Language.ID_ID);
+            this.latvian = load(StemmerPatchTrieLoader.Language.LV_LV);
             this.spanish = load(StemmerPatchTrieLoader.Language.ES_ES);
             this.persian = load(StemmerPatchTrieLoader.Language.FA_IR);
             this.finnish = load(StemmerPatchTrieLoader.Language.FI_FI);
@@ -218,6 +263,24 @@ public class MultiLanguageStemmerComparisonBenchmark {
      */
     @State(Scope.Thread)
     public static class LuceneFilterState {
+
+        /**
+         * Arabic stem filter with analyzer-equivalent normalization.
+         */
+        private final FilterPipeline arabicStem = new FilterPipeline(
+                input -> new ArabicStemFilter(arabicNormalize(input)));
+
+        /**
+         * Bulgarian stem filter.
+         */
+        private final FilterPipeline bulgarianStem = new FilterPipeline(
+                input -> new BulgarianStemFilter(lowercase(input)));
+
+        /**
+         * Bengali stem filter with analyzer-equivalent normalization.
+         */
+        private final FilterPipeline bengaliStem = new FilterPipeline(
+                input -> new BengaliStemFilter(bengaliNormalize(input)));
 
         /**
          * Czech stem filter.
@@ -242,6 +305,24 @@ public class MultiLanguageStemmerComparisonBenchmark {
          */
         private final FilterPipeline germanMinimalStem = new FilterPipeline(
                 input -> new GermanMinimalStemFilter(germanNormalize(input)));
+
+        /**
+         * Greek stem filter with Greek-specific lower-case normalization.
+         */
+        private final FilterPipeline greekStem = new FilterPipeline(
+                input -> new GreekStemFilter(new GreekLowerCaseFilter(input)));
+
+        /**
+         * Indonesian stem filter.
+         */
+        private final FilterPipeline indonesianStem = new FilterPipeline(
+                input -> new IndonesianStemFilter(lowercase(input)));
+
+        /**
+         * Latvian stem filter.
+         */
+        private final FilterPipeline latvianStem = new FilterPipeline(
+                input -> new LatvianStemFilter(lowercase(input)));
 
         /**
          * Spanish light stem filter.
@@ -402,6 +483,81 @@ public class MultiLanguageStemmerComparisonBenchmark {
     }
 
     /**
+     * Runs Radixor over the Arabic corpus.
+     *
+     * @param sharedState shared benchmark state
+     * @param blackhole   result sink
+     */
+    @Benchmark
+    public void arabicRadixor(final SharedState sharedState, final Blackhole blackhole) {
+        runRadixor(sharedState.arabic, blackhole);
+    }
+
+    /**
+     * Runs Lucene ArabicStemFilter over the Arabic corpus.
+     *
+     * @param sharedState shared benchmark state
+     * @param filterState reusable filter state
+     * @param blackhole   result sink
+     * @throws IOException if Lucene token streaming fails
+     */
+    @Benchmark
+    public void arabicLuceneArabicStemFilter(final SharedState sharedState, final LuceneFilterState filterState,
+            final Blackhole blackhole) throws IOException {
+        filterState.arabicStem.run(sharedState.arabic.tokens, blackhole);
+    }
+
+    /**
+     * Runs Radixor over the Bulgarian corpus.
+     *
+     * @param sharedState shared benchmark state
+     * @param blackhole   result sink
+     */
+    @Benchmark
+    public void bulgarianRadixor(final SharedState sharedState, final Blackhole blackhole) {
+        runRadixor(sharedState.bulgarian, blackhole);
+    }
+
+    /**
+     * Runs Lucene BulgarianStemFilter over the Bulgarian corpus.
+     *
+     * @param sharedState shared benchmark state
+     * @param filterState reusable filter state
+     * @param blackhole   result sink
+     * @throws IOException if Lucene token streaming fails
+     */
+    @Benchmark
+    public void bulgarianLuceneBulgarianStemFilter(final SharedState sharedState, final LuceneFilterState filterState,
+            final Blackhole blackhole) throws IOException {
+        filterState.bulgarianStem.run(sharedState.bulgarian.tokens, blackhole);
+    }
+
+    /**
+     * Runs Radixor over the Bengali corpus.
+     *
+     * @param sharedState shared benchmark state
+     * @param blackhole   result sink
+     */
+    @Benchmark
+    public void bengaliRadixor(final SharedState sharedState, final Blackhole blackhole) {
+        runRadixor(sharedState.bengali, blackhole);
+    }
+
+    /**
+     * Runs Lucene BengaliStemFilter over the Bengali corpus.
+     *
+     * @param sharedState shared benchmark state
+     * @param filterState reusable filter state
+     * @param blackhole   result sink
+     * @throws IOException if Lucene token streaming fails
+     */
+    @Benchmark
+    public void bengaliLuceneBengaliStemFilter(final SharedState sharedState, final LuceneFilterState filterState,
+            final Blackhole blackhole) throws IOException {
+        filterState.bengaliStem.run(sharedState.bengali.tokens, blackhole);
+    }
+
+    /**
      * Runs Radixor over the Czech corpus.
      *
      * @param sharedState shared benchmark state
@@ -490,6 +646,81 @@ public class MultiLanguageStemmerComparisonBenchmark {
         for (final String token : sharedState.german.tokens) {
             blackhole.consume(Cistem.stem(token));
         }
+    }
+
+    /**
+     * Runs Radixor over the Greek corpus.
+     *
+     * @param sharedState shared benchmark state
+     * @param blackhole   result sink
+     */
+    @Benchmark
+    public void greekRadixor(final SharedState sharedState, final Blackhole blackhole) {
+        runRadixor(sharedState.greek, blackhole);
+    }
+
+    /**
+     * Runs Lucene GreekStemFilter over the Greek corpus.
+     *
+     * @param sharedState shared benchmark state
+     * @param filterState reusable filter state
+     * @param blackhole   result sink
+     * @throws IOException if Lucene token streaming fails
+     */
+    @Benchmark
+    public void greekLuceneGreekStemFilter(final SharedState sharedState, final LuceneFilterState filterState,
+            final Blackhole blackhole) throws IOException {
+        filterState.greekStem.run(sharedState.greek.tokens, blackhole);
+    }
+
+    /**
+     * Runs Radixor over the Indonesian corpus.
+     *
+     * @param sharedState shared benchmark state
+     * @param blackhole   result sink
+     */
+    @Benchmark
+    public void indonesianRadixor(final SharedState sharedState, final Blackhole blackhole) {
+        runRadixor(sharedState.indonesian, blackhole);
+    }
+
+    /**
+     * Runs Lucene IndonesianStemFilter over the Indonesian corpus.
+     *
+     * @param sharedState shared benchmark state
+     * @param filterState reusable filter state
+     * @param blackhole   result sink
+     * @throws IOException if Lucene token streaming fails
+     */
+    @Benchmark
+    public void indonesianLuceneIndonesianStemFilter(final SharedState sharedState,
+            final LuceneFilterState filterState, final Blackhole blackhole) throws IOException {
+        filterState.indonesianStem.run(sharedState.indonesian.tokens, blackhole);
+    }
+
+    /**
+     * Runs Radixor over the Latvian corpus.
+     *
+     * @param sharedState shared benchmark state
+     * @param blackhole   result sink
+     */
+    @Benchmark
+    public void latvianRadixor(final SharedState sharedState, final Blackhole blackhole) {
+        runRadixor(sharedState.latvian, blackhole);
+    }
+
+    /**
+     * Runs Lucene LatvianStemFilter over the Latvian corpus.
+     *
+     * @param sharedState shared benchmark state
+     * @param filterState reusable filter state
+     * @param blackhole   result sink
+     * @throws IOException if Lucene token streaming fails
+     */
+    @Benchmark
+    public void latvianLuceneLatvianStemFilter(final SharedState sharedState, final LuceneFilterState filterState,
+            final Blackhole blackhole) throws IOException {
+        filterState.latvianStem.run(sharedState.latvian.tokens, blackhole);
     }
 
     /**
@@ -988,6 +1219,35 @@ public class MultiLanguageStemmerComparisonBenchmark {
      */
     private static TokenStream lowercase(final TokenStream input) {
         return new LowerCaseFilter(input);
+    }
+
+    /**
+     * Adds the normalization path used by Lucene's Arabic analyzer before Arabic
+     * stemming.
+     *
+     * @param input input token stream
+     * @return normalized stream
+     */
+    private static TokenStream arabicNormalize(final TokenStream input) {
+        TokenStream result = lowercase(input);
+        result = new DecimalDigitFilter(result);
+        result = new ArabicNormalizationFilter(result);
+        return result;
+    }
+
+    /**
+     * Adds the normalization path used by Lucene's Bengali analyzer before Bengali
+     * stemming.
+     *
+     * @param input input token stream
+     * @return normalized stream
+     */
+    private static TokenStream bengaliNormalize(final TokenStream input) {
+        TokenStream result = lowercase(input);
+        result = new DecimalDigitFilter(result);
+        result = new IndicNormalizationFilter(result);
+        result = new BengaliNormalizationFilter(result);
+        return result;
     }
 
     /**

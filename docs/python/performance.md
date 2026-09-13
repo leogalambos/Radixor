@@ -1,4 +1,6 @@
-# Performance (Python Runtimes)
+<a id="performance-python-runtimes"></a>
+
+# Performance for Python runtimes
 
 This page reports **runtime stemming throughput** of Python (PyO3) against
 common Python stemmers, and — crucially — documents exactly how the comparison
@@ -58,8 +60,8 @@ where it **cannot** be neutralized the effect is described.
    performs its own lowercasing and German umlaut normalization internally and
    cannot be told to skip it, so CISTEM does *slightly more* normalization work
    than the others. This
-   unavoidable extra work biases the comparison modestly **in radixor's
-   favour**, not CISTEM's.
+   unavoidable extra work biases the comparison modestly **in Radixor's
+   favor**, not CISTEM's.
 3. **Hidden delegation — neutralized.** `snowballstemmer` delegates to PyStemmer
    when PyStemmer is installed (they become the same C code). The harness
    bypasses that and uses snowballstemmer's genuine pure-Python backend, and
@@ -183,7 +185,7 @@ measures only `N=100` and does not claim a CISTEM scaling curve across batch
 sizes. CISTEM is a compact ~40-rule German heuristic with no dictionary — a
 different design point that trades coverage for simplicity. Because CISTEM's
 unavoidable normalization work modestly biases the measurement in Radixor's
-favour (point 2 above), the 19.08× result is not a perfectly
+favor (point 2 above), the 19.08× result is not a perfectly
 normalization-matched ratio.
 
 The all-language Gradle task does not measure stage-level profiling or cached

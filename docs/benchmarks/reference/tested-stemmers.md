@@ -1,8 +1,8 @@
-# Tested Stemmer Inventory
+# Tested stemmer inventory
 
 The JMH adapter registry is authoritative for evaluated implementations and language mappings. Names below describe the implementation actually invoked, not an abstract algorithm in every possible implementation. Unsupported language combinations are omitted rather than scored as failures.
 
-| Family or implementation | Upstream / attribution | Tested version or revision | Evaluated scope | Output capability and adapter behaviour | Interpretation notes |
+| Family or implementation | Upstream / attribution | Tested version or revision | Evaluated scope | Output capability and adapter behavior | Interpretation notes |
 | --- | --- | --- | --- | --- | --- |
 | Radixor | Egothor / Radixor project | Base commit and measured working-tree state recorded on the environment page | All 143 default languages have quality and benchmark pages; speed covers 144 user-facing models including optional PoliMorf | Deterministic preferred patch via `get`; ranked distinct alternatives via `getAll`; primary is always included | Dictionary-trained compiled patch trie. Default rows use each language's stable default model ID. |
 | Apache Lucene language stem filters | Apache Lucene project | 10.5.0 | Adapter-declared language-specific subsets | TokenFilter lifecycle and language normalization match JMH; normally single-output | Light, minimal, possessive, and language stem filters deliberately implement different scopes. Narrow scope is not a defect. |

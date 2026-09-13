@@ -1,4 +1,4 @@
-# Java Programmatic Usage
+# Java programmatic usage
 
 Radixor code and model data are separate runtime components. Every example on
 this page requires `org.egothor:radixor:<latest-java-version>` as an

@@ -1,4 +1,4 @@
-# English Dictionary Coverage Benchmark
+# English dictionary coverage benchmark
 
 `EnglishRadixorDictionaryCoverageBenchmark` builds Radixor from deterministic slices of the English dictionary rows and evaluates accuracy against the complete dictionary. The speed method then stems the full changed-token English timing corpus.
 
@@ -31,7 +31,7 @@ The speed cells are JMH point estimates with their 99.9% score errors. The 100% 
 | 20% | 20.000% | 93.821% | 80.174% | 97.406% | 16.065 | 2.378 | 77.0 |
 | 10% | 10.000% | 93.057% | 77.327% | 97.190% | 16.297 | 2.881 | 78.1 |
 
-## Column Meanings
+## Column meanings
 
 - `Used rows`: requested deterministic percentage of English dictionary rows used to build the trie.
 - `Actual row ratio`: selected rows divided by all parsed English dictionary rows.
@@ -44,7 +44,7 @@ The speed cells are JMH point estimates with their 99.9% score errors. The 100% 
 
 For non-English languages, the same principle applies: dictionary-driven Radixor quality depends on the amount and consistency of the language resource, while contracted tries reduce the cost of uniform regions in the compiled lookup graph. The English table is the clearest because the English resource is large and the benchmark can show gradual deterministic reductions from 100% to 10%.
 
-## Why The Historical Porter Ratio Changed
+## Why the historical Porter ratio changed
 
 The historical English benchmark in `HEAD` used synthetic lexical families. Its `familyCount=5000` parameter generated roughly 70,000 artificial tokens rather than measuring the complete real English dictionary resource. That older workload was useful as a low-level stress test, but it was not a dictionary-quality comparison. Many synthetic tokens were not present in the Radixor dictionary, so Radixor often executed a fast miss path where lookup returned `null` and no patch command was applied.
 

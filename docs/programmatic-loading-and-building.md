@@ -1,4 +1,4 @@
-# Loading and Building Stemmers in Java
+# Loading and building stemmers in Java
 
 This document explains how to acquire a compiled Radixor stemmer in Java.
 

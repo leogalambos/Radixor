@@ -402,14 +402,14 @@ def render_finnish_case_study(
     pystemmer_throughput = 1000.0 / values["fi", "PyStemmer"]
     pyo3_ratio = values["fi", "PyStemmer"] / values["fi", "radixor"]
     c_ratio = values["fi", "PyStemmer"] / values["fi", "radixor-c"]
-    return f'''    <h2 class="rx2-case-heading">Quality and speed you can trust — Finnish case study</h2>
+    return f'''    <h2 class="rx2-case-heading">Java reference agreement and Python runtime — Finnish case study</h2>
     <section class="rx2-case-table">
       <div class="rx2-case-head"><span></span><span><img src="{{{{ base_url }}}}/assets/images/radixor-logo.png" alt=""> Radixor</span><span class="snow">❄ Snowball Finnish</span><span class="adv"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2"/><path d="m10 16 4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Radixor advantage</span></div>
       <div class="rx2-case-row"><span><i><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 23a12 12 0 1 1 22 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="m16 20 6-8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="16" cy="20" r="2" fill="currentColor"/></svg></i><b>Balanced accuracy</b><small>Java quality evaluation · higher is better</small></span><strong>{radixor_balanced:.2f}</strong><span>{snowball_balanced:.2f}</span><b class="green">+{balanced_advantage:.2f}% <small>higher</small></b></div>
       <div class="rx2-case-row"><span><i class="dots">◌</i><b>Under-stemming</b><small>Java quality evaluation · lower is better</small></span><strong>{radixor_under:.2f}%</strong><b class="red">{snowball_under:.2f}%</b><b class="green">{under_reduction:.2f}% <small>lower</small></b></div>
       <div class="rx2-case-row"><span><i><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 26V16M13 26V11M20 26V6M27 26V3" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></i><b>Python PyO3 speed</b><small>batch N=100 · higher ratio is faster</small></span><strong>{pyo3_ratio:.2f}× <small>vs PyStemmer</small></strong><span>1.00× <small>PyStemmer baseline</small></span><b class="green">{pyo3_ratio:.2f}× <small>faster</small></b></div>
     </section>
-    <p class="rx2-case-note"><strong>Java quality evaluation:</strong> balanced accuracy and under-stemming use the shared Finnish model-quality evidence; no Python quality evaluation is implied. <strong>Python runtime:</strong> PyO3 measured {pyo3_throughput:.2f}M words/s versus PyStemmer 3.1.0 at {pystemmer_throughput:.2f}M words/s ({pyo3_ratio:.2f}×), and Python-C measured {c_ratio:.2f}×, all at batch size N=100.</p>'''
+    <p class="rx2-case-note"><strong>Java same-resource agreement:</strong> balanced accuracy and under-stemming use a Finnish model trained from the lexical resource that defines the reference relation. This is not independent external linguistic validation, and no Python quality evaluation is implied. <strong>Python runtime:</strong> PyO3 measured {pyo3_throughput:.2f}M words/s versus PyStemmer 3.1.0 at {pystemmer_throughput:.2f}M words/s ({pyo3_ratio:.2f}×), and Python-C measured {c_ratio:.2f}×, all at batch size N=100.</p>'''
 
 
 def publish_landing_summary(
@@ -517,7 +517,7 @@ def publish_landing_summary(
         f'{py["wins"]}/{py["comparisons"]} comparisons through PyO3 and '
         f'{c["wins"]}/{c["comparisons"]} through Python-C. The geometric-mean speedups are '
         f'{py["geomean"]:.3f}× and {c["geomean"]:.3f}× respectively. Each ratio is PyStemmer '
-        f'ns/word divided by Radixor ns/word, so values above 1 favour Radixor. PyStemmer has no '
+        f'ns/word divided by Radixor ns/word, so values above 1 favor Radixor. PyStemmer has no '
         f'direct {missing_text} comparator. The chart shows '
         f'PyO3 throughput; Python-C spans {c_minimum:.2f}M–{c_maximum:.2f}M words/s. '
         '<a href="{{ base_url }}/python/performance/">View the complete Python benchmarks →</a></p>'

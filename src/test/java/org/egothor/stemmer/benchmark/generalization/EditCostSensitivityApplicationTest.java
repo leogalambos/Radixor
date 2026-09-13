@@ -43,6 +43,7 @@ import java.util.Set;
 import org.egothor.stemmer.CompiledPatchCommand;
 import org.egothor.stemmer.FrequencyTrie;
 import org.egothor.stemmer.PatchCommandEncoder;
+import org.egothor.stemmer.StemmerPatchTrieLoader.Language;
 import org.egothor.stemmer.benchmark.generalization.EditCostSensitivityApplication.CostConfig;
 import org.egothor.stemmer.benchmark.generalization.EditCostSensitivityApplication.DictionaryRow;
 import org.egothor.stemmer.benchmark.generalization.EditCostSensitivityApplication.Viability;
@@ -101,6 +102,17 @@ final class EditCostSensitivityApplicationTest {
         assertThrows(IllegalArgumentException.class,
                 () -> EditCostSensitivityApplication.selectConfigurations("D10I10R10M0"),
                 "A scale-duplicate label omitted from the normalized grid must be rejected.");
+    }
+
+    @Test
+    @DisplayName("language filter should select an explicit continuation shard")
+    void languageFilterShouldSelectExplicitShard() {
+        assertEquals(List.of(Language.AR, Language.CA_ES, Language.TR_TR),
+                EditCostSensitivityApplication.selectLanguages("AR,CA_ES,TR_TR"));
+        assertThrows(IllegalArgumentException.class,
+                () -> EditCostSensitivityApplication.selectLanguages("AR,NOT_A_LANGUAGE"));
+        assertThrows(IllegalArgumentException.class,
+                () -> EditCostSensitivityApplication.selectLanguages("AR,AR"));
     }
 
     @Test

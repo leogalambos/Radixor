@@ -1,23 +1,24 @@
-# Quality and Operations
+# Quality and operations
 
-This document describes the engineering standards, quality posture, and operational model of **Radixor**.
-
-It is intentionally broader than a test checklist. The purpose of the project is not only to provide a fast stemmer, but to provide one whose behavior is explainable, measurable, reproducible, and straightforward to audit. That objective influences both the implementation style and the surrounding operational practices.
+This page owns the test taxonomy, deterministic-build checks, quality gates,
+and routine operational verification. Benchmark results and interpretation live
+under [Benchmarking](benchmarking.md); application lifecycle guidance lives in
+[Java Integration Deep Dive](integration-deep-dive.md); support and security
+commitments live in [Trust, Security and Support](trust-security-and-support.md).
 
 ## Engineering position
 
-Radixor is developed with a strong preference for objective quality signals over informal confidence.
-
-In practical terms, that means the project emphasizes:
+Radixor uses independently inspectable signals:
 
 - deterministic behavior,
 - reproducible compiled artifacts,
-- very high structural test coverage,
-- very high mutation resistance,
+- structural test coverage,
+- mutation testing,
 - explicit benchmark methodology,
 - minimal operational ambiguity in deployment.
 
-This is not treated as a cosmetic quality layer added after the implementation. It is part of the design goal of the project itself.
+The [published reports](reports.md) expose the current output of these checks;
+the checks, rather than this description, are the evidence.
 
 ## Why quality discipline matters here
 
@@ -32,13 +33,15 @@ A stemmer can appear deceptively simple from the outside. In practice, however, 
 
 A defect in any one of these layers can produce subtle and difficult-to-detect errors, including silent ranking drift, loss of ambiguity information, reconstruction inconsistencies, or incorrect stemming outcomes under only a narrow subset of inputs.
 
-For that reason, Radixor aims to be validated not only by example-based tests, but by a broader quality model that combines functional testing, mutation testing, coverage analysis, benchmark visibility, and artifact publication.
+Radixor therefore combines example-based and structural tests with mutation
+testing, coverage analysis, benchmark visibility, and artifact publication.
 
 ## Determinism and reproducibility
 
 Determinism is a foundational property of the project.
 
-Given the same dictionary input and the same reduction settings, the project aims to produce:
+Given the same dictionary input and the same reduction settings, the build
+produces:
 
 - the same compiled trie semantics,
 - the same local value ordering,
@@ -56,7 +59,8 @@ A deterministic system is easier to test, easier to reason about, and safer to i
 
 ## Test strategy
 
-The project is intended to maintain very high confidence in both core correctness and behavioral stability.
+The test suite separates fast safety checks, semantic coverage, integration,
+compatibility, release confidence, and extended robustness work.
 
 The recommended execution strategy is defined by the tagged test profiles in [Test taxonomy and execution filtering](test-taxonomy-and-filtering.md). In practice, teams can execute profile tasks directly:
 
@@ -99,7 +103,10 @@ Mutation testing is especially important for this project because it helps disti
 
 A project can report high line or branch coverage while still failing to detect semantically dangerous implementation drift. Mutation testing provides a stronger objective signal: whether the test suite actually notices meaningful behavioral changes.
 
-For Radixor, very high mutation scores are therefore part of the intended engineering standard, not an optional vanity metric.
+For Radixor, mutation scores are an engineering signal for whether tests detect
+behavioral changes in compact, branch-sensitive algorithms. They complement
+coverage and targeted correctness tests; they do not by themselves establish
+software quality.
 
 ### Boundary and negative-path validation
 
@@ -117,46 +124,36 @@ These cases are important because many real integration failures occur at the bo
 
 ## Quality signals and published evidence
 
-The project publishes durable quality artifacts through GitHub Pages so that important signals remain externally inspectable rather than existing only as transient CI output.
-
-Those published surfaces include:
+GitHub Pages retains the following revision-specific outputs rather than
+leaving them only in transient CI logs:
 
 - unit test results,
 - coverage reports,
 - mutation testing reports,
 - static analysis reports,
 - benchmark outputs,
-- software composition artifacts.
+- software-composition artifacts.
 
-This publication model improves transparency and makes it easier to inspect the project’s quality posture without having to reconstruct the CI environment locally.
+The canonical [Reports and published build artifacts](reports.md) inventory
+links each current report, the retained historical builds, stable aliases, and
+publication behavior. [Benchmarking](benchmarking.md) defines how to interpret
+measured results; a report's presence alone is not a quality conclusion.
+
+<span id="preparation-phase"></span>
+<span id="runtime-phase"></span>
 
 ## Operational model
 
-Radixor is designed around a clean separation between preparation-time work and runtime execution.
-
-### Preparation phase
-
-Preparation includes:
-
-- creating or refining dictionary data,
-- compiling the dictionary into a reduced read-only trie,
-- validating the resulting artifact,
-- persisting it as a deployable binary stemmer.
-
-### Runtime phase
-
-Runtime usage is intentionally simpler:
-
-- load the compiled artifact,
-- reuse the resulting trie,
-- perform fast lookups and patch application,
-- avoid rebuilding or reparsing during live request handling.
-
-This separation reduces startup unpredictability, keeps runtime behavior stable, and makes deployment artifacts explicit.
+Preparation creates or refines dictionary data, compiles and validates a
+reduced read-only trie, and can persist a deployable binary stemmer. Runtime
+loads that artifact once, reuses it, and performs only lookup and patch
+application. [Java integration deep dive](integration-deep-dive.md) owns the
+complete deployment workflow, lifecycle, concurrency, observability, and
+rollout checklist.
 
 ## Production posture
 
-For production use, the preferred model is straightforward:
+The production sequence is:
 
 1. prepare or refine the lexical resource,
 2. compile it offline,
@@ -164,7 +161,7 @@ For production use, the preferred model is straightforward:
 4. deploy the compiled binary,
 5. load it once and reuse it.
 
-This model has several advantages:
+This sequence provides:
 
 - no runtime compilation cost,
 - no repeated parsing overhead,
@@ -174,83 +171,51 @@ This model has several advantages:
 
 ## Auditability and dependency posture
 
-Radixor deliberately avoids external runtime dependencies.
-
-That choice serves a practical engineering goal: the project should be easy to audit from both a correctness and a security perspective, without forcing downstream users to reason through a large dependency graph or a complex software supply chain for core functionality.
-
-A dependency-free core does not make a project automatically secure, but it does simplify several important activities:
-
-- source review,
-- behavioral auditing,
-- release inspection,
-- software composition analysis,
-- long-term maintenance.
-
-In operational terms, this means there is less hidden behavior outside the project’s own codebase and less need to evaluate third-party runtime libraries for the core implementation path.
+The dependency surface, input trust boundaries, artifact checks, and limits of
+checksum verification are security concerns. They are documented in
+[Trust, security, and support](trust-security-and-support.md#dependency-and-artifact-trust).
 
 ## Security-minded operational guidance
 
-The project’s operational simplicity should be preserved in deployment practice.
-
-Recommended principles include:
-
-- treat source dictionaries as controlled inputs,
-- generate compiled artifacts in known build environments,
-- version compiled artifacts explicitly,
-- avoid loading untrusted binary stemmer files,
-- keep benchmark, test, and quality outputs attached to the same revision that produced the artifact.
-
-These practices support traceability and reduce ambiguity about what exactly is running in production.
+Treat source dictionaries and compiled artifacts as controlled inputs. The
+canonical security page explains private vulnerability reporting, hostile or
+oversized input, decompression and native-memory risks, supply-chain integrity,
+and the evidence expected from a controlled build.
 
 ## Performance as a quality concern
 
-Performance is not isolated from quality; for Radixor, it is part of the project’s engineering contract.
-
-The benchmark suite exists to make throughput behavior measurable and historically visible. At the same time, benchmark interpretation must remain disciplined. Absolute numbers can vary by environment, especially when published through shared CI infrastructure. Sustained relative behavior and reproducible local benchmark methodology are more meaningful than one-off raw figures.
-
-This is why benchmarking belongs alongside testing and reporting rather than outside the quality discussion altogether.
+The benchmark suite makes throughput historically visible, but a timing result
+is meaningful only with its workload, quality result, hardware, uncertainty,
+and provenance. [Benchmarking](benchmarking.md) owns these interpretation rules
+and separates reference agreement, held-out generalization, and runtime timing.
 
 ## Operational observability
 
-Radixor itself is intentionally small and does not attempt to become an observability framework. Instead, integrations should provide the surrounding operational visibility that production systems require.
-
-Typical integration-level observability includes:
-
-- reporting load failures,
-- monitoring startup artifact loading,
-- measuring lookup throughput in the host application,
-- tracking memory usage of loaded compiled tries,
-- optionally sampling ambiguity-heavy cases when `getAll()` is part of the application logic.
-
-The project’s role is to remain deterministic and inspectable enough that such operational signals are meaningful.
+Radixor is not an observability framework. The host application owns load
+failure reporting, startup monitoring, throughput and memory measurements, and
+any sampling of ambiguity-heavy results. These practices are part of the
+[integration lifecycle](integration-deep-dive.md#operational-checklist).
 
 ## What feedback is most valuable
 
-Feedback is especially valuable when it improves the objectivity or professional rigor of the project.
-
-That includes, for example:
-
-- defects in behavioral correctness,
-- weaknesses in reduction semantics or edge-case handling,
-- benchmark methodology issues,
-- gaps in tests or mutation resistance,
-- ambiguities in published reports,
-- opportunities to improve auditability, reproducibility, or operational clarity.
-
-Project feedback is most useful when it helps strengthen the project as an implementation that can be trusted, reviewed, and maintained at a professional standard.
+Report ordinary defects and documentation problems through the public channel
+listed in [Trust, security, and support](trust-security-and-support.md#support-and-ordinary-defects).
+Use private vulnerability reporting for security details.
 
 ## Practical summary
 
-Radixor aims to combine:
+Radixor combines:
 
 - strong algorithmic performance,
 - deterministic behavior,
-- very high validation standards,
+- explicit validation standards,
 - transparent published quality evidence,
 - low operational ambiguity,
 - easy auditability of the core implementation.
 
-That combination is central to the identity of the project. The goal is not merely to be fast, but to be fast in a way that remains explainable, testable, reproducible, and professionally defensible.
+The relevant quality claim is not speed alone. Measurements remain useful only
+when the behavior is explainable, testable, reproducible, and tied to the
+documented artifact and revision.
 
 ## Related documentation
 

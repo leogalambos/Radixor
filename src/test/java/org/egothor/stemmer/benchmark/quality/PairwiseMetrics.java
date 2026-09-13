@@ -33,7 +33,7 @@ package org.egothor.stemmer.benchmark.quality;
 import java.util.OptionalDouble;
 
 /**
- * Derives scientifically labelled pairwise confusion metrics from unrounded raw counts.
+ * Derives scientifically labeled pairwise confusion metrics from unrounded raw counts.
  * Undefined ratios are represented by empty optionals; no method returns NaN or infinity.
  */
 public record PairwiseMetrics(long truePositivePairs, long falsePositivePairs, long falseNegativePairs,

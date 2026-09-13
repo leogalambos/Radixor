@@ -80,7 +80,7 @@ import org.egothor.stemmer.benchmark.quality.QualityResult;
  * configurations.
  *
  * <p>
- * For every bundled language, deterministic split seed, and non-redundant
+ * For every selected language, deterministic split seed, and non-redundant
  * combination of (delete, insert, replace, match) costs drawn from the
  * configured value sets, the application:
  * <ol>
@@ -208,9 +208,10 @@ public final class EditCostSensitivityApplication {
      *
      * @param arguments output CSV path, Radixor Java version, source revision,
      *                  source state, generator source path, optionally one long
-     *                  seed (or {@code all}), and optionally an exact
-     *                  {@link StemmerPatchTrieLoader.Language} name, and optionally
-     *                  one exact cost label such as {@code D1I1R1M0}
+     *                  seed (or {@code all}), a comma-separated list of exact
+     *                  {@link StemmerPatchTrieLoader.Language} names (or
+     *                  {@code all}), and optionally one exact cost label such as
+     *                  {@code D1I1R1M0}
      * @throws IOException when a model dictionary cannot be read or the CSV cannot
      *                     be written
      * @throws IllegalArgumentException if the argument count, seed, or language
@@ -254,7 +255,7 @@ public final class EditCostSensitivityApplication {
     private static RunOptions parseArguments(final String... arguments) throws IOException {
         if (arguments.length < REQUIRED_ARGUMENT_COUNT || arguments.length > MAXIMUM_ARGUMENT_COUNT) {
             throw new IllegalArgumentException("Expected: output-csv Radixor-Java-version source-revision "
-                    + "source-state generator-source [seed|all [language-name [cost-label]]]");
+                    + "source-state generator-source [seed|all [language-names|all [cost-label]]]");
         }
         final Path output = Path.of(arguments[0]);
         final ExperimentProvenance provenance = new ExperimentProvenance(requireText(arguments[1],
@@ -345,16 +346,30 @@ public final class EditCostSensitivityApplication {
         return dataRows;
     }
 
-    /** Resolves an optional exact language filter. */
-    private static List<StemmerPatchTrieLoader.Language> selectLanguages(final String languageFilter) {
+    /** Resolves an optional comma-separated language filter. */
+    /* default */ static List<StemmerPatchTrieLoader.Language> selectLanguages(final String languageFilter) {
+        final Set<String> requested = new HashSet<>();
+        if (languageFilter != null && !"ALL".equals(languageFilter)) {
+            for (final String name : languageFilter.split(",", -1)) {
+                final String normalized = name.trim();
+                if (normalized.isEmpty()) {
+                    throw new IllegalArgumentException("Language filter contains an empty name: " + languageFilter);
+                }
+                if (!requested.add(normalized)) {
+                    throw new IllegalArgumentException("Language filter contains a duplicate name: " + normalized);
+                }
+            }
+        }
         final List<StemmerPatchTrieLoader.Language> languages = new ArrayList<>();
         for (final StemmerPatchTrieLoader.Language candidate : StemmerPatchTrieLoader.Language.values()) {
-            if (languageFilter == null || "ALL".equals(languageFilter) || candidate.name().equals(languageFilter)) {
+            if (requested.isEmpty() || requested.contains(candidate.name())) {
                 languages.add(candidate);
             }
         }
-        if (languages.isEmpty()) {
-            throw new IllegalArgumentException("No language matches filter: " + languageFilter);
+        if (!requested.isEmpty() && languages.size() != requested.size()) {
+            final Set<String> unmatched = new HashSet<>(requested);
+            languages.stream().map(Enum::name).forEach(unmatched::remove);
+            throw new IllegalArgumentException("Unknown language names in filter: " + unmatched);
         }
         return List.copyOf(languages);
     }

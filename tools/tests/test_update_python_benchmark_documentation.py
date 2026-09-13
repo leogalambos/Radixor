@@ -110,7 +110,7 @@ def test_chart_geography_uses_authoritative_standard_model_mapping() -> None:
 
 def test_finnish_case_study_inputs_are_active_quality_rows() -> None:
     quality = MODULE.read_finnish_quality(
-        REPOSITORY / "docs/benchmarks/data/stemming-quality-2026-09-11.csv"
+        REPOSITORY / "docs/benchmarks/data/stemming-quality-2026-09-13.csv"
     )
 
     assert quality == {
@@ -125,7 +125,7 @@ def test_publication_inputs_must_be_active_and_geography_canonical() -> None:
     data = REPOSITORY / "docs/benchmarks/data"
     active_csv = data / "python-all-languages-batch-2026-09-11.csv"
     active_json = data / "python-all-languages-batch-2026-09-11.json"
-    active_quality = data / "stemming-quality-2026-09-11.csv"
+    active_quality = data / "stemming-quality-2026-09-13.csv"
     geography = data / "homepage-language-geography.csv"
 
     MODULE.verify_publication_inputs(
@@ -183,7 +183,7 @@ def test_documented_python_publisher_command_tracks_required_inputs() -> None:
     expected = {
         "--csv": "docs/benchmarks/data/python-all-languages-batch-2026-09-11.csv",
         "--json": "docs/benchmarks/data/python-all-languages-batch-2026-09-11.json",
-        "--quality": "docs/benchmarks/data/stemming-quality-2026-09-11.csv",
+        "--quality": "docs/benchmarks/data/stemming-quality-2026-09-13.csv",
         "--geography": "docs/benchmarks/data/homepage-language-geography.csv",
     }
     for option, value in expected.items():
@@ -356,7 +356,7 @@ def test_published_snapshot_and_homepage_match_current_cohorts() -> None:
     )
     assert case_study is not None
     case = case_study.group(1)
-    assert "Quality and speed you can trust — Finnish case study" in case
+    assert "Java reference agreement and Python runtime — Finnish case study" in case
     assert "0.98" in case
     assert "0.74" in case
     assert "+33.11%" in case
@@ -370,6 +370,7 @@ def test_published_snapshot_and_homepage_match_current_cohorts() -> None:
     assert "1.00×" in case
     assert re.search(r"\d+\.\d{3,}", case) is None
     assert "no Python quality evaluation is implied" in case
+    assert "not independent external linguistic validation" in case
     assert landing.index(MODULE.FINNISH_CASE_END) < landing.index(
         "<!-- JAVA-LANGUAGE-PAGES:START -->"
     )

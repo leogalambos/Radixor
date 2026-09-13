@@ -1,4 +1,4 @@
-# Java CLI Compilation
+# Java CLI compilation
 
 Radixor provides a command-line compiler for turning line-oriented dictionary files into compact binary stemmer artifacts.
 

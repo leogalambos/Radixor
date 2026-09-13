@@ -1,4 +1,4 @@
-# Lookup Edge Optimization
+# Lookup edge optimization
 
 Compiled trie nodes (`CompiledNode`) use three lookup strategies when resolving child edges:
 

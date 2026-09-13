@@ -60,7 +60,7 @@ public final class StemmingQualityApplication {
     }
 
     /**
-     * Generates a complete report or an explicitly labelled filtered report.
+     * Generates a complete report or an explicitly labeled filtered report.
      *
      * @param arguments output directory, language filter, candidate filter, mode
      *                  filter, output-policy filter, audit flag, and audit contributor limit

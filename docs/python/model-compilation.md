@@ -1,4 +1,4 @@
-# Compiling Dictionaries in Python
+# Compiling dictionaries in Python
 
 The Python package can compile a textual Radixor dictionary into the shared
 version 7 binary trie format. This moves dictionary parsing, patch-command

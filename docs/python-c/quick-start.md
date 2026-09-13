@@ -1,4 +1,4 @@
-# Python-C Quick Start
+# Python-C quick start
 
 ## 1. Install
 

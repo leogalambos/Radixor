@@ -1,15 +1,15 @@
-# Reproducibility and Raw Data
+# Reproducibility and raw data
 
 ## Published quality snapshot
 
-- Active machine-readable CSV: [stemming-quality-2026-09-11.csv](../data/stemming-quality-2026-09-11.csv)
-- SHA-256 record: [stemming-quality-2026-09-11.sha256](../data/stemming-quality-2026-09-11.sha256)
-- SHA-256: `24bddfeed06a60bb3eeed58e1bfc93aed46c1d32e7bebd293aec2dacfddfef5b`
-- Complete scenarios: 1,094
+- Active machine-readable CSV: [stemming-quality-2026-09-13.csv](../data/stemming-quality-2026-09-13.csv)
+- SHA-256 record: [stemming-quality-2026-09-13.sha256](../data/stemming-quality-2026-09-13.sha256)
+- SHA-256: `d41e00160cda44758e806c37d210f2d9b90b1ebad22eebe5ece89a40f4ed9ab0`
+- Complete scenarios: 1,106
 - Authoritative universe: 143 language defaults; optional PoliMorf is explicitly outside this snapshot
 - Historical archive: [stemming-quality.csv](../data/stemming-quality.csv), preserved byte-for-byte with SHA-256 `85763189eab4d0fbb047c2d5d3554c66abf9732182bd0d8fd758d7aef680e66f`
 
-The CSV contains the model ID, independent model version, descriptor SHA-256, raw pair counts, raw over/under numerators and denominators, candidate statistics, and relation metrics. Reserved partition-metric columns remain empty because the gold standard is an overlapping cover. Documentation is regenerated from this file rather than manually transcribed. Publication fails when any row uses a model other than the language's registered default. Empty metric fields with zero denominators render as `n/a`; the raw counts remain published. `ANY_CANDIDATE` is an oracle-bound policy and has no coherent confusion matrix.
+The CSV contains the model ID, independent model version, descriptor SHA-256, raw pair counts, raw over/under numerators and denominators, candidate statistics, and relation metrics. It preserves every validated 2026-09-11 scenario and adds exactly twelve deterministic rows: one Lucene candidate in two dictionary modes for each of Arabic, Bulgarian, Bengali, Greek, Indonesian, and Latvian. Reserved partition-metric columns remain empty because the gold standard is an overlapping cover. Documentation is regenerated from this file rather than manually transcribed. Publication fails when any row uses a model other than the language's registered default. Empty metric fields with zero denominators render as `n/a`; the raw counts remain published. `ANY_CANDIDATE` is an oracle-bound policy and has no coherent confusion matrix.
 
 The [active snapshot manifest](../data/active-snapshots.properties) selects the complete current
 performance campaign (corpus, exact-root accuracy, speed, both English coverage inputs, and the
@@ -85,10 +85,50 @@ publication; numeric results and environment values are unchanged. The Java and 
 have separate `update` and non-writing `verify` modes. Gradle `check` runs both verifiers against
 these checked-in inputs and verifies every checksum in the manifest.
 
+### Targeted same-language continuation
+
+A newly available exact-language comparator does not require the complete Java
+matrix to be measured again. The bounded continuation command measures Arabic,
+Bulgarian, Bengali, Greek, Indonesian, and Latvian only, with exactly one
+Lucene filter and a contemporaneous Radixor default-model baseline for each
+language:
+
+```bash
+./gradlew --no-daemon writeJmhRuntimeClasspath compileJmhJava
+tools/run-targeted-lucene-continuation.sh 2026-09-13 4.4.0
+```
+
+The command refuses to run unless every CPU policy uses the `performance`
+governor and unless JMH resolves exactly the expected twelve speed methods. It
+writes `quality.csv`, `speed.csv`, the selected-method list, the measured source
+patch, untracked-source checksums, and `environment.txt` below a distinct
+`build/reports/jmh/lucene-continuation-<date>/` campaign directory.
+
+The completed campaign is published as the raw
+[exact-root counter report](../data/java-lucene-continuation-quality-2026-09-13.csv) and
+[paired speed report](../data/java-lucene-continuation-speed-2026-09-13.csv), each with an adjacent
+[quality checksum](../data/java-lucene-continuation-quality-2026-09-13.sha256) or
+[speed checksum](../data/java-lucene-continuation-speed-2026-09-13.sha256).
+The deterministic continuation was validated and merged with the complete
+2026-09-11 quality matrix to produce the active 1,106-row snapshot above. The
+merge requires every archived key to remain byte-equivalent in meaning and
+accepts no rows beyond the exact twelve new candidate-mode keys.
+
+Exact-root counters are deterministic and can extend the accuracy matrix when
+their model and source identities are recorded. Runtime values from a different
+machine are not appended as though they belonged to the 2026-09-11 timing run.
+Only the six within-campaign Radixor-versus-Lucene pairs may be compared, and a
+published continuation must retain its separate hardware/JVM declaration and
+JMH uncertainty. This preserves the useful incremental measurement without
+regenerating 143 default-model timings.
+
 ## Commands
 
 ```bash
+# Full 143-language regeneration (expensive; not required for a bounded addition):
 ./gradlew --no-daemon stemmingQuality
+# Six-language deterministic and paired-speed continuation:
+tools/run-targeted-lucene-continuation.sh 2026-09-13 4.4.0
 ./gradlew --no-daemon publishStemmingQualityDocumentation \
     verifyStemmingQualityDocumentation
 ./gradlew --no-daemon \
@@ -98,7 +138,7 @@ these checked-in inputs and verifies every checksum in the manifest.
     publishDictionaryGeneralizationDocumentation
 python3 tools/update-generalization-documentation.py \
     docs/benchmarks/data/dictionary-generalization-2026-09-11.csv docs update \
-    --corpus docs/benchmarks/data/java-benchmark-corpora-2026-09-10.csv \
+    --corpus docs/benchmarks/data/java-benchmark-corpora-2026-09-11.csv \
     --snapshot-name dictionary-generalization-2026-09-11.csv
 ./gradlew --no-daemon \
     -PdictionaryGeneralizationReleaseVersion=4.2.0-6-g84e57fb \
@@ -154,7 +194,7 @@ python3 tools/update-benchmark-documentation.py \
     --speed docs/benchmarks/data/java-stemmer-speed-2026-09-11.csv \
     --coverage-accuracy docs/benchmarks/data/java-english-coverage-accuracy-2026-09-11.csv \
     --coverage-speed docs/benchmarks/data/java-english-coverage-speed-2026-09-11.csv \
-    --quality docs/benchmarks/data/stemming-quality-2026-09-11.csv \
+    --quality docs/benchmarks/data/stemming-quality-2026-09-13.csv \
     --snowball-catalog docs/benchmarks/data/snowball-language-cases.csv \
     --date 2026-09-11 \
     --release-version 4.4.0 \
@@ -162,7 +202,7 @@ python3 tools/update-benchmark-documentation.py \
 python3 tools/update-python-benchmark-documentation.py \
     --csv docs/benchmarks/data/python-all-languages-batch-2026-09-11.csv \
     --json docs/benchmarks/data/python-all-languages-batch-2026-09-11.json \
-    --quality docs/benchmarks/data/stemming-quality-2026-09-11.csv \
+    --quality docs/benchmarks/data/stemming-quality-2026-09-13.csv \
     --geography docs/benchmarks/data/homepage-language-geography.csv \
     --date 2026-09-11 \
     --release-version 4.4.0 \
@@ -192,7 +232,14 @@ the checked-in catalog and must never rewrite it ad hoc.
 
 Audit mode is enabled with `-PstemmingQualityAudit=true`. Language, stemmer, dictionary-mode, output-policy, and ranking filters are documented on the central [stemming-quality page](../../stemming-quality.md). Filtered reports use separate filenames and cannot be accepted as publication sources.
 
-`publishStemmingQualityDocumentation` validates the complete build CSV, copies it to a new dated documentation snapshot, updates the active pointer, and replaces only marked generated sections. It never overwrites the historical `stemming-quality.csv`. `verifyStemmingQualityDocumentation` re-renders from the active checked-in snapshot and fails on changed values, ordering, missing pages, duplicate keys, arithmetic inconsistencies, policy violations, or stale sections.
+`publishStemmingQualityDocumentation` validates the complete build CSV—either a
+full evaluation or a validated full-plus-continuation merge—copies it to a new
+dated documentation snapshot, updates the active pointer, and replaces only
+marked generated sections. It never overwrites the historical
+`stemming-quality.csv`. `verifyStemmingQualityDocumentation` re-renders from
+the active checked-in snapshot and fails on changed values, ordering, missing
+pages, duplicate keys, arithmetic inconsistencies, policy violations, or stale
+sections.
 
 The staged site under `build/` is disposable output. The canonical model catalog is the reviewed,
 checked-in `docs/stemmer-model-catalog.md`; the staged copy must remain identical to it.
@@ -232,8 +279,8 @@ The current accuracy, speed, and coverage commands are:
 
 ```bash
 ./gradlew --no-daemon benchmarkCorpusReport writeJmhRuntimeClasspath
-tools/run-published-accuracy-benchmarks.sh 2026-09-10
-tools/run-published-speed-benchmarks.sh 2026-09-10 4.4.0
+tools/run-published-accuracy-benchmarks.sh 2026-09-11
+tools/run-published-speed-benchmarks.sh 2026-09-11 4.4.0
 ```
 
 The speed runner refuses to start unless every CPU uses the `performance` governor, materializes the exact selected benchmark list, and rejects quality, gold-standard, and internal microbenchmark methods. It validates that the parameterized Radixor method covers all 144 user-facing model IDs and selects only the approved same-language comparator paths, including the separately identified optional PoliMorf comparator. It records hardware, JVM, source state, executable JAR, the complete runtime-classpath content manifest, corpus, quality, load, temperature, and governor provenance. After the main CSV passes model-coverage validation, the runner also records its SHA-256 before the coverage run. The accuracy runner evaluates the exact-root benchmark suite and verifies the complete counter rows for every selected Snowball 3.1.0 candidate. The exact JMH configuration is listed in [Environment and reports](environment.md). Quality and performance reports are separate datasets and are not combined into an undocumented scalar.

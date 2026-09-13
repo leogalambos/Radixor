@@ -69,6 +69,18 @@ final class QualityStemmerMatrixTest {
         assertTrue(candidates.stream().anyMatch(candidate -> candidate.name().equals("SNOWBALL_CZECH_DIRECT")));
         assertTrue(candidates.stream().anyMatch(candidate -> candidate.name().equals("SNOWBALL_PERSIAN_DIRECT")));
         assertTrue(candidates.stream().anyMatch(candidate -> candidate.name().equals("SNOWBALL_POLISH_DIRECT")));
+        assertTrue(candidates.stream().anyMatch(candidate -> candidate.name()
+                .equals("ARABIC_LUCENE_ARABIC_STEM_FILTER") && candidate.language() == Language.AR));
+        assertTrue(candidates.stream().anyMatch(candidate -> candidate.name()
+                .equals("BULGARIAN_LUCENE_BULGARIAN_STEM_FILTER") && candidate.language() == Language.BG_BG));
+        assertTrue(candidates.stream().anyMatch(candidate -> candidate.name()
+                .equals("BENGALI_LUCENE_BENGALI_STEM_FILTER") && candidate.language() == Language.BN_BD));
+        assertTrue(candidates.stream().anyMatch(candidate -> candidate.name()
+                .equals("GREEK_LUCENE_GREEK_STEM_FILTER") && candidate.language() == Language.EL_GR));
+        assertTrue(candidates.stream().anyMatch(candidate -> candidate.name()
+                .equals("INDONESIAN_LUCENE_INDONESIAN_STEM_FILTER") && candidate.language() == Language.ID_ID));
+        assertTrue(candidates.stream().anyMatch(candidate -> candidate.name()
+                .equals("LATVIAN_LUCENE_LATVIAN_STEM_FILTER") && candidate.language() == Language.LV_LV));
         assertTrue(candidates.stream().anyMatch(candidate -> candidate.name().equals("POLISH_POLIMORF_RADIXOR")
                 && candidate.resultLanguage().equals("pl-pl-polimorf")));
         assertTrue(candidates.stream().anyMatch(candidate -> candidate.name().equals("POLISH_LUCENE_STEMPEL_DIRECT")

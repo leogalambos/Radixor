@@ -1,10 +1,12 @@
-# Edit-Cost Sensitivity and Generalization
+# Edit-cost sensitivity and generalization
 
 This experiment evaluates the normalized 234-point delete/insert/replace/match cost grid
 against deterministic 10%–100% dictionary-knowledge curves for five frozen splits and all
-20 default models. Its primary generalization outcome is exact stemming of changed forms
+20 default models present in the checked campaign. Its primary generalization outcome is exact stemming of changed forms
 whose normalized surface was absent from training. Pairwise F0.5, over-stemming, and
 under-stemming are independent guards against a superficially good exact-root result.
+
+The retained results are the frozen historical 20-language standard cohort. The current publication contract admits only a complete 31-model standard/default-package campaign; optional and filtered models remain outside this experiment.
 
 A cost label uses `D<delete>I<insert>R<replace>M<match>`. `D`, `I`, and `R` are the
 relative costs of deleting a source character, inserting a target character, and replacing
@@ -18,7 +20,7 @@ numbers are edit-path costs, not counts of generated or retained commands.
 - Source identity: `4.2.0-6-g84e57fb`
 - Git revision: `84e57fb27ae40913569e826858a8ebb07cf2ea01` (recorded pre-release source state)
 - Generator SHA-256: `fc6aec8f08c3596a33e7f167ababfd2e583aed0671869bc4a208d75191ccc1df`
-- Analysis script SHA-256: `14c2c3172f677778358e441b824d89f330f342fa1ee6b27184594ef460e1636f`
+- Analysis script SHA-256: `36fb4d8fafa8f4daef11308c574f786d05112add47341c1f99cb58ddf7c1085c`
 - Raw CSV SHA-256: `13ec2dfe0af799c3cf6a4cf9948903a02497f2e7de540627a507ba2950d7f738`
 - Exact classes across languages: 334
 - Physically measured scenarios: 16,700

@@ -1,4 +1,4 @@
-# Python Fast Track
+# Python fast track
 
 This is the shortest path from an empty Python environment to a working
 Radixor stemmer. First choose the native runtime. Both installations resolve

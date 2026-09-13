@@ -1,4 +1,4 @@
-# Scientific Results and Publications
+# Scientific results and publications
 
 Radixor is developed as both production software and a reproducible research program. The seven-paper Radixor series separates questions that are often mixed together in stemmer evaluation: generalization beyond training forms, hyperparameter sensitivity, multi-objective error trade-offs, learned conflation policy, runtime structure, lexical-resource consistency, and compiler semantics.
 
@@ -74,6 +74,8 @@ The sequence is intentional. Papers 1--6 establish empirical properties and meas
 **Principal result.** The paper classifies deterministic systems in a two-objective under-/over-conflation error space using candidate-set-relative recursive Pareto strata. It distinguishes aggregate **error-vector equivalence** from output equivalence; identifies recall, specificity, supported-compromise, and unsupported-efficient regimes; derives exact support intervals for the raw pair cost `C_rho = rho * FN + FP`; and follows constrained multi-output trajectories. The frozen analysis maps **190 deterministic implementation rows to 174 aggregate error vectors**.
 
 **Interpretation boundary.** Pareto depth and regime are conditional on the language, reference resource, processing mode, implementation version, output policy, and candidate set.
+
+For the current Radixor quality campaign, the learned model and reference relation come from the same lexical resource. The measurements therefore establish same-resource agreement; they do not constitute independent external linguistic validation. The [complete quality appendix](benchmarks/reference/quality-results.md) preserves the current 66 directly compared language-mode matrices across 33 unique languages, the 216 Radixor-only matrices, and the 4 undefined matrices.
 
 **Why it matters.** The paper makes the quality comparison auditable without forcing every application into one arbitrary scalar preference between false splits and false merges.
 

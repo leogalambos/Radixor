@@ -1,4 +1,4 @@
-# Georgian Stemmer Benchmarks <span class="dictionary-rating" role="img" aria-label="Relative dictionary size 5 of 5; 75,914 distinct usable word forms" title="Relative dictionary size 5 of 5; 75,914 distinct usable word forms">★★★★★</span>
+# Georgian stemmer benchmarks <span class="dictionary-rating" role="img" aria-label="Relative dictionary size 5 of 5; 75,914 distinct usable word forms" title="Relative dictionary size 5 of 5; 75,914 distinct usable word forms">★★★★★</span>
 
 !!! warning "Benchmark-only dictionary — not distributed"
     `ka-ge-default` is privately retained for reproducible measurement only. Radixor does not distribute, install, publish, register, or support this dictionary because file-applicable redistribution rights are unresolved. It has no Maven coordinates, BOM/catalog entry, standard-package membership, or Python package.
@@ -11,13 +11,13 @@ Dictionary size: <span class="dictionary-rating" role="img" aria-label="Relative
 
 The corpus, quality, generalization, and speed evidence below belongs to the private `2026-09-11` Radixor/Java `4.4.0` documentation snapshot. It is never placed on a production or release classpath.
 
-## Dictionary Corpus
+## Dictionary corpus
 
 | Model ID | Private version | Language | Dictionary rows | Distinct usable forms | Complete tokens | Already-root | Changed | Timing workload | Timing tokens |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- | ---: |
 | `ka-ge-default` | `1.0.0` | `KA_GE` | 3,847 | 75,914 | 79,967 | 7,694 | 72,273 | changed tokens | 72,273 |
 
-## Radixor Patch Command Distribution
+## Radixor patch-command distribution
 
 | Command class | Complete-corpus forms |
 | --- | ---: |
@@ -27,13 +27,13 @@ The corpus, quality, generalization, and speed evidence below belongs to the pri
 | `PreserveCommand` | 7,699 |
 | `ReplaceLastCharacterCommand` | 5,392 |
 
-## Exact-root Accuracy
+## Exact-root accuracy
 
 | Stemmer | All exact | Changed exact | Root preserved |
 | --- | ---: | ---: | ---: |
 | Private Radixor filesystem model | 99.740% | 99.718% | 99.948% |
 
-## Pairwise Linguistic Quality
+## Pairwise linguistic quality
 
 OI and UI report over-stemming and under-stemming with raw numerators and denominators. A zero denominator is `n/a`.
 
@@ -42,7 +42,7 @@ OI and UI report over-stemming and under-stemming with raw numerators and denomi
 | Private Radixor filesystem model | `ALL_WORDS` | 0 / 2879997984 | 0.000000% | 8325 / 1431757 | 0.581453% |
 | Private Radixor filesystem model | `LOWERCASE_GROUPS_ONLY` | 0 / 2879997984 | 0.000000% | 8325 / 1431757 | 0.581453% |
 
-## Dictionary-family Generalization
+## Dictionary-family generalization
 
 This frozen five-seed curve measures transfer to withheld lexical families; it does not establish redistribution or support status.
 
@@ -59,7 +59,9 @@ This frozen five-seed curve measures transfer to withheld lexical families; it d
 | 90% | 7,659 | 64.552% | 61.199% | 95.561% |
 | 100% | 0 | n/a | n/a | n/a |
 
-## Speed
+<span id="speed"></span>
+
+## Runtime timing
 
 JMH average time uses 3 one-second warmup iterations, 5 one-second measurement iterations, 3 independent forks, and 1 thread.
 

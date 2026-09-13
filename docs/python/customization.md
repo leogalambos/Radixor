@@ -80,6 +80,9 @@ branch without mutating or weakening that generalization.
 
 ```mermaid
 flowchart LR
+    accTitle: FIRST, LAST, and ALL lookup modes
+    accDescr: A backward trie path reaches an accepting general suffix node before a deeper exact token node. FIRST returns the general command. LAST returns the deeper specific command. ALL returns the specific command first and the general fallback second.
+
     root((root)) -->|s| general["accepting -s node<br/>general rule: remove s"]
     general -->|e ... k| exact["exact kubernetes node<br/>custom rule: kube"]
     first["lookup=first"] -. stops at .-> general
@@ -87,6 +90,8 @@ flowchart LR
     all["lookup=all"] -. returns .-> exact
     all -. then fallback .-> general
 ```
+
+The accepting suffix node remains a valid fallback. `lookup="first"` stops there, `lookup="last"` continues to the exact custom rule, and `lookup="all"` returns the exact rule before the fallback.
 
 !!! info "Standard models are unaffected by `last`"
     For the bundled models, `"first"` and `"last"` return identical results

@@ -1,10 +1,12 @@
-# Java Integration Deep Dive
+# Java integration deep dive
 
-This page explains how to integrate Radixor into a real Java application after the first
-fast-track experiment works. It covers dependencies, external model artifacts, runtime lifecycle,
-deployment artifacts, and the decisions that matter in search or text-processing systems.
+This page owns Java production integration: dependencies, external model
+artifacts, runtime lifecycle, deployment workflow, and search-pipeline choices.
+For model-ID resolution details use [Model Selection and
+Loading](model-selection-and-loading.md); for verification gates use [Quality
+and Operations](quality-and-operations.md).
 
-## Integration Model
+## Integration model
 
 Radixor has two separate phases:
 
@@ -21,7 +23,7 @@ structure has no mutating API and is thread-safe for concurrent reads after
 normal safe publication. Visitor sinks and output buffers remain caller-owned
 and must not be shared unsafely between operations.
 
-## Dependency Coordinates
+## Dependency coordinates
 
 The Maven coordinates are:
 
@@ -74,7 +76,7 @@ module example.search {
 }
 ```
 
-## Runtime Model Artifacts
+## Runtime model artifacts
 
 The core ships no language dictionary. Add one or more `radixor-model-<model-id>` artifacts, or the optional metadata-only standard pack. Each model JAR contains an indexed descriptor and a namespaced GZip dictionary. `StemmerPatchTrieLoader.Language` represents language properties and a stable default model ID; it does not own embedded data.
 
@@ -91,7 +93,7 @@ For minimal deployments choose only required model artifacts. For multiple Polis
 
 Use `loadCompiled("pl-pl-polimorf", true, reductionMode)` for direct exact selection, or discover once and call `loadCompiled(descriptor, true, reductionMode)`. Neither form caches the trie. Complete PoliMorf startup is memory-intensive and is verified with a dedicated 6 GiB heap; construct it once during application initialization and retain the immutable result.
 
-## Minimal Service Wrapper
+## Minimal service wrapper
 
 A small service wrapper keeps loading, null handling, and fallback behavior in one place.
 
@@ -127,7 +129,7 @@ The fallback behavior preserves the original token when the trie has no patch co
 is usually the right default for search normalization, because unknown tokens should remain
 searchable.
 
-## Production Artifact Workflow
+## Production artifact workflow
 
 For a controlled deployment, compile once and deploy the binary artifact:
 
@@ -164,7 +166,7 @@ Use [CLI Compilation](cli-compilation.md) for command-line artifact creation, or
 [Extending and Persisting Compiled Tries](programmatic-extending-and-persistence.md) for
 programmatic artifact generation.
 
-## Search Pipeline Guidance
+## Search pipeline guidance
 
 Use Radixor consistently across indexing and querying:
 
@@ -178,7 +180,7 @@ Use Radixor consistently across indexing and querying:
 For multilingual content, do not run every token through every language. Route text by field,
 document metadata, or language detection before stemming.
 
-## Choosing Registered Versus Custom Dictionaries
+## Choosing registered versus custom dictionaries
 
 Start with registered model artifacts when:
 
@@ -198,7 +200,7 @@ The dictionary format is intentionally simple and documented in
 [Dictionary Format](dictionary-format.md). Contribution standards are described in
 [Contributing Dictionaries](contributing-dictionaries.md).
 
-## Performance Practices
+## Performance practices
 
 The hot path should be only:
 
@@ -218,7 +220,13 @@ The current benchmark documentation separates methodology, corpora, environment,
 results so performance claims remain auditable. Start with [Benchmarking](benchmarking.md), then
 use [Benchmark Results](benchmarks/index.md) for the detailed reference tree.
 
-## Operational Checklist
+## Operational checklist
+
+The host application owns operational observability. Report artifact-load
+failures, monitor startup loading, measure lookup throughput and retained trie
+memory in the deployment environment, and sample ambiguity-heavy cases when
+`getAll()` affects retrieval. Radixor does not retain visitor sinks or output
+buffers and does not provide an observability framework.
 
 Before production rollout:
 
@@ -230,7 +238,7 @@ Before production rollout:
 - benchmark expectations are read together with quality metrics,
 - CI includes at least a smoke test that stems representative project vocabulary.
 
-## Related Pages
+## Related pages
 
 - [Fast Track](fast-track.md)
 - [Quick Start](quick-start.md)

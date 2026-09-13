@@ -955,9 +955,18 @@ tasks.named('check') {
 def modelCatalogText = providers.provider {
     final Set<String> standardIds = standardModelProjects().collect { Project modelProject -> modelProject.name } as Set<String>
     final Set<String> filteredIds = alternativeModelProjects().collect { Project modelProject -> modelProject.name } as Set<String>
-    StringBuilder output = new StringBuilder()
-    output.append('| Model ID | Package | Language | Default | Coordinates | Version | Source | Repository | Source version | Revision | Revision status | License | Attribution | SHA-256 | Bytes |\n')
-    output.append('|---|---|---|---:|---|---:|---|---|---|---|---|---|---|---|---:|\n')
+    StringBuilder artifactOutput = new StringBuilder()
+    artifactOutput.append('## Artifact identity\n\n')
+    artifactOutput.append('| Model ID | Package | Language | Default | Coordinates | Version |\n')
+    artifactOutput.append('|---|---|---|---:|---|---:|\n')
+    StringBuilder provenanceOutput = new StringBuilder()
+    provenanceOutput.append('## Provenance and licensing\n\n')
+    provenanceOutput.append('| Model ID | Source | Repository | Source version | License | Attribution |\n')
+    provenanceOutput.append('|---|---|---|---|---|---|\n')
+    StringBuilder integrityOutput = new StringBuilder()
+    integrityOutput.append('## Integrity and revision\n\n')
+    integrityOutput.append('| Model ID | Revision | Revision status | SHA-256 | Bytes |\n')
+    integrityOutput.append('|---|---|---|---|---:|\n')
     distributableModelProjects().each { Project modelProject ->
         String script = modelProject.file('build.gradle').getText('UTF-8')
         def value = { String key ->
@@ -967,23 +976,27 @@ def modelCatalogText = providers.provider {
         }
         File input = modelProject.file('src/modelInput/stemmer.gz')
         String checksum = java.security.MessageDigest.getInstance('SHA-256').digest(input.bytes).encodeHex().toString()
-        output.append('| ').append(modelProject.name)
+        artifactOutput.append('| ').append(modelProject.name)
                 .append(' | ').append(filteredIds.contains(modelProject.name) ? 'filtered' : standardIds.contains(modelProject.name) ? 'standard' : 'extended')
                 .append(' | ').append(value('language'))
                 .append(' | ').append(value('defaultModel'))
                 .append(' | org.egothor:radixor-model-').append(modelProject.name)
                 .append(' | ').append(modelProject.file('model-version.txt').text.trim())
+                .append(' |\n')
+        provenanceOutput.append('| ').append(modelProject.name)
                 .append(' | ').append(value('sourceName'))
                 .append(' | ').append(value('sourceRepository'))
                 .append(' | ').append(value('sourceVersion'))
-                .append(' | ').append(value('sourceRevision'))
-                .append(' | ').append(value('sourceRevisionStatus'))
                 .append(' | ').append(value('sourceLicense'))
                 .append(' | ').append(value('sourceAttribution'))
+                .append(' |\n')
+        integrityOutput.append('| ').append(modelProject.name)
+                .append(' | ').append(value('sourceRevision'))
+                .append(' | ').append(value('sourceRevisionStatus'))
                 .append(' | ').append(checksum)
                 .append(' | ').append(input.length()).append(' |\n')
     }
-    return output.toString()
+    return artifactOutput.toString() + '\n' + provenanceOutput.toString() + '\n' + integrityOutput.toString()
 }
 
 def modelCatalogDocumentationInputs = files(distributableModelProjects().collectMany { Project modelProject ->
@@ -994,6 +1007,20 @@ def modelCatalogDocumentationInputs = files(distributableModelProjects().collect
     ]
 })
 
+def modelCatalogDocumentationHeader = '''# Published stemmer model catalog
+
+This generated inventory is the authoritative map from each public model ID to its package,
+version, source lineage, license, checksum, and artifact size. Use [Built-in languages and default
+models](built-in-languages.md) to choose by language, [Model selection and
+loading](model-selection-and-loading.md) for runtime code, and [Stemmer
+models](stemmer-models.md) for packaging and maintenance rules.
+
+The tables are exhaustive for distributable model artifacts. A missing row is not an implied model;
+prohibited dictionaries remain documented separately because their source data cannot be
+redistributed as a public model artifact.
+
+'''
+
 tasks.register('generateModelCatalogDocumentation') {
     group = 'documentation'
     description = 'Generates the deterministic model catalog in the build documentation staging tree.'
@@ -1002,7 +1029,7 @@ tasks.register('generateModelCatalogDocumentation') {
     doLast {
         File catalog = layout.buildDirectory.file('mkdocs-source/stemmer-model-catalog.md').get().asFile
         catalog.parentFile.mkdirs()
-        catalog.setText('# Published Stemmer Model Catalog\n\n' + modelCatalogText.get(), 'UTF-8')
+        catalog.setText(modelCatalogDocumentationHeader + modelCatalogText.get(), 'UTF-8')
     }
 }
 
@@ -1028,9 +1055,9 @@ tasks.register('prepareMkDocsSource', Sync) {
     from(layout.projectDirectory.dir('docs'))
     doLast {
         File catalog = layout.buildDirectory.file('mkdocs-source/stemmer-model-catalog.md').get().asFile
-        catalog.setText('# Published Stemmer Model Catalog\n\n' + modelCatalogText.get(), 'UTF-8')
+        catalog.setText(modelCatalogDocumentationHeader + modelCatalogText.get(), 'UTF-8')
         File buildsPage = layout.buildDirectory.file('mkdocs-source/builds.md').get().asFile
-        buildsPage.setText('# Historical Builds\n\nThe Pages publication workflow replaces this staging placeholder with the retained build index.\n', 'UTF-8')
+        buildsPage.setText('# Historical builds\n\nThe Pages publication workflow replaces this staging placeholder with the retained build index.\n', 'UTF-8')
         File configuration = layout.buildDirectory.file('mkdocs/mkdocs.yml').get().asFile
         configuration.parentFile.mkdirs()
         String configurationText = layout.projectDirectory.file('mkdocs.yml').asFile.getText('UTF-8')
@@ -1047,7 +1074,7 @@ tasks.register('verifyModelCatalogDocumentation') {
     dependsOn(tasks.named('verifyAllDefaultModels'))
     doLast {
         File catalog = layout.buildDirectory.file('mkdocs-source/stemmer-model-catalog.md').get().asFile
-        String expected = '# Published Stemmer Model Catalog\n\n' + modelCatalogText.get()
+        String expected = modelCatalogDocumentationHeader + modelCatalogText.get()
         if (!catalog.isFile() || catalog.getText('UTF-8') != expected) {
             throw new GradleException('The staged model catalog is missing or nondeterministic.')
         }
@@ -1351,7 +1378,7 @@ tasks.register('dictionaryGeneralizationExactModel', JavaExec) {
 
 tasks.register('editCostSensitivity', JavaExec) {
     group = 'verification'
-    description = 'Evaluates normalized edit-cost ratios across knowledge levels and deterministic dictionary splits.'
+    description = 'Evaluates normalized edit-cost ratios for the standard model package unless an explicit language shard is requested.'
     dependsOn(tasks.named('testClasses'))
     classpath = sourceSets.test.runtimeClasspath
     mainClass = 'org.egothor.stemmer.benchmark.generalization.EditCostSensitivityApplication'
@@ -1367,15 +1394,44 @@ tasks.register('editCostSensitivity', JavaExec) {
             editCostSourceState,
             layout.projectDirectory.file('src/test/java/org/egothor/stemmer/benchmark/generalization/EditCostSensitivityApplication.java').asFile.absolutePath
     ]
-    final boolean hasLanguage = project.hasProperty('editCostLanguage')
-    if (project.hasProperty('editCostSeed') || hasLanguage) {
-        editCostArgs.add(project.hasProperty('editCostSeed') ? project.property('editCostSeed') : 'all')
-    }
-    if (hasLanguage) { editCostArgs.add(project.property('editCostLanguage').toString().toUpperCase(java.util.Locale.ROOT)) }
-    if (project.hasProperty('editCostConfig')) {
-        if (!hasLanguage) {
-            editCostArgs.add('ALL')
+    final List<String> standardEditCostLanguages = standardModelProjects().collect { Project modelProject ->
+        final java.util.regex.Matcher languageMatcher = modelProject.file('build.gradle').getText('UTF-8') =~
+                /(?m)^\s*language\s*=\s*'([A-Z_]+)'\s*$/
+        if (!languageMatcher.find()) {
+            throw new GradleException("Standard model ${modelProject.path} does not declare a language.")
         }
+        return languageMatcher.group(1)
+    }
+    if (standardEditCostLanguages.toSet().size() != standardEditCostLanguages.size()) {
+        throw new GradleException('The standard model package maps more than one model to the same language.')
+    }
+    String editCostLanguage
+    if (project.hasProperty('editCostLanguage')) {
+        final String rawLanguageFilter = project.property('editCostLanguage').toString()
+        final List<String> requestedLanguages = rawLanguageFilter.split(',', -1).collect { String language ->
+            language.trim().toUpperCase(java.util.Locale.ROOT)
+        }
+        if (requestedLanguages.any { String language -> language.isEmpty() }) {
+            throw new GradleException("editCostLanguage contains an empty language: '${rawLanguageFilter}'.")
+        }
+        if (requestedLanguages.toSet().size() != requestedLanguages.size()) {
+            throw new GradleException("editCostLanguage contains duplicate languages: '${rawLanguageFilter}'.")
+        }
+        final Set<String> standardLanguageSet = standardEditCostLanguages.toSet()
+        final List<String> unsupportedLanguages = requestedLanguages.findAll { String language ->
+            !standardLanguageSet.contains(language)
+        }.sort()
+        if (!unsupportedLanguages.isEmpty()) {
+            throw new GradleException('editCostLanguage may contain only standard-package languages; unsupported: '
+                    + unsupportedLanguages.join(', '))
+        }
+        editCostLanguage = requestedLanguages.join(',')
+    } else {
+        editCostLanguage = standardEditCostLanguages.sort().join(',')
+    }
+    editCostArgs.add(project.hasProperty('editCostSeed') ? project.property('editCostSeed') : 'all')
+    editCostArgs.add(editCostLanguage)
+    if (project.hasProperty('editCostConfig')) {
         editCostArgs.add(project.property('editCostConfig').toString().toUpperCase(java.util.Locale.ROOT))
     }
     args editCostArgs
@@ -1384,16 +1440,24 @@ tasks.register('editCostSensitivity', JavaExec) {
 
 tasks.register('editCostSensitivityPreflight', JavaExec) {
     group = 'verification'
-    description = 'Orders dictionaries and counts exact edit-cost equivalence classes without building scenario tries.'
+    description = 'Orders standard-package dictionaries and counts exact edit-cost equivalence classes without building scenario tries.'
     dependsOn(tasks.named('testClasses'))
     classpath = sourceSets.test.runtimeClasspath
     mainClass = 'org.egothor.stemmer.benchmark.generalization.EditCostSensitivityApplication'
+    final List<String> standardEditCostLanguages = standardModelProjects().collect { Project modelProject ->
+        final java.util.regex.Matcher languageMatcher = modelProject.file('build.gradle').getText('UTF-8') =~
+                /(?m)^\s*language\s*=\s*'([A-Z_]+)'\s*$/
+        if (!languageMatcher.find()) {
+            throw new GradleException("Standard model ${modelProject.path} does not declare a language.")
+        }
+        return languageMatcher.group(1)
+    }
     args layout.buildDirectory.file('reports/generalization/edit-cost-preflight.csv').get().asFile.absolutePath,
             dictionaryGeneralizationReleaseVersion.get(),
             providers.exec { commandLine 'git', 'rev-parse', 'HEAD' }.standardOutput.asText.get().trim(),
             'preflight',
             layout.projectDirectory.file('src/test/java/org/egothor/stemmer/benchmark/generalization/EditCostSensitivityApplication.java').asFile.absolutePath,
-            'all', 'all', 'PREFLIGHT'
+            'all', standardEditCostLanguages.sort().join(','), 'PREFLIGHT'
     maxHeapSize = '4g'
 }
 
@@ -1507,7 +1571,7 @@ tasks.register('verifyActiveBenchmarkSnapshots', Exec) {
 
 tasks.register('verifyPublishedJavaBenchmarkDocumentation', Exec) {
     group = 'verification'
-    description = 'Verifies Java benchmark documentation against the active 2026-09-11 reports.'
+    description = 'Verifies Java benchmark documentation against the active performance and quality reports.'
     dependsOn(tasks.named('verifyPublishedPerformanceSnapshotChecksums'))
     commandLine 'python3', layout.projectDirectory.file('tools/update-benchmark-documentation.py').asFile,
             '--docs-root', layout.projectDirectory.dir('docs').asFile,
@@ -1517,7 +1581,7 @@ tasks.register('verifyPublishedJavaBenchmarkDocumentation', Exec) {
             '--speed', layout.projectDirectory.file('docs/benchmarks/data/java-stemmer-speed-2026-09-11.csv').asFile,
             '--coverage-accuracy', layout.projectDirectory.file('docs/benchmarks/data/java-english-coverage-accuracy-2026-09-11.csv').asFile,
             '--coverage-speed', layout.projectDirectory.file('docs/benchmarks/data/java-english-coverage-speed-2026-09-11.csv').asFile,
-            '--quality', layout.projectDirectory.file('docs/benchmarks/data/stemming-quality-2026-09-11.csv').asFile,
+            '--quality', layout.projectDirectory.file('docs/benchmarks/data/stemming-quality-2026-09-13.csv').asFile,
             '--snowball-catalog', layout.projectDirectory.file('docs/benchmarks/data/snowball-language-cases.csv').asFile,
             '--date', '2026-09-11',
             '--release-version', '4.4.0',
@@ -1526,13 +1590,13 @@ tasks.register('verifyPublishedJavaBenchmarkDocumentation', Exec) {
 
 tasks.register('verifyPublishedPythonBenchmarkDocumentation', Exec) {
     group = 'verification'
-    description = 'Verifies Python benchmark documentation against the active 2026-09-11 reports.'
+    description = 'Verifies Python benchmark documentation against the active performance and quality reports.'
     dependsOn(tasks.named('verifyPublishedPerformanceSnapshotChecksums'))
     dependsOn(tasks.named('verifyActiveBenchmarkSnapshots'))
     commandLine 'python3', layout.projectDirectory.file('tools/update-python-benchmark-documentation.py').asFile,
             '--csv', layout.projectDirectory.file('docs/benchmarks/data/python-all-languages-batch-2026-09-11.csv').asFile,
             '--json', layout.projectDirectory.file('docs/benchmarks/data/python-all-languages-batch-2026-09-11.json').asFile,
-            '--quality', layout.projectDirectory.file('docs/benchmarks/data/stemming-quality-2026-09-11.csv').asFile,
+            '--quality', layout.projectDirectory.file('docs/benchmarks/data/stemming-quality-2026-09-13.csv').asFile,
             '--geography', layout.projectDirectory.file('docs/benchmarks/data/homepage-language-geography.csv').asFile,
             '--date', '2026-09-11',
             '--release-version', '4.4.0',
@@ -1624,13 +1688,14 @@ tasks.register('publishStemmingQualityDocumentation', JavaExec) {
     dependsOn(tasks.named('testClasses'))
     classpath = sourceSets.test.runtimeClasspath
     mainClass = 'org.egothor.stemmer.benchmark.quality.StemmingQualityDocumentationPublisher'
-    args layout.buildDirectory.file('reports/stemming-quality/stemming-quality.csv').get().asFile.absolutePath,
+    args layout.buildDirectory.file(
+            'reports/jmh/lucene-continuation-2026-09-13/stemming-quality-2026-09-13.csv').get().asFile.absolutePath,
             layout.projectDirectory.dir('docs').asFile.absolutePath,
             'update',
-            'stemming-quality-2026-09-11.csv'
+            'stemming-quality-2026-09-13.csv'
     doFirst {
-        if (!file("$buildDir/reports/stemming-quality/stemming-quality.csv").isFile()) {
-            throw new GradleException('A complete stemming-quality CSV is required. Run stemmingQuality only when no validated complete report is available.')
+        if (!file("$buildDir/reports/jmh/lucene-continuation-2026-09-13/stemming-quality-2026-09-13.csv").isFile()) {
+            throw new GradleException('The validated 2026-09-13 merged continuation snapshot is required.')
         }
     }
 }
@@ -1641,10 +1706,10 @@ tasks.register('verifyStemmingQualityDocumentation', JavaExec) {
     dependsOn(tasks.named('testClasses'))
     classpath = sourceSets.test.runtimeClasspath
     mainClass = 'org.egothor.stemmer.benchmark.quality.StemmingQualityDocumentationPublisher'
-    args layout.projectDirectory.file('docs/benchmarks/data/stemming-quality-2026-09-11.csv').asFile.absolutePath,
+    args layout.projectDirectory.file('docs/benchmarks/data/stemming-quality-2026-09-13.csv').asFile.absolutePath,
             layout.projectDirectory.dir('docs').asFile.absolutePath,
             'verify',
-            'stemming-quality-2026-09-11.csv'
+            'stemming-quality-2026-09-13.csv'
 }
 
 tasks.register('publishActiveStemmingQualityDocumentation', JavaExec) {
@@ -1653,10 +1718,10 @@ tasks.register('publishActiveStemmingQualityDocumentation', JavaExec) {
     dependsOn(tasks.named('testClasses'))
     classpath = sourceSets.test.runtimeClasspath
     mainClass = 'org.egothor.stemmer.benchmark.quality.StemmingQualityDocumentationPublisher'
-    args layout.projectDirectory.file('docs/benchmarks/data/stemming-quality-2026-09-11.csv').asFile.absolutePath,
+    args layout.projectDirectory.file('docs/benchmarks/data/stemming-quality-2026-09-13.csv').asFile.absolutePath,
             layout.projectDirectory.dir('docs').asFile.absolutePath,
             'update',
-            'stemming-quality-2026-09-11.csv'
+            'stemming-quality-2026-09-13.csv'
 }
 
 tasks.register('publishSnowballLanguageCatalog', JavaExec) {

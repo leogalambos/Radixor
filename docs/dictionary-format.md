@@ -1,6 +1,13 @@
-# Dictionary Format
+# Dictionary format
 
-Radixor uses a simple line-oriented dictionary format designed for practical stemming workflows. The textual source format is tab-separated values, meaning that columns are separated by the tab character (`U+0009`). Where a visible separator is needed, this documentation uses **`⇥`** to represent one real tab. Never write the symbol `⇥` or the two characters `\t` into a dictionary file.
+This page is the normative guide to Radixor's editable text dictionary: row
+meaning, separators, comments, normalization, validation, and authoring rules.
+For the compiled runtime stream, use [Radixor Data Formats](data-formats.md);
+for published model packaging, use [Stemmer Models](stemmer-models.md).
+
+The source format is line-oriented tab-separated text. Columns use the actual
+tab character (`U+0009`). This documentation shows **`⇥`** where the separator
+must be visible; never write `⇥` or the two characters `\t` into a dictionary.
 
 ## Source text, model resource, and compiled trie
 

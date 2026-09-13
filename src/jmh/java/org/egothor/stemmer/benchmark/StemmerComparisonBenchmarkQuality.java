@@ -40,6 +40,10 @@ import java.util.function.Function;
 import org.apache.lucene.analysis.LowerCaseFilter;
 import org.apache.lucene.analysis.TokenStream;
 import org.apache.lucene.analysis.ar.ArabicNormalizationFilter;
+import org.apache.lucene.analysis.ar.ArabicStemFilter;
+import org.apache.lucene.analysis.bg.BulgarianStemFilter;
+import org.apache.lucene.analysis.bn.BengaliNormalizationFilter;
+import org.apache.lucene.analysis.bn.BengaliStemFilter;
 import org.apache.lucene.analysis.core.DecimalDigitFilter;
 import org.apache.lucene.analysis.cz.CzechStemFilter;
 import org.apache.lucene.analysis.de.GermanLightStemFilter;
@@ -50,6 +54,8 @@ import org.apache.lucene.analysis.en.EnglishMinimalStemFilter;
 import org.apache.lucene.analysis.en.EnglishPossessiveFilter;
 import org.apache.lucene.analysis.en.KStemFilter;
 import org.apache.lucene.analysis.en.PorterStemFilter;
+import org.apache.lucene.analysis.el.GreekLowerCaseFilter;
+import org.apache.lucene.analysis.el.GreekStemFilter;
 import org.apache.lucene.analysis.es.SpanishLightStemFilter;
 import org.apache.lucene.analysis.es.SpanishMinimalStemFilter;
 import org.apache.lucene.analysis.es.SpanishPluralStemFilter;
@@ -59,7 +65,10 @@ import org.apache.lucene.analysis.fi.FinnishLightStemFilter;
 import org.apache.lucene.analysis.fr.FrenchLightStemFilter;
 import org.apache.lucene.analysis.fr.FrenchMinimalStemFilter;
 import org.apache.lucene.analysis.hu.HungarianLightStemFilter;
+import org.apache.lucene.analysis.id.IndonesianStemFilter;
+import org.apache.lucene.analysis.in.IndicNormalizationFilter;
 import org.apache.lucene.analysis.it.ItalianLightStemFilter;
+import org.apache.lucene.analysis.lv.LatvianStemFilter;
 import org.apache.lucene.analysis.morfologik.MorfologikFilter;
 import org.apache.lucene.analysis.no.NorwegianLightStemFilter;
 import org.apache.lucene.analysis.no.NorwegianMinimalStemFilter;
@@ -138,6 +147,9 @@ public class StemmerComparisonBenchmarkQuality {
                 "ENGLISH_LUCENE_POSSESSIVE_FILTER",
                 "ENGLISH_PAICE_HUSK_LANCASTER",
                 "ENGLISH_OPENNLP_PORTER",
+                "ARABIC_LUCENE_ARABIC_STEM_FILTER",
+                "BULGARIAN_LUCENE_BULGARIAN_STEM_FILTER",
+                "BENGALI_LUCENE_BENGALI_STEM_FILTER",
                 "CZECH_RADIXOR",
                 "CZECH_LUCENE_CZECH_STEM_FILTER",
                 "GERMAN_RADIXOR",
@@ -145,6 +157,9 @@ public class StemmerComparisonBenchmarkQuality {
                 "GERMAN_LUCENE_GERMAN_LIGHT_STEM_FILTER",
                 "GERMAN_LUCENE_GERMAN_MINIMAL_STEM_FILTER",
                 "GERMAN_CISTEM",
+                "GREEK_LUCENE_GREEK_STEM_FILTER",
+                "INDONESIAN_LUCENE_INDONESIAN_STEM_FILTER",
+                "LATVIAN_LUCENE_LATVIAN_STEM_FILTER",
                 "SPANISH_RADIXOR",
                 "SPANISH_LUCENE_SPANISH_LIGHT_STEM_FILTER",
                 "SPANISH_LUCENE_SPANISH_MINIMAL_STEM_FILTER",
@@ -353,6 +368,9 @@ public class StemmerComparisonBenchmarkQuality {
         ENGLISH_LUCENE_POSSESSIVE_FILTER(StemmerPatchTrieLoader.Language.US_UK),
         ENGLISH_PAICE_HUSK_LANCASTER(StemmerPatchTrieLoader.Language.US_UK),
         ENGLISH_OPENNLP_PORTER(StemmerPatchTrieLoader.Language.US_UK),
+        ARABIC_LUCENE_ARABIC_STEM_FILTER(StemmerPatchTrieLoader.Language.AR),
+        BULGARIAN_LUCENE_BULGARIAN_STEM_FILTER(StemmerPatchTrieLoader.Language.BG_BG),
+        BENGALI_LUCENE_BENGALI_STEM_FILTER(StemmerPatchTrieLoader.Language.BN_BD),
         CZECH_RADIXOR(StemmerPatchTrieLoader.Language.CS_CZ),
         CZECH_LUCENE_CZECH_STEM_FILTER(StemmerPatchTrieLoader.Language.CS_CZ),
         GERMAN_RADIXOR(StemmerPatchTrieLoader.Language.DE_DE),
@@ -360,6 +378,9 @@ public class StemmerComparisonBenchmarkQuality {
         GERMAN_LUCENE_GERMAN_LIGHT_STEM_FILTER(StemmerPatchTrieLoader.Language.DE_DE),
         GERMAN_LUCENE_GERMAN_MINIMAL_STEM_FILTER(StemmerPatchTrieLoader.Language.DE_DE),
         GERMAN_CISTEM(StemmerPatchTrieLoader.Language.DE_DE),
+        GREEK_LUCENE_GREEK_STEM_FILTER(StemmerPatchTrieLoader.Language.EL_GR),
+        INDONESIAN_LUCENE_INDONESIAN_STEM_FILTER(StemmerPatchTrieLoader.Language.ID_ID),
+        LATVIAN_LUCENE_LATVIAN_STEM_FILTER(StemmerPatchTrieLoader.Language.LV_LV),
         SPANISH_RADIXOR(StemmerPatchTrieLoader.Language.ES_ES),
         SPANISH_LUCENE_SPANISH_LIGHT_STEM_FILTER(StemmerPatchTrieLoader.Language.ES_ES),
         SPANISH_LUCENE_SPANISH_MINIMAL_STEM_FILTER(StemmerPatchTrieLoader.Language.ES_ES),
@@ -556,6 +577,12 @@ public class StemmerComparisonBenchmarkQuality {
                             new opennlp.tools.stemmer.PorterStemmer();
                     yield direct(token -> stemmer.stem(token).toString());
                 }
+                case ARABIC_LUCENE_ARABIC_STEM_FILTER ->
+                    tokenFilter(input -> new ArabicStemFilter(arabicNormalize(input)));
+                case BULGARIAN_LUCENE_BULGARIAN_STEM_FILTER ->
+                    tokenFilter(input -> new BulgarianStemFilter(lowercase(input)));
+                case BENGALI_LUCENE_BENGALI_STEM_FILTER ->
+                    tokenFilter(input -> new BengaliStemFilter(bengaliNormalize(input)));
                 case CZECH_LUCENE_CZECH_STEM_FILTER -> tokenFilter(input -> new CzechStemFilter(lowercase(input)));
                 case GERMAN_LUCENE_GERMAN_STEM_FILTER -> tokenFilter(input -> new GermanStemFilter(lowercase(input)));
                 case GERMAN_LUCENE_GERMAN_LIGHT_STEM_FILTER ->
@@ -563,6 +590,12 @@ public class StemmerComparisonBenchmarkQuality {
                 case GERMAN_LUCENE_GERMAN_MINIMAL_STEM_FILTER ->
                     tokenFilter(input -> new GermanMinimalStemFilter(germanNormalize(input)));
                 case GERMAN_CISTEM -> direct(createGermanCistemStemmer());
+                case GREEK_LUCENE_GREEK_STEM_FILTER ->
+                    tokenFilter(input -> new GreekStemFilter(new GreekLowerCaseFilter(input)));
+                case INDONESIAN_LUCENE_INDONESIAN_STEM_FILTER ->
+                    tokenFilter(input -> new IndonesianStemFilter(lowercase(input)));
+                case LATVIAN_LUCENE_LATVIAN_STEM_FILTER ->
+                    tokenFilter(input -> new LatvianStemFilter(lowercase(input)));
                 case SPANISH_LUCENE_SPANISH_LIGHT_STEM_FILTER ->
                     tokenFilter(input -> new SpanishLightStemFilter(lowercase(input)));
                 case SPANISH_LUCENE_SPANISH_MINIMAL_STEM_FILTER ->
@@ -995,6 +1028,35 @@ public class StemmerComparisonBenchmarkQuality {
      */
     private static TokenStream lowercase(final TokenStream input) {
         return new LowerCaseFilter(input);
+    }
+
+    /**
+     * Adds the normalization path used by Lucene's Arabic analyzer before Arabic
+     * stemming.
+     *
+     * @param input input token stream
+     * @return normalized stream
+     */
+    private static TokenStream arabicNormalize(final TokenStream input) {
+        TokenStream result = lowercase(input);
+        result = new DecimalDigitFilter(result);
+        result = new ArabicNormalizationFilter(result);
+        return result;
+    }
+
+    /**
+     * Adds the normalization path used by Lucene's Bengali analyzer before Bengali
+     * stemming.
+     *
+     * @param input input token stream
+     * @return normalized stream
+     */
+    private static TokenStream bengaliNormalize(final TokenStream input) {
+        TokenStream result = lowercase(input);
+        result = new DecimalDigitFilter(result);
+        result = new IndicNormalizationFilter(result);
+        result = new BengaliNormalizationFilter(result);
+        return result;
     }
 
     /**

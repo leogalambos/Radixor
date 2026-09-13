@@ -1,10 +1,10 @@
-# Benchmark Methodology
+# Benchmark methodology
 
 The stemmer comparison suite measures Radixor and Java stemmers on the same language and deterministic Radixor model dictionary-derived data. Published Radixor rows in this refresh use contracted compiled patch tries, where uniform preferred-command subtrees are collapsed into accepting leaves before the trie is frozen for lookup. For each language, the registered default model resource stores the expected root as the first tab-separated field on a line and its surface forms on the same line. Every single-token field on that line can therefore be paired with the same expected root.
 
 Published speed results come only from the exact method selection retained in `published-speed-benchmarks-2026-09-11.txt`. The parameterized Radixor method covers all 144 user-facing model IDs, while comparator rows are limited to authoritative same-language implementations; this includes the separately identified optional PoliMorf Morfologik row. Internal `FrequencyTrie*` microbenchmarks, quality methods, the CISTEM gold-standard experiment, and the ambiguous PoliMorf Radixor comparison method are excluded.
 
-## Benchmark Passes
+## Benchmark passes
 
 There are two distinct benchmark passes:
 
@@ -31,7 +31,7 @@ Runtime and exact-root agreement must be interpreted separately. Light, minimal,
 
 The [English dictionary coverage benchmark](english-coverage.md) shows this operating curve explicitly: contracted tries reduce lookup cost in uniform regions, while reduced dictionary coverage still lowers changed-form precision.
 
-## Normalization Policy
+## Normalization policy
 
 Radixor is measured over dictionary tokens from its own resources: lower-case with `Locale.ROOT`, diacritics preserved. The corpus is normalized during setup, so the Radixor benchmark path uses `FrequencyTrie.getNormalized(CharSequence)` and does not measure redundant lookup-time lowercasing or diacritic normalization.
 
@@ -39,15 +39,15 @@ Lucene TokenFilter paths include required normalization in the measured pipeline
 
 Trie metadata records the language writing direction for inspection and interchange. Natural-language suffix models apply their learned patches from the end of the stored Unicode string, independently of whether the script is displayed left-to-right or right-to-left.
 
-## Quality Metric
+## Quality metric
 
 The quality pass reports exact-root agreement against the expected root from the default-model dictionary line. External-stemmer counters are written locally to:
 
-- `build/reports/jmh/stemmer-accuracy-2026-09-10.csv`
-- `build/reports/jmh/stemmer-accuracy-2026-09-10.txt`
+- `build/reports/jmh/stemmer-accuracy-2026-09-11.csv`
+- `build/reports/jmh/stemmer-accuracy-2026-09-11.txt`
 
 The tables in this documentation are verified against the checked-in
-[dated accuracy CSV](../data/java-stemmer-accuracy-2026-09-10.csv), not against the mutable local
+[dated accuracy CSV](../data/java-stemmer-accuracy-2026-09-11.csv), not against the mutable local
 report directory.
 
 Accuracy is computed from standard JMH secondary rows:

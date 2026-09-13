@@ -1,8 +1,8 @@
-# Language Benchmark Pages
+# Language benchmark pages
 
 This section covers all 143 registered language defaults. The original 20 pages retain their complete measured and experimental sections; newly added pages publish corpus, accuracy, and speed evidence from the current checked-in canonical reports.
 
-The original 20 measured pages include experimental sections that do not merely repeat the cross-language macro values. They publish each language's five-split 10%–90% knowledge curve, exact command-equivalence census, selected edit costs, command-count effect, within-language factor associations, evidence coverage, and bounded conclusion. Non-baseline settings are exploratory candidates until independently validated. Equivalent sections for newly registered models remain reserved for later deterministic publication.
+The original 20 measured pages include experimental sections that do not merely repeat the cross-language macro values. They publish each language's five-split 10%–90% knowledge curve, exact command-equivalence census, selected edit costs, command-count effect, within-language factor associations, evidence coverage, and bounded conclusion. Non-baseline settings are exploratory candidates until independently validated.
 
 !!! info "Two knowledge curves, two questions"
     The dictionary-family curve tests transfer to withheld lexical families under the fixed
@@ -10,11 +10,12 @@ The original 20 measured pages include experimental sections that do not merely 
     frozen matrix. Both use 10%–90% labels, but their samples and protocols are independent; use
     each page's evidence map and methodology link before comparing endpoints.
 
-## Reference Pages
+## Reference pages
 
 | Page | Purpose |
 | --- | --- |
-| [Methodology](../reference/methodology.md) | Workload design, normalization, speed metrics, and exact-root quality metrics. Pairwise quality definitions are also reproduced on every language page. |
+| [Methodology](../reference/methodology.md) | Canonical workload design, normalization, speed metrics, and exact-root quality definitions. |
+| [Linguistic quality](../reference/linguistic-quality.md) | Canonical pairwise quality definitions. Language pages link to these definitions and retain their language-specific results and limitations. |
 | [Corpora](../reference/corpora.md) | Dictionary sizes and changed-token timing workloads. |
 | [Environment and reports](../reference/environment.md) | Hardware, JVM, JMH settings, report files, and badge policy. |
 | [Dictionary-family generalization](../generalization.md) | Separate all-language evaluation of Java transformations on families withheld from model training. |
@@ -172,7 +173,7 @@ The original 20 measured pages include experimental sections that do not merely 
 | Zenzontepec Chatino | `CZN` | `czn-default` | <span class="dictionary-rating" role="img" aria-label="Relative dictionary size 2 of 5; 1,864 distinct usable word forms" title="Relative dictionary size 2 of 5; 1,864 distinct usable word forms">★★☆☆☆</span> (1,864) | Extended aggregate | [Zenzontepec Chatino](czn.md) |
 | Zulu | `ZU_ZA` | `zu-za-default` | <span class="dictionary-rating" role="img" aria-label="Relative dictionary size 4 of 5; 32,384 distinct usable word forms" title="Relative dictionary size 4 of 5; 32,384 distinct usable word forms">★★★★☆</span> (32,384) | Extended aggregate | [Zulu](zu-za.md) |
 
-## Methodology Notes
+## Methodology notes
 
 - Speed benchmarks process only changed dictionary tokens where the surface form differs from the expected root.
 - Accuracy benchmarks process the complete dictionary and report `All exact`, `Changed exact`, and `Root preserved`.

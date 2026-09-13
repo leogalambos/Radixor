@@ -1,4 +1,10 @@
-# Model Selection and Loading
+# Model selection and loading
+
+This page owns the Java application decisions: dependency choice, selection by
+language or model ID, loading, lifecycle, concurrency, and failures. For model
+artifact maintenance use [Stemmer Models](stemmer-models.md); for aliases and
+the full language inventory use [Built-in Languages and Default
+Models](built-in-languages.md).
 
 Radixor separates executable stemming code from language data. The core artifact supplies dictionary parsing, trie construction, patch commands, lookup, and the model registry. A model artifact supplies one indexed descriptor, one GZip-compressed Radixor dictionary, and its licensing material. The core JAR contains no language dictionary.
 

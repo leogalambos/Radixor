@@ -49,22 +49,56 @@ from pathlib import Path
 
 PROTOCOL = "radixor-cost-sensitivity-v4"
 LANGUAGES = {
+    "AR": "Arabic", "CA_ES": "Catalan",
     "CS_CZ": "Czech", "DA_DK": "Danish", "DE_DE": "German",
-    "ES_ES": "Spanish", "FA_IR": "Persian", "FI_FI": "Finnish",
+    "EL_GR": "Greek", "ES_ES": "Spanish", "ET_EE": "Estonian",
+    "FA_IR": "Persian", "FI_FI": "Finnish",
     "FR_FR": "French", "HE_IL": "Hebrew", "HU_HU": "Hungarian",
-    "IT_IT": "Italian", "NB_NO": "Norwegian Bokmål", "NL_NL": "Dutch",
+    "GA_IE": "Irish", "HY_AM": "Armenian", "ID_ID": "Indonesian",
+    "IT_IT": "Italian", "LT_LT": "Lithuanian",
+    "NB_NO": "Norwegian Bokmål", "NL_NL": "Dutch",
     "NN_NO": "Norwegian Nynorsk", "PL_PL": "Polish",
-    "PT_PT": "Portuguese", "RU_RU": "Russian", "SV_SE": "Swedish",
+    "PT_PT": "Portuguese", "RO_RO": "Romanian", "RU_RU": "Russian",
+    "ST_ZA": "Southern Sotho", "SV_SE": "Swedish", "TR_TR": "Turkish",
     "UK_UA": "Ukrainian", "US_UK": "English", "YI": "Yiddish",
 }
 LANGUAGE_PAGES = {
+    "AR": "ar.md", "CA_ES": "ca-es.md",
     "CS_CZ": "czech.md", "DA_DK": "danish.md", "DE_DE": "german.md",
-    "ES_ES": "spanish.md", "FA_IR": "persian.md", "FI_FI": "finnish.md",
+    "EL_GR": "el-gr.md", "ES_ES": "spanish.md", "ET_EE": "et-ee.md",
+    "FA_IR": "persian.md", "FI_FI": "finnish.md",
     "FR_FR": "french.md", "HE_IL": "hebrew.md", "HU_HU": "hungarian.md",
-    "IT_IT": "italian.md", "NB_NO": "norwegian-bokmal.md", "NL_NL": "dutch.md",
+    "GA_IE": "ga-ie.md", "HY_AM": "hy-am.md", "ID_ID": "id-id.md",
+    "IT_IT": "italian.md", "LT_LT": "lt-lt.md",
+    "NB_NO": "norwegian-bokmal.md", "NL_NL": "dutch.md",
     "NN_NO": "norwegian-nynorsk.md", "PL_PL": "polish.md",
-    "PT_PT": "portuguese.md", "RU_RU": "russian.md", "SV_SE": "swedish.md",
+    "PT_PT": "portuguese.md", "RO_RO": "ro-ro.md", "RU_RU": "russian.md",
+    "ST_ZA": "st-za.md", "SV_SE": "swedish.md", "TR_TR": "tr-tr.md",
     "UK_UA": "ukrainian.md", "US_UK": "english.md", "YI": "yiddish.md",
+}
+HISTORICAL_LANGUAGES = {
+    "CS_CZ", "DA_DK", "DE_DE", "ES_ES", "FA_IR", "FI_FI", "FR_FR", "HE_IL",
+    "HU_HU", "IT_IT", "NB_NO", "NL_NL", "NN_NO", "PL_PL", "PT_PT", "RU_RU",
+    "SV_SE", "UK_UA", "US_UK", "YI",
+}
+STANDARD_LANGUAGES = set(LANGUAGES)
+STANDARD_MODEL_IDS = {
+    "AR": "ar-default", "CA_ES": "ca-es-default",
+    "CS_CZ": "cs-cz-default", "DA_DK": "da-dk-default",
+    "DE_DE": "de-de-default", "EL_GR": "el-gr-default",
+    "ES_ES": "es-es-default", "ET_EE": "et-ee-default",
+    "FA_IR": "fa-ir-default", "FI_FI": "fi-fi-default",
+    "FR_FR": "fr-fr-default", "GA_IE": "ga-ie-default",
+    "HE_IL": "he-il-default", "HU_HU": "hu-hu-default",
+    "HY_AM": "hy-am-default", "ID_ID": "id-id-default",
+    "IT_IT": "it-it-default", "LT_LT": "lt-lt-default",
+    "NB_NO": "nb-no-default", "NL_NL": "nl-nl-default",
+    "NN_NO": "nn-no-default", "PL_PL": "pl-pl-unimorph",
+    "PT_PT": "pt-pt-default", "RO_RO": "ro-ro-default",
+    "RU_RU": "ru-ru-default", "ST_ZA": "st-za-default",
+    "SV_SE": "sv-se-default", "TR_TR": "tr-tr-default",
+    "UK_UA": "uk-ua-default", "US_UK": "us-uk-default",
+    "YI": "yi-default",
 }
 SEEDS = {
     "2654435761", "2611923443488327891", "7046029254386353131",
@@ -151,6 +185,16 @@ def exact_percentage(correct: str, total: str) -> float | None:
     return None if denominator == 0 else 100.0 * int(correct) / denominator
 
 
+def validate_standard_model_id(language: str, model_id: str) -> None:
+    """Reject a non-standard model variant for a standard-package language."""
+
+    expected = STANDARD_MODEL_IDS.get(language)
+    if expected is None or model_id != expected:
+        raise ValueError(
+            f"Unexpected standard model for {language}: expected {expected!r}, found {model_id!r}."
+        )
+
+
 def read_and_validate(path: Path, allow_partial: bool) -> tuple[list[Observation], dict[str, str], dict[str, dict[str, float]]]:
     expected_costs = normalized_grid()
     observations: list[Observation] = []
@@ -190,6 +234,7 @@ def read_and_validate(path: Path, allow_partial: bool) -> tuple[list[Observation
             label = row["cost_label"]
             if language not in LANGUAGES or seed not in SEEDS or percent not in PERCENTS or label not in expected_costs:
                 raise ValueError(f"Unexpected scenario identity at line {line_number}.")
+            validate_standard_model_id(language, row["model_id"])
             equivalent_labels = row["equivalent_cost_labels"].split(";")
             if label not in equivalent_labels or not set(equivalent_labels).issubset(expected_costs):
                 raise ValueError(f"Invalid exact-equivalence class at line {line_number}.")
@@ -258,10 +303,16 @@ def read_and_validate(path: Path, allow_partial: bool) -> tuple[list[Observation
     if len(identity["source_revision"]) != 40 or len(identity["generator_sha256"]) != 64:
         raise ValueError("Experiment source provenance is incomplete.")
     if not allow_partial:
-        expected = len(LANGUAGES) * len(SEEDS) * len(PERCENTS) * len(expected_costs)
-        if len(observations) != expected or set(model_identity) != set(LANGUAGES):
+        observed_languages = set(model_identity)
+        if observed_languages not in (HISTORICAL_LANGUAGES, STANDARD_LANGUAGES):
+            raise ValueError(
+                "A complete experiment must contain either the historical 20-language set "
+                "or the current 31-language standard package."
+            )
+        expected = len(observed_languages) * len(SEEDS) * len(PERCENTS) * len(expected_costs)
+        if len(observations) != expected:
             raise ValueError(f"Incomplete experiment matrix: expected {expected:,}, found {len(observations):,}.")
-        expected_keys = {(language, seed, percent, label) for language in LANGUAGES
+        expected_keys = {(language, seed, percent, label) for language in observed_languages
                          for seed in SEEDS for percent in PERCENTS for label in expected_costs}
         if keys != expected_keys:
             raise ValueError("The experiment matrix has missing or unexpected scenarios.")
@@ -381,7 +432,7 @@ def correlation_rows(observations: list[Observation], language: str | None = Non
 def language_correlation_rows(observations: list[Observation]) -> list[dict[str, str]]:
     """Summarizes within-stratum associations separately for every language."""
     result: list[dict[str, str]] = []
-    for language in sorted(LANGUAGES):
+    for language in sorted({observation.language for observation in observations}):
         for row in correlation_rows(observations, language):
             result.append({
                 "language": language,
@@ -506,7 +557,7 @@ def minimum_command_rows(observations: list[Observation],
         target[observation.language, observation.label].append(observation)
 
     result: list[dict[str, str]] = []
-    for language in sorted(LANGUAGES):
+    for language in sorted(features):
         ratios: dict[str, float] = {}
         labels = sorted(label for candidate_language, label in full if candidate_language == language)
         if not labels:
@@ -577,7 +628,7 @@ def quality_optimum_rows(observations: list[Observation]) -> list[dict[str, str]
             full[observation.language, observation.label].append(observation)
 
     result: list[dict[str, str]] = []
-    for language in sorted(LANGUAGES):
+    for language in sorted({observation.language for observation in observations}):
         summaries: dict[str, tuple[float, float, float, float, Observation]] = {}
         labels = sorted(label for candidate_language, label in grouped if candidate_language == language)
         if not labels:
@@ -813,7 +864,7 @@ def render_language_section(
         command_effect = (f"increases the median retained-command count by **{-command_saving:.2f}%** "
                           f"({float(recommendation['median_patch_command_ratio']):.3f}× baseline)")
     lines = [
-        "## Edit Costs and Dictionary-Knowledge Generalization", "",
+        "## Edit costs and dictionary-knowledge generalization", "",
         f"This section interprets the edit-cost and held-out-family experiment for `{language}`",
         "separately from the cross-language macro summary. Each knowledge point is the median of",
         "five frozen, nested splits. The primary exactness outcome covers changed forms in withheld",
@@ -997,13 +1048,26 @@ def render_results(observations: list[Observation], identity: dict[str, str],
         language_curves[row["language"]].append(row)
     minimum_classes = min(features, key=lambda language: features[language]["equivalence_classes"])
     maximum_classes = max(features, key=lambda language: features[language]["equivalence_classes"])
+    observed_language_count = len(features)
+    if set(features) == HISTORICAL_LANGUAGES:
+        scope_statement = (
+            "The retained results are the frozen historical 20-language standard cohort. The current "
+            "publication contract admits only a complete 31-model standard/default-package campaign; "
+            "optional and filtered models remain outside this experiment."
+        )
+    else:
+        scope_statement = (
+            "The results cover the complete current 31-model standard/default package; optional and "
+            "filtered models remain outside this experiment."
+        )
     lines = [
-        "# Edit-Cost Sensitivity and Generalization", "",
+        "# Edit-cost sensitivity and generalization", "",
         "This experiment evaluates the normalized 234-point delete/insert/replace/match cost grid",
         "against deterministic 10%–100% dictionary-knowledge curves for five frozen splits and all",
-        "20 default models. Its primary generalization outcome is exact stemming of changed forms",
+        f"{observed_language_count} default models present in the checked campaign. Its primary generalization outcome is exact stemming of changed forms",
         "whose normalized surface was absent from training. Pairwise F0.5, over-stemming, and",
         "under-stemming are independent guards against a superficially good exact-root result.", "",
+        scope_statement, "",
         "A cost label uses `D<delete>I<insert>R<replace>M<match>`. `D`, `I`, and `R` are the",
         "relative costs of deleting a source character, inserting a target character, and replacing",
         "a source character. `M` is the cost of keeping an equal source/target character unchanged",
@@ -1176,7 +1240,7 @@ def render_results(observations: list[Observation], identity: dict[str, str],
             f"{command_change:+.2f}% | [Evidence and conclusion](languages/{page}.md#edit-cost-conclusion) |"
         )
     lines.extend(["", "## Generalization across knowledge levels", "",
-                  "Each cell is the median across 20 languages × five frozen splits at the stated",
+                  f"Each cell is the median across {len(features)} languages × five frozen splits at the stated",
                   "knowledge level. The recommended curve applies each language's independently selected",
                   "setting; it is not a single global configuration. Percentages remain macro summaries",
                   "rather than token-weighted production estimates.", "",
@@ -1249,7 +1313,7 @@ def render_results(observations: list[Observation], identity: dict[str, str],
 
 
 def methodology() -> str:
-    return """# Edit-Cost Experiment Methodology
+    return """# Edit-cost experiment methodology
 
 ## Question and frozen design
 
@@ -1408,8 +1472,8 @@ over-stemming or median unseen under-stemming relative to `D1I1R1M0`. It then ma
 unseen F0.5, with lower over-stemming and under-stemming as tie-breakers. These selectors are
 post-experiment descriptive optima inside the measured grid, not predeclared production choices.
 
-The central report summarizes all 900 language × seed × partial-knowledge strata. Each language
-page also reports a separate distribution across its 45 seed × knowledge strata. A language-level
+The central report summarizes the selected language × seed × partial-knowledge strata. Each
+language page also reports a separate distribution across its 45 seed × knowledge strata. A language-level
 association is called stable only when the coefficient is defined in all 45 strata and the central
 95% empirical interval retains one sign. Partial coverage remains visible but cannot support that
 claim. When a quality outcome is constant across cost configurations, the absence of a coefficient
@@ -1446,7 +1510,8 @@ def write_if_changed(path: Path, content: str) -> None:
 
 def deterministic_gzip(source: Path, destination: Path) -> None:
     destination.parent.mkdir(parents=True, exist_ok=True)
-    with source.open("rb") as input_handle, destination.open("wb") as output_handle:
+    input_context = gzip.open(source, "rb") if source.suffix == ".gz" else source.open("rb")
+    with input_context as input_handle, destination.open("wb") as output_handle:
         with gzip.GzipFile(filename="", mode="wb", fileobj=output_handle, mtime=0, compresslevel=9) as compressed:
             shutil.copyfileobj(input_handle, compressed)
 
@@ -1507,7 +1572,8 @@ def main() -> None:
     correlations_by_language: dict[str, list[dict[str, str]]] = defaultdict(list)
     for row in language_correlations:
         correlations_by_language[row["language"]].append(row)
-    for language, page_name in LANGUAGE_PAGES.items():
+    for language in sorted(features):
+        page_name = LANGUAGE_PAGES[language]
         page = docs / "benchmarks/languages" / page_name
         if not page.is_file():
             raise ValueError(f"Missing language benchmark page: {page}")

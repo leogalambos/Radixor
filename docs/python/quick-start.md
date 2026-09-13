@@ -1,4 +1,4 @@
-# Python Quick Start
+# Python quick start
 
 Python (PyO3) is a native Rust extension with a Python API. It uses the same
 learned patch-command model and interoperable

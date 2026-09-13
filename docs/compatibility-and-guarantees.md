@@ -1,8 +1,10 @@
-# Compatibility and Guarantees
+# Compatibility and guarantees
 
-This document explains what Radixor treats as stable public behavior, what should be regarded as internal implementation detail, and how to think about compatibility across versions.
-
-Its purpose is to make adoption safer. Users should be able to understand which parts of the project are intended as supported API, which parts may evolve more freely, and which kinds of change are expected to remain compatible in future releases.
+This page identifies the behavior Radixor supports as public, the internals that
+may evolve, and the upgrade checks required across versions. Model artifact and
+format version axes are documented in [Stemmer Models](stemmer-models.md) and
+[Radixor Data Formats](data-formats.md); support and vulnerability reporting
+belong to [Trust, Security and Support](trust-security-and-support.md).
 
 ## Supported release policy
 
@@ -18,14 +20,15 @@ for the support and private vulnerability-reporting channels.
 
 ## Compatibility philosophy
 
-Radixor is designed to be used as a real library, not only as a code drop. That means compatibility matters.
+Radixor distinguishes the supported library contract from implementation
+details that may evolve.
 
 At the same time, the project distinguishes clearly between:
 
 - **public API and behavior** that users are expected to build against,
 - **internal implementation layers** that may change more freely when needed for correctness, performance, or maintainability.
 
-The practical goal is straightforward:
+The practical policy is straightforward:
 
 - keep the main user-facing API in `org.egothor.stemmer` stable and supportable,
 - allow more freedom of evolution in internal trie-focused implementation layers,
@@ -45,9 +48,11 @@ That includes the main user-facing types involved in:
 - reduction configuration,
 - CLI use.
 
-This API is expected to remain supportable across future versions. The preferred compatibility model is additive evolution: improving documentation, clarifying behavior, and adding capabilities without unnecessary disruption of existing usage patterns.
+This API is the supported integration surface. Compatibility changes favor
+additive evolution: documentation can become more precise and capabilities can
+be added without invalidating established usage.
 
-Examples of likely additive evolution include:
+Examples of additive evolution include:
 
 - additional independently versioned language models,
 - fuller support for diacritics or native-script language resources,
@@ -73,7 +78,8 @@ Several project properties are intended as core behavioral guarantees.
 
 ### Deterministic dictionary loading and compilation
 
-Given the same textual dictionary input and the same reduction settings, Radixor is intended to produce the same compiled stemming semantics in a reproducible way.
+Given the same textual dictionary input and the same reduction settings,
+Radixor produces the same compiled stemming semantics reproducibly.
 
 This includes deterministic local result ordering and deterministic observable lookup behavior.
 
@@ -144,7 +150,8 @@ That means stemming outcomes can legitimately change when a model artifact is up
 
 ### Binary format evolution
 
-Compiled binary artifacts are an intended project output, but binary-format evolution may still be needed in future versions.
+Compiled binary artifacts are a supported project output, while the versioned
+binary format may evolve.
 
 If the format changes, that should be handled deliberately and documented clearly. Users should not assume that every historical persisted artifact will remain readable forever without versioning considerations. What should remain stable is the project’s support for compiled artifact workflows, not necessarily perpetual cross-version binary interchange without explicit format evolution rules.
 
@@ -152,7 +159,9 @@ If the format changes, that should be handled deliberately and documented clearl
 
 Radixor places strong emphasis on performance, but no benchmark number should be treated as a formal compatibility guarantee.
 
-What is more meaningful than any single raw number is the architectural performance posture: the library is intended to remain a compact compiled stemmer with very strong runtime throughput characteristics.
+No single raw number defines the performance contract. The relevant
+architectural property is a compact compiled stemmer whose throughput is
+measured under documented workloads.
 
 ## What users should rely on
 
@@ -164,7 +173,7 @@ Long-term users should rely primarily on the following:
 - the availability of compiled artifact support,
 - the project’s preference for deterministic and auditable behavior.
 
-These are the parts of the project that are intended to remain the most stable and supportable.
+These are the project's stable, supported integration boundaries.
 
 ## What users should not rely on casually
 
@@ -190,7 +199,9 @@ Whether existing Java code using the supported public API still compiles and int
 
 Whether the upgraded system still behaves the same way for the same dictionary data, compiled artifacts, and runtime calls.
 
-Radixor aims to preserve both where reasonably possible, but behavioral compatibility can still be influenced by intentional improvements such as dictionary refinement or bug fixes. For that reason, upgrades should be evaluated not only as code upgrades but also as stemming-behavior upgrades.
+Radixor preserves both within the documented compatibility boundary, but
+dictionary refinement and correctness fixes can intentionally change behavior.
+Evaluate upgrades as both code changes and stemming-behavior changes.
 
 ## Recommended upgrade discipline
 

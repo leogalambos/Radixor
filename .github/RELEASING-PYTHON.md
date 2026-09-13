@@ -27,6 +27,10 @@ test, so its full validation for a new model version runs after that model is
 published to PyPI. The native runs must pass Linux x86-64, Linux ARM64, macOS
 universal2, and Windows x86-64 where configured.
 
+GitHub-hosted runners execute every release job. Linux ARM64 wheels use native
+`ubuntu-24.04-arm` runners, so the release process does not depend on QEMU,
+`binfmt_misc`, a persistent Docker cache, or self-hosted runner maintenance.
+
 Before the manual workflow run, validate the standard-model archives locally:
 
 ```bash

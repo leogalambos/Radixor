@@ -1,6 +1,9 @@
-# Linguistic Quality Methodology
+# Linguistic quality methodology
 
 This evaluation measures agreement between the relation predicted by a stemmer and the gold-standard relation represented by Radixor dictionary groups. It does not require a generated stem to equal one predetermined lemma string. Runtime performance and linguistic quality are separate measurements.
+
+!!! important "Same-resource interpretation boundary"
+    Radixor models were trained from the same lexical resources that define the dictionary-reference relation evaluated here. The result measures same-resource agreement, not independent external linguistic validity. Third-party adapters receive the same evaluated forms but were not trained by this benchmark.
 
 ## Scope and fair-comparison rules
 
@@ -11,6 +14,21 @@ Model identity is part of the candidate identity. Default Polish means `pl-pl-un
 Within one language and dictionary mode, every adapter receives the same original included forms. A distinct surface string is one evaluated item even when it occurs in several rows; those occurrences become multiple gold-group memberships. Candidate strings use exact `String.equals`, with no evaluation-only lowercasing, normalization, accent removal, or gold-label-aware selection. Adapter preprocessing and lifecycle match the JMH comparison path.
 
 ## Gold-standard pairs
+
+```mermaid
+flowchart LR
+    accTitle: Overlapping dictionary groups define the gold pair relation
+    accDescr: Explicit membership edges place u and v in Group A, v and w in Group B, and therefore v in both groups. The u-v pair is gold-positive because the forms share Group A. The u-w pair is gold-negative because their membership sets are disjoint.
+
+    U(("Form u")) -->|"member of"| A["Group A"]
+    V(("Form v")) -->|"member of"| A
+    V -->|"member of"| B["Group B"]
+    W(("Form w")) -->|"member of"| B
+    U ---|"gold-positive: shared Group A"| V
+    U -.-|"gold-negative: disjoint memberships"| W
+```
+
+The diagram is illustrative: shared membership makes a pair gold-positive, while disjoint membership makes it gold-negative. The formulas below are authoritative.
 
 Every usable dictionary row contributes one gold-standard group. The groups form an overlapping cover rather than an exclusive partition: one surface form may belong to several groups. For two distinct forms `u` and `v` with membership sets `G(u)` and `G(v)`:
 
@@ -36,7 +54,7 @@ Under-stemming is Paice's Understemming Index (UI), the false-negative rate amon
 
 `PRIMARY_OUTPUT` uses the adapter's deterministic primary stem. It defines a strict predicted partition and is the principal direct comparison between implementations.
 
-`ANY_CANDIDATE` is an optimistic oracle-assisted pairwise upper bound. Gold-related pairs succeed when candidate sets intersect. Gold-negative pairs avoid an error whenever a non-colliding candidate selection exists. Selection may differ between pairs, so this policy is not deterministic runtime behaviour and may not correspond to one globally realizable assignment. Because its positive and negative decisions use different oracle conditions, it does not define one confusion matrix; TP/FP/FN/TN and all confusion-derived scores are therefore `n/a`. Its separate under/over error counts and denominators remain defined.
+`ANY_CANDIDATE` is an optimistic oracle-assisted pairwise upper bound. Gold-related pairs succeed when candidate sets intersect. Gold-negative pairs avoid an error whenever a non-colliding candidate selection exists. Selection may differ between pairs, so this policy is not deterministic runtime behavior and may not correspond to one globally realizable assignment. Because its positive and negative decisions use different oracle conditions, it does not define one confusion matrix; TP/FP/FN/TN and all confusion-derived scores are therefore `n/a`. Its separate under/over error counts and denominators remain defined.
 
 `ALL_CANDIDATES` treats every returned candidate as active. Two forms are related when their candidate sets intersect. Alternatives can recover gold-positive relationships while introducing gold-negative collisions. This overlapping relation need not be transitive or form a partition.
 
@@ -67,7 +85,7 @@ The general F-beta formula is `((1 + betaSquared) * TP) / (((1 + betaSquared) * 
 
 ## Inapplicable partition metrics
 
-Standard Adjusted Rand Index, homogeneity, completeness, V-measure, and normalized mutual information are not calculated. Their ordinary contingency-table definitions require every item to have one exclusive gold label. Assigning an arbitrary single label or duplicating a multi-membership form would change the scientific question and reintroduce the counting defect this methodology avoids. A future overlapping-clustering index would require a separately specified random model and interpretation; it must not be labelled as ordinary ARI or NMI.
+Standard Adjusted Rand Index, homogeneity, completeness, V-measure, and normalized mutual information are not calculated. Their ordinary contingency-table definitions require every item to have one exclusive gold label. Assigning an arbitrary single label or duplicating a multi-membership form would change the scientific question and reintroduce the counting defect this methodology avoids. An overlapping-clustering index requires a separately specified random model and interpretation; it must not be labeled as ordinary ARI or NMI.
 
 ## Aggregation and ranking
 

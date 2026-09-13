@@ -1,6 +1,11 @@
-# Reduction Semantics
+# Reduction semantics
 
-This document explains how **Radixor** decides that two subtrees are equivalent, how the different reduction modes work, and how those choices affect observable runtime behavior.
+This page owns the semantic contract for subtree equivalence, contraction,
+canonicalization, and the observable behavior of each reduction mode. The
+broader preparation/runtime flow lives in [Architecture and
+Reduction](architecture-and-reduction.md); runtime components live in
+[Runtime Architecture](architecture.md), and model packaging lives in
+[Stemmer Models](stemmer-models.md).
 
 ## Why reduction exists
 

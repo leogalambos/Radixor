@@ -111,7 +111,7 @@ class BenchmarkDocumentationTest(unittest.TestCase):
 
     def test_page_rating_preserves_existing_rich_sections(self) -> None:
         info = MODULE.replace(self.model_info(1, 500), stars=2)
-        text = """# Example Stemmer Benchmarks
+        text = """# Example stemmer benchmarks
 
 Introduction.
 
@@ -179,6 +179,9 @@ measured rich content
         self.assertIn('class="rx2-ratio-axis"', section)
         self.assertNotIn('class="rx2-bar"', section)
         self.assertNotIn("root-only", section)
+        self.assertIn("overlap — no directional conclusion", section)
+        self.assertIn("Non-overlap is not presented as a formal significance test", section)
+        self.assertNotIn("statistically tied", section)
         self.assertEqual(29, section.count("<td>yes</td>"))
 
         invalid_corpus = dict(corpus)
@@ -385,7 +388,7 @@ measured rich content
         manifest = data / "active-snapshots.properties"
         active = {
             "corpus": data / "java-benchmark-corpora-2026-09-11.csv",
-            "quality": data / "stemming-quality-2026-09-11.csv",
+            "quality": data / "stemming-quality-2026-09-13.csv",
         }
 
         MODULE.verify_active_inputs(manifest, active)
@@ -477,7 +480,7 @@ measured rich content
 | Radixor | `persianRadixor` | pending | pending | pending | pending | baseline |
 | Official Snowball direct | `snowballDirect[PERSIAN]` | pending | pending | pending | pending | direct |
 
-## Interpretation Notes
+## Interpretation notes
 """
 
         updated = MODULE.update_speed_table(text, data, 5_000, "FA_IR")
@@ -514,7 +517,7 @@ measured rich content
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | Radixor | `persianRadixor` | pending | 0.001 | pending | pending | baseline |
 
-## Interpretation Notes
+## Interpretation notes
 """
 
         with self.assertRaisesRegex(ValueError, "Partially pending speed row"):
@@ -664,9 +667,10 @@ measured rich content
                     updated.count("Speed uses JMH average time"),
                 )
                 self.assertIn(
-                    "The canonical timing workload prefers changed dictionary tokens",
+                    "The canonical timing workload uses changed dictionary tokens when available",
                     updated,
                 )
+                self.assertNotIn("tokens are preferred", updated)
         finally:
             MODULE.LANGUAGES = old_languages
             MODULE.LANGUAGE_IDENTITY_WORDS = old_identity_words
@@ -867,7 +871,95 @@ measured rich content
 
             self.assertEqual("current\n", path.read_text(encoding="utf-8"))
 
-    def test_active_navigation_preserves_prohibited_benchmark_pages(self) -> None:
+    def test_corpora_reference_uses_three_lossless_sorted_tables(self) -> None:
+        first = self.model_info(2, 2_000)
+        second = self.model_info(1, 1_000)
+        corpus = {
+            first.model_id: {
+                "total": 2_100,
+                "changed": 1_900,
+                "timing_basis": "changed tokens",
+                "timing": 5_000,
+            }
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            docs = Path(directory)
+            reference = docs / "benchmarks" / "reference"
+            reference.mkdir(parents=True)
+            page = reference / "corpora.md"
+            page.write_text(
+                "# Benchmark corpora\n\n"
+                "| Model ID | Role | Version | SHA-256 | Language |\n"
+                "| --- | --- | --- | --- | --- |\n"
+                "| legacy | legacy | legacy | legacy | legacy |\n\n"
+                "Tail.\n",
+                encoding="utf-8",
+            )
+
+            MODULE.update_corpora_reference(
+                docs,
+                [first, second],
+                corpus,
+                MODULE.Publication("update"),
+            )
+            updated = page.read_text(encoding="utf-8")
+            self.assertIn("## Model identity", updated)
+            self.assertIn("## Corpus populations", updated)
+            self.assertIn("## Timing population", updated)
+            self.assertEqual(3, updated.count(f"| `{first.model_id}` |"))
+            self.assertEqual(3, updated.count(f"| `{second.model_id}` |"))
+            self.assertLess(updated.index(second.model_id), updated.index(first.model_id))
+            self.assertIn(
+                f"| `{first.model_id}` | `{first.language}` | `{first.role}` | "
+                f"`{first.version}` | `{first.sha256}` |",
+                updated,
+            )
+            self.assertIn(
+                f"| `{first.model_id}` | 1 | 2,000 | 2,100 | 1,900 |",
+                updated,
+            )
+            self.assertIn(
+                f"| `{first.model_id}` | changed tokens | 5,000 |",
+                updated,
+            )
+            self.assertEqual(4, updated.count("pending"))
+            self.assertIn("Tail.\n", updated)
+
+            MODULE.update_corpora_reference(
+                docs,
+                [first, second],
+                corpus,
+                MODULE.Publication("verify"),
+            )
+
+    def test_corpora_reference_rejects_incomplete_or_duplicate_markers(self) -> None:
+        marker_cases = {
+            "incomplete": "<!-- BENCHMARK-CORPORA:START -->",
+            "duplicate": (
+                "<!-- BENCHMARK-CORPORA:START -->\n"
+                "<!-- BENCHMARK-CORPORA:START -->\n"
+                "<!-- BENCHMARK-CORPORA:END -->"
+            ),
+        }
+        for name, markers in marker_cases.items():
+            with self.subTest(name=name), tempfile.TemporaryDirectory() as directory:
+                docs = Path(directory)
+                reference = docs / "benchmarks" / "reference"
+                reference.mkdir(parents=True)
+                (reference / "corpora.md").write_text(
+                    f"# Benchmark corpora\n\n{markers}\n",
+                    encoding="utf-8",
+                )
+
+                with self.assertRaisesRegex(ValueError, "exactly one complete"):
+                    MODULE.update_corpora_reference(
+                        docs,
+                        [],
+                        {},
+                        MODULE.Publication("update"),
+                    )
+
+    def test_active_navigation_uses_only_the_language_catalog(self) -> None:
         info = self.model_info(1, 10)
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -876,32 +968,24 @@ measured rich content
             navigation = root / "mkdocs.yml"
             navigation.write_text(
                 "nav:\n"
-                "  - Benchmarks:\n"
-                "     - Language Comparisons:\n"
-                "        - Overview: benchmarks/languages/index.md\n"
-                "        - Old active entry: benchmarks/languages/old.md\n"
-                "        - Benchmark-only prohibited models:\n"
-                "           - Private: benchmarks/languages/private.md\n"
-                "     - Methods and Reproduction:\n"
-                "        - Methodology: benchmarks/reference/methodology.md\n",
+                "  - Evidence:\n"
+                "      - Language explorer: benchmarks/languages/index.md\n",
                 encoding="utf-8",
             )
+            page = docs / "benchmarks" / "languages" / info.page_name
+            page.parent.mkdir(parents=True)
+            page.write_text("# Test\n", encoding="utf-8")
 
             MODULE.update_mkdocs_language_nav(
                 docs, {info.language: info}, MODULE.Publication("update")
             )
 
             updated = navigation.read_text(encoding="utf-8")
-            self.assertIn(
-                f"        - {info.language_name}: benchmarks/languages/{info.page_name}",
+            self.assertEqual(
+                "nav:\n  - Evidence:\n      - Language explorer: benchmarks/languages/index.md\n",
                 updated,
             )
-            self.assertIn(
-                "        - Benchmark-only prohibited models:\n"
-                "           - Private: benchmarks/languages/private.md\n",
-                updated,
-            )
-            self.assertNotIn("Old active entry", updated)
+            self.assertNotIn(info.page_name, updated)
 
     def test_public_ratings_include_documented_prohibited_population(self) -> None:
         infos = [self.model_info(index, index + 1) for index in range(4)]

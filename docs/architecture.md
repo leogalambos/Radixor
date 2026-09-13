@@ -1,6 +1,15 @@
-# Architecture
+<a id="architecture"></a>
 
-This document explains the structural architecture of **Radixor**: what data is stored, how it flows through the build pipeline, and how runtime lookup works once a compiled trie has been produced.
+# Runtime architecture
+
+This page owns runtime architecture: component boundaries, model discovery,
+construction, reduction, and lookup. Model artifact identity, packaging,
+aggregate membership, generated resources, and release isolation live in
+[Stemmer Models](stemmer-models.md). Begin with [Architecture and
+Reduction](architecture-and-reduction.md) for the two-lane mental model; use
+[Reduction Semantics](reduction-semantics.md) for the exact equivalence
+contracts and [Compatibility and Guarantees](compatibility-and-guarantees.md)
+for the supported public boundary.
 
 ## Java component boundaries
 
@@ -67,66 +76,41 @@ Descriptor discovery verifies resource presence before selection. Byte-level che
 
 ## Version axes
 
-| Version | Owned by | Compatibility purpose |
-|---|---|---|
-| Core version | Root Git-derived release | Java implementation and public API |
-| Model artifact version | Each `model-version.txt` | One independently published model JAR |
-| Catalog version | `models/catalog-version.txt` | Standard aggregate and BOM recommendation set |
-| Source dictionary version | Module provenance | Upstream lexical data lineage |
-| Model format version | Descriptor and registry | Loader compatibility for packaged dictionary representation |
-
-No equality relationship is implied between these values.
+Core, model artifact, catalog, source dictionary, and model-format versions are
+independent. Their owners and compatibility purposes are defined in
+[Stemmer Models](stemmer-models.md#terminology); public upgrade guarantees live
+in [Compatibility and Guarantees](compatibility-and-guarantees.md). Runtime
+selection uses the installed descriptor and stable model ID rather than
+assuming equality among version numbers.
 
 ## Build topology and generated output
 
-`models/model-projects.properties` is the single Gradle-readable topology list
-for the 144 active model projects. Topology roles control registry/default
-semantics, not aggregate membership. The separate
-`models/standard-model-projects.properties` selects 31 language defaults for
-the Java and Python standard aggregates; the other 113 active models form the
-Java extended aggregate. Per-model build
-scripts and generated descriptors remain authoritative for language, writing
-direction, resource, provenance, checksum, and model-specific metadata.
-
-Filtered alternatives belong only to
-`models/alternative-model-projects.properties`: all 10 are individually
-published and available through a separate opt-in filtered aggregate, but never
-enter the active registry, JMH defaults, standard/extended aggregates, or Python.
-Sources whose selected files lack
-file-applicable redistribution evidence are instead listed in
-`models/model-quarantine.properties` and stored privately under the ignored
-`models.prohibited/` directory. They never enter either topology, normal Gradle
-configuration, a runtime registry, BOM, catalog, package, or release. A closed
-benchmark wrapper can temporarily stage the exact checksum-bound quarantine set
-for documentation-only measurement; it disables every task except the minimum
-compile/resource/JAR prerequisites and restores the private state on exit.
-
-Gradle implicitly creates the lifecycle parent `:models` because child paths are nested. It has no build script, applied project plugin, Maven coordinate, publication, or archive. The root CycloneDX plugin exposes direct-task instances to subprojects internally; every subproject instance is disabled, so only root `:cyclonedxDirectBom` can generate an SBOM. The ignored path `models/build/` is generated output, not a module, and the supported build does not write reports there. Root aggregate reports, including `verifyJmhModelClasspath`, belong under `build/reports/models/`; each individual model retains its own outputs under `models/<model-id>/build/`.
-
-`models/bom` is a Maven dependency BOM: it controls recommended dependency versions and adds no runtime artifacts. The root CycloneDX task produces a software bill of materials (SBOM) under `build/reports/sbom/`. These artifacts have different purposes and output locations.
+Build topology is a packaging concern rather than a runtime-trie concern. The
+canonical [aggregate-project table](stemmer-models.md#aggregate-projects)
+records the 31-model standard package, 113-model extended package, 10-model
+filtered package, 154-model BOM, Gradle output ownership, and the distinction
+between a Maven dependency BOM and the CycloneDX SBOM. The [model-category and
+lifecycle table](stemmer-models.md#model-categories-and-lifecycle) preserves
+the registry, publication, benchmark, and quarantine boundaries for every
+category.
 
 ## Build-time model packaging
 
-The `org.egothor.radixor.model` convention plugin treats `src/modelInput` as immutable. `validateModelInput` checks the GZip stream, strict UTF-8, dictionary rows, ID, semantic model version, and license. `prepareModelResources` copies identical compressed bytes under `org/egothor/stemmer/models/<model-id>/stemmer.gz` and generates the descriptor, index, and packaged license under `build/`. `verifyModelDescriptor` checks the digest, while `verifyModelJar` checks the unique resource, packaged-byte digest, metadata, and dictionary-free documentation artifacts. The root `runtimeModelIntegrationTest` accepts `-PmodelId=<id>` and verifies transformation of a packaged resource into `FrequencyTrie<CompiledPatchCommand>`; PoliMorf release validation depends on this complete runtime test.
-
-For UniMorph models, the convention validates and packages one model-specific attribution,
-licensing, provenance, and contribution notice. Source and packaged notice bytes must match. The
-notice identifies its audited license through the canonical URI; no project-wide model-data
-license is used. The LGPLLR Khaling artifact also packages the complete canonical license text and
-legible dictionary form. Descriptors distinguish exact revisions from the explicit
-legacy-import sentinel. UniMorph supplies morphological data; runtime patch commands and tries are
-constructed by Radixor. The Java software remains BSD-3-Clause, while PoliMorf data remains under
-its separately packaged BSD-2-Clause license.
+The runtime consumes a validated descriptor and namespaced dictionary resource;
+it never reads a module's source-input directory. The lossless packaging
+sequence, descriptor fields, license-specific requirements, validation tasks,
+and failure conditions are maintained in [Stemmer Models](stemmer-models.md#immutable-input-to-runtime-model)
+and [Create or update a model module](stemmer-models.md#create-or-update-a-model-module).
 
 ## Release and security boundaries
 
-| Tag | Publication boundary |
-|---|---|
-| `release@<core-version>` | Root `org.egothor:radixor` artifacts only; never model JARs |
-| `model/<model-id>@<model-version>` | Exactly one matching model; never core, catalog, or other models |
-| `models-catalog@<catalog-version>` | BOM plus standard, extended, and filtered aggregates; never model bytes |
-
-License inclusion, strict metadata paths, resource presence, SHA-256 verification, unsupported-format rejection, and duplicate-ID rejection form the model integrity boundary. These checks detect packaging mistakes and corruption; model data remains non-executable dictionary input.
+Core, single-model, and catalog tags have separate publication boundaries. See
+the canonical [release-boundary table](stemmer-models.md#release-boundaries)
+for the exact artifacts each tag may and may not publish. License inclusion,
+strict metadata paths, resource presence, SHA-256 verification,
+unsupported-format rejection, and duplicate-ID rejection form the model
+integrity boundary; [Trust, Security, and Support](trust-security-and-support.md)
+places those checks within the wider input and supply-chain threat model.
 
 ## The central idea
 
@@ -143,14 +127,18 @@ That matters because many words share similar transformation patterns. Once thos
 The full build-time flow is:
 
 ```mermaid
-flowchart TD
-    dictionary[Training dictionary]
-    mutable[Mutable trie]
-    reduced[Reduced trie]
-    compiled[Compiled trie]
+flowchart TB
+    accTitle: Radixor model preparation pipeline
+    accDescr: Lexical evidence becomes form-to-root transformations, stored patch commands, a mutable trie, a reduced trie, and an immutable compiled trie used for runtime command selection.
 
-    dictionary --> mutable --> reduced --> compiled
+    EVIDENCE["Lexical evidence: grouped forms"] --> TRANSFORM["Form-to-root transformations"]
+    TRANSFORM --> COMMANDS["Patch commands: stored values, not final stems"]
+    COMMANDS --> MUTABLE["Mutable trie: ranked construction evidence"]
+    MUTABLE --> REDUCED["Reduced trie: equivalent behavior"]
+    REDUCED --> COMPILED["Compiled trie: immutable runtime structure"]
 ```
+
+Preparation derives commands from dictionary evidence, ranks them in a mutable trie, reduces equivalent structure, and freezes an immutable runtime trie. Runtime applies the selected command to the original token.
 
 Each stage has a different purpose.
 

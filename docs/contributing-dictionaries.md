@@ -1,6 +1,6 @@
-# Contributing Dictionaries
+# Contributing dictionaries
 
-High-quality dictionaries are one of the most valuable ways to improve **Radixor**.
+Well-curated dictionaries are one of the most valuable ways to improve **Radixor**.
 
 The repository's [filtered candidate models](filtered-models.md) demonstrate
 how an alternative can remain a complete, locally buildable model while it is
@@ -68,7 +68,7 @@ New language support is welcome when the submitted resource is strong enough to 
 
 The current bundled resources follow a pragmatic normalization convention and may use transliterated or otherwise normalized forms. This is especially visible for languages such as Russian.
 
-That convention belongs to the supplied dictionaries, not to the underlying algorithm. The parser, trie, and patch-command model are not fundamentally restricted to plain ASCII. Contributions of high-quality native-script dictionaries in full UTF-8 text are therefore particularly valuable, because they would enable more direct language support without transliteration-based workflows.
+That convention belongs to the supplied dictionaries, not to the underlying algorithm. The parser, trie, and patch-command model are not fundamentally restricted to plain ASCII. Contributions of well-curated native-script dictionaries in full UTF-8 text are therefore particularly valuable because they enable more direct language support without transliteration-based workflows.
 
 ### 4. Domain-quality refinements
 
@@ -207,11 +207,13 @@ To be suitable for bundling, a dictionary should generally be:
 
 Some dictionaries are better treated as examples, experiments, or domain-specific artifacts rather than as general built-in resources.
 
-## Native scripts and future language support
+<span id="native-scripts-and-future-language-support"></span>
 
-One of the most meaningful future directions for the project is stronger support for languages in their native writing systems.
+## Native-script resources
 
-The architecture does not need to change fundamentally for that to happen. What matters is the availability of strong lexical resources and the willingness to define clear conventions for how those resources should be bundled and maintained.
+Radixor's UTF-8 parser, trie, and patch-command model already support native
+scripts. Practical coverage depends on strong lexical resources and explicit
+normalization, packaging, and maintenance conventions.
 
 Contributions in this area are therefore especially valuable when they are:
 

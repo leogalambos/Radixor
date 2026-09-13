@@ -1,8 +1,9 @@
-# Trust, Security and Support
+# Trust, security, and support
 
-This page collects the policies and evidence needed to evaluate Radixor as a
-production dependency. It distinguishes published project commitments from
-assurances that require a separate support agreement.
+This page owns public support scope, private vulnerability reporting, release
+support, and the evidence available to dependency reviewers. API and behavioral
+stability live in [Compatibility and Guarantees](compatibility-and-guarantees.md);
+test execution policy lives in [Quality and Operations](quality-and-operations.md).
 
 ## Current supported releases
 
@@ -29,7 +30,7 @@ patch numbers:
   runtimes;
 - the **patch** number identifies fixes and improvements local to one runtime.
 
-Java, Python/PyO3 and Python-C therefore maintain independent patch streams.
+Java, Python (PyO3), and Python-C therefore maintain independent patch streams.
 Releases with the same major and minor components belong to the same shared
 project line even when their runtime-specific patch components differ. PyO3
 and Python-C patch numbers may also diverge. Model artifacts and the
@@ -44,6 +45,10 @@ system, reproduction steps, expected result and observed result when relevant.
 
 Support for older releases, private operational assistance, or contractual
 service levels requires a separate agreement.
+
+Reports are most actionable when they identify a behavioral defect, reduction
+or boundary-condition weakness, benchmark-methodology problem, test or mutation
+gap, ambiguous published result, or reproducibility and auditability issue.
 
 ## Report security issues privately
 
@@ -67,6 +72,19 @@ Treat dictionaries and compiled models as controlled inputs. Package manifests
 and SHA-256 checks detect accidental corruption; they do not authenticate a
 malicious model provider.
 
+## Dependency and artifact trust
+
+Radixor's Java core has no external runtime dependencies. That narrow
+dependency surface simplifies source review, behavioral auditing, release
+inspection, software-composition analysis, and long-term maintenance. It does
+not by itself make an application secure: downstream code must still review
+the model artifacts it installs and the native-runtime wheels it executes.
+
+Build source dictionaries and compiled artifacts in controlled environments,
+version them explicitly, and keep benchmark, test, and quality reports attached
+to the revision that produced each artifact. Do not load untrusted binary
+stemmer files.
+
 ## Published engineering evidence
 
 The [Reports and Published Build Artifacts](reports.md) page links to the latest
@@ -87,9 +105,9 @@ search-relevance regression tests.
 
 ## Accessibility and documentation feedback
 
-The documentation aims to provide text or tabular evidence for material claims
-shown in charts, keyboard-accessible navigation, visible focus indication and
-responsive layouts. Accessibility defects are documentation defects and should
-be reported through [GitHub Issues](https://github.com/leogalambos/Radixor/issues).
+The documentation provides text or tabular evidence for material claims shown
+in charts, keyboard-accessible navigation, visible focus indication, and
+responsive layouts. Report accessibility defects through
+[GitHub Issues](https://github.com/leogalambos/Radixor/issues).
 The project does not currently claim certification against a particular WCAG
 conformance level.

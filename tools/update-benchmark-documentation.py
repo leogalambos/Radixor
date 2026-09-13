@@ -656,10 +656,19 @@ def format_integer(value: int) -> str:
     return f"{value:,}"
 
 
+def interpretation_section_start(text: str, start: int) -> int:
+    """Finds the sentence-case heading while accepting the historical spelling."""
+
+    match = re.search(r"^## Interpretation [Nn]otes\s*$", text[start:], re.MULTILINE)
+    if match is None:
+        raise ValueError("Language page has no interpretation-notes heading.")
+    return start + match.start()
+
+
 def render_corpus_sections(language: str, entry: dict[str, object]) -> str:
     total = int(entry["total"])
     lines = [
-        "## Dictionary Corpus",
+        "## Dictionary corpus",
         "",
         "| Model ID | Model version | Language | Dictionary rows | Distinct usable forms | Complete quality tokens | Already-root tokens | Changed tokens | Timing workload | JMH timing tokens |",
         "| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- | ---: |",
@@ -668,7 +677,7 @@ def render_corpus_sections(language: str, entry: dict[str, object]) -> str:
         f"{format_integer(int(entry['changed']))} | {entry['timing_basis']} | "
         f"{format_integer(int(entry['timing']))} |",
         "",
-        "## Radixor Patch Command Distribution",
+        "## Radixor patch-command distribution",
         "",
         "Radixor stores the preferred transformation for each normalized dictionary word form as a compiled patch command. "
         "This distribution shows which runtime command class is selected by the trained trie for the complete default-model "
@@ -893,7 +902,7 @@ def normalize_exact_snowball_speed_table(text: str, case: SnowballCase) -> str:
         )
     text = text[:accuracy_start] + "".join(accuracy_lines) + text[speed_start:]
     start = text.index("## Speed")
-    end = text.index("## Interpretation Notes", start)
+    end = interpretation_section_start(text, start)
     section = text[start:end]
     section, radixor_count = re.subn(
         r'^(\| Radixor \| )`[^`]+`( \|)',
@@ -975,7 +984,7 @@ def update_speed_table(
     language: str,
 ) -> str:
     start = text.index("## Speed")
-    end = text.index("## Interpretation Notes", start)
+    end = interpretation_section_start(text, start)
     section = text[start:end].rstrip()
     parsed: list[tuple[str, list[str] | None, Key | None]] = []
     radixor_score = math.nan
@@ -1018,11 +1027,16 @@ def update_speed_table(
             cells[3] = f"{error / 1_000_000.0:.3f}"
             cells[4] = f"{score / timing_tokens:.1f}"
             cells[5] = f"{score / radixor_score:.3f}"
-            uncertainty = (
+            legacy_uncertainty = (
                 " The Radixor and Snowball 99.9% JMH intervals overlap; statistically "
                 "tied, so the runtime ratio is a point estimate only."
             )
-            cells[6] = cells[6].replace(uncertainty, "")
+            uncertainty = (
+                " The reported Radixor and Snowball 99.9% JMH intervals overlap; this "
+                "summary does not support a directional conclusion, and the runtime "
+                "ratio remains a point estimate."
+            )
+            cells[6] = cells[6].replace(legacy_uncertainty, "").replace(uncertainty, "")
             if key.method in {"snowballDirect", "snowballEnglishPorter2"} and (
                 score - error <= radixor_score + radixor_error
                 and radixor_score - radixor_error <= score + error
@@ -1118,7 +1132,7 @@ def _new_page(
                 "Lucene TokenStream integration; measurement pending. |"
             )
     direction = "right-to-left" if info.right_to_left else "left-to-right"
-    return f"""# {info.language_name} Stemmer Benchmarks
+    return f"""# {info.language_name} stemmer benchmarks
 
 This page reports dictionary corpus, exact-root agreement, and runtime evidence for the independently available `{info.model_id}` {info.language_name} model.
 
@@ -1133,7 +1147,7 @@ All speed values are environment-specific and await publication on the hardware 
     Start with the exact dictionary size, then read exact-root agreement and runtime together after the canonical reports are published. Dictionary-size stars are contextual metadata, not an accuracy result.
 <!-- BENCHMARK-EVIDENCE-MAP:END -->
 
-## Dictionary Corpus
+## Dictionary corpus
 
 | Model ID | Model version | Language | Dictionary rows | Distinct usable word forms |
 | --- | --- | --- | ---: | ---: |
@@ -1157,7 +1171,7 @@ Speed will use JMH average time over the canonical timing workload. Changed dict
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 {chr(10).join(speed_rows)}
 
-## Interpretation Notes
+## Interpretation notes
 
 - The star tier reflects only relative distinct-form count among all {population}.
 - Pending values indicate that the canonical benchmark run has not yet published measurements for this page.
@@ -1242,25 +1256,27 @@ def _polimorf_section(
 
     return f"""{POLIMORF_START}
 
-## Optional PoliMorf Model
+## Optional PoliMorf model
 
 PoliMorf is an independently available optional Polish model and is not the `PL_PL` default or a member of either standard aggregate. Its evidence is kept separate from the UniMorph default above.
 
 Optional dictionary size: {rating_markup(info)}. The exact count is **{format_integer(info.distinct_forms)} distinct usable word forms**; the rating is relative size, not linguistic quality.
 
-### PoliMorf Corpus
+### PoliMorf corpus
 
 | Model ID | Model version | Language | Dictionary rows | Distinct usable forms | Complete quality tokens | Already-root tokens | Changed tokens | Timing workload | JMH timing tokens |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- | ---: |
 {corpus_row}
 
-### PoliMorf Exact-root Accuracy
+### PoliMorf exact-root accuracy
 
 | Stemmer | All exact | Changed exact | Root preserved | Note |
 | --- | ---: | ---: | ---: | --- |
 {chr(10).join(accuracy_rows)}
 
-### PoliMorf Speed
+<span id="polimorf-speed"></span>
+
+### PoliMorf runtime timing
 
 | Stemmer | Benchmark method | Score ms/op | Error ms | ns/token | Relative vs Radixor PoliMorf | Note |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
@@ -1376,7 +1392,7 @@ def mark_new_page_measured(text: str) -> str:
         ),
         "Speed will use JMH average time over the canonical timing workload. "
         "Changed dictionary tokens are preferred;": (
-            "The canonical timing workload prefers changed dictionary tokens;"
+            "The canonical timing workload uses changed dictionary tokens when available;"
         ),
         "measurement pending.": "measured in this snapshot.",
         "- Pending values indicate that the canonical benchmark run has not yet published "
@@ -1519,28 +1535,29 @@ def update_model_indexes(
 def update_mkdocs_language_nav(
     docs_root: Path, defaults: dict[str, ModelInfo], publication: Publication
 ) -> None:
-    """Keep the MkDocs language navigation complete and deterministic."""
+    """Verify the catalog-only language navigation and preserve stable page URLs."""
 
     path = docs_root.parent / "mkdocs.yml"
     text = path.read_text(encoding="utf-8")
-    start_marker = "     - Language Comparisons:\n"
-    start = text.index(start_marker)
-    end = text.index("     - Methods and Reproduction:\n", start)
-    prohibited_blocks = re.findall(
-        r"        - Benchmark-only prohibited models:\n(?:           - .*\n)+",
-        text[start:end],
-    )
-    if len(prohibited_blocks) > 1:
-        raise ValueError("MkDocs navigation contains duplicate prohibited-model sections.")
-    lines = [start_marker.rstrip("\n"), "        - Overview: benchmarks/languages/index.md"]
-    for info in sorted(defaults.values(), key=lambda item: (item.language_name, item.model_id)):
-        lines.append(
-            f"        - {info.language_name}: benchmarks/languages/{info.page_name}"
+    catalog_entry = "      - Language explorer: benchmarks/languages/index.md"
+    if text.count(catalog_entry) != 1:
+        raise ValueError("MkDocs navigation must contain exactly one language catalog entry.")
+    navigated_pages = {
+        match.group(1)
+        for match in re.finditer(r"^\s*-\s+[^:]+:\s+(benchmarks/languages/[^\s]+\.md)$", text, re.MULTILINE)
+    }
+    if navigated_pages != {"benchmarks/languages/index.md"}:
+        raise ValueError(
+            "Individual language pages must remain reachable through the catalog, not global navigation."
         )
-    block = "\n".join(lines) + "\n"
-    if prohibited_blocks:
-        block += prohibited_blocks[0]
-    publication.write(path, text[:start] + block + text[end:])
+    missing = [
+        info.page_name
+        for info in defaults.values()
+        if not (docs_root / "benchmarks" / "languages" / info.page_name).is_file()
+    ]
+    if missing:
+        raise ValueError(f"Language catalog references missing pages: {sorted(missing)}")
+    publication.write(path, text)
 
 
 def update_speed_protocol_documentation(
@@ -1630,6 +1647,36 @@ def update_language_pages(
         if language not in corpora:
             continue
         text = path.read_text(encoding="utf-8")
+        text = re.sub(
+            r"^# (.+?) Stemmer Benchmarks(?=\s|$)",
+            r"# \1 stemmer benchmarks",
+            text,
+            count=1,
+            flags=re.MULTILINE,
+        )
+        for old_heading, new_heading in (
+            ("## Dictionary Corpus", "## Dictionary corpus"),
+            ("## Radixor Patch Command Distribution", "## Radixor patch-command distribution"),
+            ("## Interpretation Notes", "## Interpretation notes"),
+            (
+                "## Dictionary-Family Generalization Conclusion",
+                "## Dictionary-family generalization conclusion",
+            ),
+            (
+                "## Edit Costs and Dictionary-Knowledge Generalization",
+                "## Edit costs and dictionary-knowledge generalization",
+            ),
+            ("## Stemming Quality", "## Stemming quality"),
+            (
+                "### Evaluation Scope and Key Findings",
+                "### Evaluation scope and key findings",
+            ),
+            (
+                "### Output Policies and Metric Definitions",
+                "### Output policies and metric definitions",
+            ),
+        ):
+            text = text.replace(old_heading, new_heading)
         snowball_case = snowball_cases.get(language)
         if snowball_case is not None:
             text = normalize_exact_snowball_speed_table(text, snowball_case)
@@ -1657,9 +1704,9 @@ def update_language_pages(
         has_rich_experiments = all(
             heading in text
             for heading in (
-                "## Dictionary-Family Generalization Conclusion",
-                "## Edit Costs and Dictionary-Knowledge Generalization",
-                "## Stemming Quality",
+                "## Dictionary-family generalization conclusion",
+                "## Edit costs and dictionary-knowledge generalization",
+                "## Stemming quality",
             )
         )
         if has_rich_experiments:
@@ -1711,7 +1758,7 @@ def update_language_pages(
             text,
             count=1,
         )
-        corpus_start = text.index("## Dictionary Corpus")
+        corpus_start = text.index("## Dictionary corpus")
         accuracy_start = text.index("## Accuracy", corpus_start)
         text = (
             text[:corpus_start]
@@ -1735,7 +1782,11 @@ def update_language_pages(
             )
         text = text.replace(
             "Speed uses JMH average time over the canonical timing workload. Changed ",
-            "The canonical timing workload prefers changed ",
+            "The canonical timing workload uses changed ",
+        )
+        text = text.replace(
+            "The canonical timing workload prefers changed tokens are preferred;",
+            "The canonical timing workload uses changed tokens when available;",
         )
         text = update_accuracy_table(
             text, accuracy_data, language, corpora[language], snowball_case
@@ -1787,23 +1838,44 @@ def update_corpora_reference(
 ) -> None:
     path = docs_root / "benchmarks" / "reference" / "corpora.md"
     text = path.read_text(encoding="utf-8")
+    start_marker = "<!-- BENCHMARK-CORPORA:START -->"
+    end_marker = "<!-- BENCHMARK-CORPORA:END -->"
+    start_marker_count = text.count(start_marker)
+    end_marker_count = text.count(end_marker)
     original_header = "| Language resource |"
     current_header = "| Default model ID |"
     complete_header = "| Model ID | Role |"
-    if original_header in text:
-        table_start = text.index(original_header)
+    if start_marker_count == 1 and end_marker_count == 1:
+        replacement_start = text.index(start_marker)
+        replacement_end = text.index(end_marker, replacement_start) + len(end_marker)
+    elif start_marker_count != 0 or end_marker_count != 0:
+        raise ValueError(
+            "The corpora reference must contain exactly one complete generated region."
+        )
+    elif original_header in text:
+        replacement_start = text.index(original_header)
+        replacement_end = text.index("\n\n", replacement_start)
     elif current_header in text:
-        table_start = text.index(current_header)
+        replacement_start = text.index(current_header)
+        replacement_end = text.index("\n\n", replacement_start)
     elif complete_header in text:
-        table_start = text.index(complete_header)
+        replacement_start = text.index(complete_header)
+        replacement_end = text.index("\n\n", replacement_start)
     else:
         raise ValueError(
             "The corpora reference contains no recognized corpus-table header."
         )
-    table_end = text.index("\n\n", table_start)
-    lines = [
-        "| Model ID | Role | Version | SHA-256 | Language | Dictionary rows | Distinct usable forms | Total benchmark tokens | Changed benchmark tokens | Timing workload | Speed timing tokens |",
-        "| --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- | ---: |",
+    identity_lines = [
+        "| Model ID | Language | Role | Version | SHA-256 |",
+        "| --- | --- | --- | --- | --- |",
+    ]
+    population_lines = [
+        "| Model ID | Dictionary rows | Distinct usable forms | Total benchmark tokens | Changed benchmark tokens |",
+        "| --- | ---: | ---: | ---: | ---: |",
+    ]
+    timing_lines = [
+        "| Model ID | Timing workload | Speed timing tokens |",
+        "| --- | --- | ---: |",
     ]
     for info in sorted(model_infos, key=lambda item: item.model_id):
         entry = corpora_by_model.get(info.model_id)
@@ -1811,13 +1883,39 @@ def update_corpora_reference(
         changed = format_integer(int(entry["changed"])) if entry is not None else "pending"
         timing_basis = str(entry["timing_basis"]) if entry is not None else "pending"
         timing = format_integer(int(entry["timing"])) if entry is not None else "pending"
-        lines.append(
-            f"| `{info.model_id}` | `{info.role}` | `{info.version}` | `{info.sha256}` | `{info.language}` | "
-            f"{format_integer(info.dictionary_rows)} | {format_integer(info.distinct_forms)} | "
-            f"{total} | {changed} | {timing_basis} | {timing} |"
+        identity_lines.append(
+            f"| `{info.model_id}` | `{info.language}` | `{info.role}` | `{info.version}` | `{info.sha256}` |"
         )
-    replacement = "\n".join(lines)
-    publication.write(path, text[:table_start] + replacement + text[table_end:])
+        population_lines.append(
+            f"| `{info.model_id}` | {format_integer(info.dictionary_rows)} | "
+            f"{format_integer(info.distinct_forms)} | {total} | {changed} |"
+        )
+        timing_lines.append(
+            f"| `{info.model_id}` | {timing_basis} | {timing} |"
+        )
+    replacement = "\n".join(
+        [
+            start_marker,
+            "",
+            "## Model identity",
+            "",
+            *identity_lines,
+            "",
+            "## Corpus populations",
+            "",
+            *population_lines,
+            "",
+            "## Timing population",
+            "",
+            *timing_lines,
+            "",
+            end_marker,
+        ]
+    )
+    publication.write(
+        path,
+        text[:replacement_start] + replacement + text[replacement_end:],
+    )
 
 
 def coverage_rows(
@@ -1919,33 +2017,40 @@ def update_coverage(
         table_start = reference_text.index("| Used rows |")
         reference_text = reference_text[:table_start] + comparison + "\n\n" + reference_text[table_start:]
     publication.write(reference, reference_text)
-    readme_text = replace_coverage_table(readme.read_text(encoding="utf-8"), lines)
-    readme_text = re.sub(
-        r"The contracted trie result is materially stronger than the older uncontracted profile: "
-        r"full English coverage reaches .*?"
-        r"This is why Radixor benchmark results are documented with both speed and quality instead of a single Porter speed badge\.",
-        "The contracted trie result is materially stronger than the older uncontracted profile: "
-        f"full English coverage reaches {full[2]} all-token exactness and {full[3]} changed-token exactness "
-        f"at {full[7]} ns/token, while even a 10% deterministic dictionary slice remains at {reduced[2]} "
-        f"all-token exactness and {reduced[3]} changed-token exactness at {reduced[7]} ns/token. "
-        "This is why Radixor benchmark results are documented with both speed and quality instead of a single Porter speed badge.",
-        readme_text,
-        count=1,
-        flags=re.DOTALL,
-    )
+    readme_text = readme.read_text(encoding="utf-8")
+    if "| Used rows |" in readme_text:
+        readme_text = replace_coverage_table(readme_text, lines)
+        readme_text = re.sub(
+            r"The contracted trie result is materially stronger than the older uncontracted profile: "
+            r"full English coverage reaches .*?"
+            r"This is why Radixor benchmark results are documented with both speed and quality instead of a single Porter speed badge\.",
+            "The contracted trie result is materially stronger than the older uncontracted profile: "
+            f"full English coverage reaches {full[2]} all-token exactness and {full[3]} changed-token exactness "
+            f"at {full[7]} ns/token, while even a 10% deterministic dictionary slice remains at {reduced[2]} "
+            f"all-token exactness and {reduced[3]} changed-token exactness at {reduced[7]} ns/token. "
+            "This is why Radixor benchmark results are documented with both speed and quality instead of a single Porter speed badge.",
+            readme_text,
+            count=1,
+            flags=re.DOTALL,
+        )
+    elif "docs/benchmarks/reference/english-coverage.md" not in readme_text:
+        raise ValueError(
+            "Concise README must link to the complete English coverage evidence"
+        )
     publication.write(readme, readme_text)
 
     index = docs_root / "benchmarks" / "index.md"
     index_text = index.read_text(encoding="utf-8")
-    key_start = index_text.index("## Key Published Result")
+    index_text = index_text.replace("## Key Published Result", "## Key published result")
+    key_start = index_text.index("## Key published result")
     key_end = index_text.index("## Quality versus performance", key_start)
     key_section = (
-        "## Key Published Result\n\n"
+        "## Key published result\n\n"
         "The English dictionary coverage benchmark shows the current contracted-trie operating curve. With\n"
         f"the full English dictionary, Radixor reaches `{full[2]}` all-token exactness and `{full[3]}`\n"
         f"changed-token exactness at `{full[7]} ns/token`. Even with a deterministic 10% dictionary slice, it\n"
         f"keeps `{reduced[2]}` all-token exactness and `{reduced[3]}` changed-token exactness at `{reduced[7]} ns/token`.\n\n"
-        "Those figures should not be reduced to a single speed badge. The professional interpretation is a\n"
+        "Those figures should not be reduced to a single speed badge. The evidence supports a\n"
         "quality/speed envelope: the amount and quality of dictionary knowledge affect stemming precision,\n"
         "while contracted tries reduce lookup cost in uniform regions of the compiled graph.\n\n"
     )
@@ -1997,7 +2102,7 @@ def speed_homepage_counts(
             encoding="utf-8"
         )
         start = text.index("## Speed")
-        end = text.index("## Interpretation Notes", start)
+        end = interpretation_section_start(text, start)
         scores: list[tuple[str, float]] = []
         for line in text[start:end].splitlines():
             cells = [cell.strip() for cell in line.split("|")[1:-1]]
@@ -2075,7 +2180,11 @@ def render_snowball_homepage(
     for case, radixor_ns, radixor_error, snowball_ns, snowball_error, ratio, timing_basis, overlap in rows:
         escaped = html.escape(case.display_language)
         aggregate = "yes" if case.homepage_aggregate else "no — catalog policy"
-        interval_label = "overlap — statistically tied" if overlap else "do not overlap"
+        interval_label = (
+            "overlap — no directional conclusion"
+            if overlap
+            else "do not overlap — not a formal significance test"
+        )
         table.append(
             f"<tr><td>{escaped}</td><td><code>{case.model_id}</code></td><td>{timing_basis}</td>"
             f"<td>{radixor_ns:.1f}</td><td>±{radixor_error:.1f}</td><td>{snowball_ns:.1f}</td><td>±{snowball_error:.1f}</td>"
@@ -2101,7 +2210,7 @@ def render_snowball_homepage(
         f'<div class="rx2-ratio-chart" aria-label="Log-scaled Snowball divided by Radixor nanoseconds per token for {chart_count} exact-language cases">\n'
         '<div class="rx2-ratio-axis"><span>Radixor slower</span><b>1×</b><span>Snowball slower</span></div>\n'
         + "\n".join(bars) + "\n</div>\n"
-        f'<p class="rx2-note">The {snapshot_date} Java JMH snapshot charts all <b>{chart_count}</b> supported official direct Snowball exact-language cases against the exact generic Radixor model row. The geometric mean is <b>{geomean:.3f}× over all {aggregate_count} comparable changed-token cases</b>. A ratio above 1 means Snowball used more time per token; ratios are point estimates, not categorical winners. The 99.9% JMH intervals overlap in <b>{tied_count}</b> cases, which are labelled statistically tied. All rows use 3 warmup iterations, 5 measurement iterations, 3 forks, one thread, and the same per-language timing population.</p>\n'
+        f'<p class="rx2-note">The {snapshot_date} Java JMH snapshot charts all <b>{chart_count}</b> supported official direct Snowball exact-language cases against the exact generic Radixor model row. The geometric mean is <b>{geomean:.3f}× over all {aggregate_count} comparable changed-token cases</b>. A ratio above 1 means Snowball used more time per token; ratios are point estimates, not categorical winners. The reported 99.9% JMH intervals overlap in <b>{tied_count}</b> cases, so this summary does not support a directional conclusion for those cases. Non-overlap is not presented as a formal significance test. All rows use 3 warmup iterations, 5 measurement iterations, 3 forks, one thread, and the same per-language timing population.</p>\n'
         '<details class="quality-details"><summary>Accessible raw Java comparison table</summary>\n'
         + "".join(table) + "\n</details>\n"
         "<!-- JAVA-SNOWBALL-COMPARISON:END -->"

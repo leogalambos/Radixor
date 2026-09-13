@@ -1,4 +1,4 @@
-# Querying and Ambiguity Handling
+# Querying and ambiguity handling
 
 This document explains how a compiled Radixor trie is queried and how ambiguity is represented.
 
@@ -66,6 +66,9 @@ A key's path can pass through several value-bearing nodes: shallow contracted ac
 
 ```mermaid
 flowchart LR
+    accTitle: FIRST, LAST, and ALL lookup modes
+    accDescr: A backward trie path reaches an accepting general suffix node before a deeper exact token node. FIRST returns the general command. LAST returns the deeper specific command. ALL returns the specific command first and the general fallback second.
+
     root((root)) -->|s| general["accepting -s node<br/>general command"]
     general -->|e ... k| exact["exact kubernetes node<br/>specific command"]
     first["FIRST"] -. stops at .-> general
@@ -73,6 +76,8 @@ flowchart LR
     all["ALL"] -. emits first .-> exact
     all -. then .-> general
 ```
+
+The suffix node remains a valid accepting fallback. `FIRST` stops there, `LAST` continues to the deeper exact rule, and `ALL` returns the exact rule before the fallback.
 
 ```java
 import org.egothor.stemmer.CompiledPatchCommand;

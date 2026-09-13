@@ -1,4 +1,4 @@
-# Architecture and Reduction
+# Architecture and reduction
 
 This section explains how **Radixor** turns textual dictionary input into a compact compiled stemmer and how reduction affects the semantics preserved in the final runtime artifact.
 
@@ -11,31 +11,53 @@ Radixor is easiest to understand when separated into two related concerns:
 
 Radixor does not keep a large flat table of final stems. Instead, it converts dictionary entries into **patch commands**, stores them in a trie, reduces equivalent subtrees, and freezes the result into an immutable compiled structure.
 
-The build-time flow is:
+The preparation and runtime lanes are:
 
 ```mermaid
-flowchart TD
-    dictionary[Training dictionary]
-    mutable[Mutable trie]
-    reduced[Reduced trie]
-    compiled[Compiled trie]
+flowchart TB
+    accTitle: Preparation and runtime lanes
+    accDescr: Preparation derives ranked patch commands from lexical families, builds a mutable trie, reduces it, and freezes an immutable runtime structure. An optional version 7 artifact is a persisted-format boundary rather than a shared memory layout. Runtime looks up specificity-ranked candidates, selects a command, and applies that command to the original token. Contraction changes structural coverage, while semantic reduction merges already-equivalent behavior.
 
-    dictionary --> mutable --> reduced --> compiled
+    subgraph PREP[Preparation lane]
+        direction LR
+        FAMILIES["Lexical families: forms and roots"] --> COMMANDS["Ranked patch commands: stored commands, not stems"]
+        COMMANDS --> MUTABLE["Mutable trie: frequency evidence"]
+        MUTABLE --> REDUCE["Contraction changes coverage; semantic reduction merges equivalent behavior"]
+        REDUCE --> FROZEN["Immutable runtime structure"]
+    end
+
+    FROZEN -->|"optional persistence"| V7["Version 7 artifact: persisted format, not shared memory layout"]
+
+    subgraph RUNTIME[Runtime lane]
+        direction LR
+        TOKEN["Original token"] --> LOOKUP["Lookup specificity-ranked candidates"]
+        LOOKUP --> SELECT["Select command"]
+        SELECT --> APPLY["Apply selected command to original token"]
+    end
+
+    FROZEN -->|"direct in-memory handoff"| LOOKUP
+    V7 -->|"load in any supported runtime"| LOOKUP
+    TOKEN -.->|"unchanged source for command application"| APPLY
 ```
 
-Both implementations follow this conceptual flow. Java materializes its
-object-based compiled trie and exposes multiple reduction modes; the Python
-extension implements the production dominant-result profile in Rust and stores
-the runtime trie in flat arrays. Their persisted interoperability boundary is
-the version 7 binary stream, not their in-memory representation.
+Preparation stores ranked commands rather than final stems. Contraction extends a locally uniform command decision to additional continuations; semantic reduction merges behavior that is already equivalent under the selected reduction contract. An optional version 7 artifact is the cross-runtime persistence boundary, not a shared in-memory layout. At runtime, candidate commands remain specificity-ranked and the selected command is applied to the original token.
+
+All three runtimes follow this conceptual flow. Java materializes an
+object-based compiled trie and exposes multiple reduction modes. Python (PyO3)
+implements the production dominant-result profile in Rust and stores its
+runtime trie in flat arrays. Python-C implements the same compiled-model lookup
+contract through the CPython C API. The version 7 binary stream is their
+persistence and interoperability boundary; they do not share an in-memory
+representation.
 
 For registered Java models, the dictionary is an independently versioned GZip
 resource discovered through a descriptor and verified before this flow begins.
 For Python's standard models, this flow runs during package preparation and the
 installed `radixor-models-standard` distribution already contains validated
 compiled version 7 tries. See [Model Selection and Loading](model-selection-and-loading.md)
-for Java discovery and [Architecture](architecture.md) for component and release
-boundaries.
+for Java discovery, [Runtime Architecture](architecture.md) for component and
+lookup boundaries, and [Stemmer Models](stemmer-models.md) for packaging and
+release boundaries.
 
 Explicit descriptors and stable model IDs now use the same compiled-value path as language defaults. `loadCompiled(descriptor, ...)` and `loadCompiled(modelId, ...)` first build with serialized patch commands and then map those values to `CompiledPatchCommand` while preserving metadata, reduction semantics, and ranked `getAll` order. Very large inputs can have a high temporary construction peak; PoliMorf is verified in an isolated 6 GiB JVM rather than increasing ordinary test or Gradle daemon heaps.
 

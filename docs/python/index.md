@@ -1,4 +1,4 @@
-# Choose a Python Runtime
+# Choose a Python runtime
 
 Radixor provides two native CPython packages over the same standard models and
 stemming semantics. They are complementary, not successive package names.
@@ -10,7 +10,7 @@ stemming semantics. They are complementary, not successive package names.
 | Primary strength | High throughput through batch processing | Low overhead for individual word calls |
 | Text dictionary compilation | Yes | No; load a prepared compiled model |
 | [Compiled model](../data-formats.md) loading | Yes | Yes |
-| Direction of future expansion | Progressively toward the Java flagship API | Basic runtime first; trie modification will come later |
+| Scope | Batch stemming and Python-side model compilation | Scalar stemming from prepared compiled models |
 | Import | `from radixor import Stemmer` | `from radixor_c import Stemmer` |
 
 Use [Python-C](../python-c/index.md) for simple, fast scalar stemming from
@@ -47,7 +47,7 @@ s.stem_batch(["cats", "ran"])   # ['cat', 'run']
 The language and model-ID mapping is shared with Java and maintained on the
 [Built-in Languages](../built-in-languages.md) page. Installing `radixor`
 also resolves the separate pure `radixor-models-standard` distribution containing
-the 20 default compiled models; Java applications select independently
+the 31 default compiled models; Java applications select independently
 versioned model JARs.
 
 !!! note "Same models, same results, different runtime"

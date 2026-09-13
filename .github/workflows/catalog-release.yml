@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   catalog:
-    runs-on: [self-hosted, Linux, X64, trusted-release]
+    runs-on: ubuntu-24.04
     environment: maven-central
     steps:
       - uses: actions/checkout@v4

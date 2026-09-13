@@ -337,7 +337,7 @@ def render_language_conclusion(language: str, rows: list[dict[str, str]]) -> str
     last_root = median_ratio(last, "unseen_root")
     provenance = rows[0]
     lines = [
-        "## Dictionary-Family Generalization Conclusion", "",
+        "## Dictionary-family generalization conclusion", "",
         f"This is the language-specific conclusion from the independent `{EXPECTED_PROTOCOL}` baseline",
         "experiment. It is intentionally separate from the wider edit-cost protocol below; values from",
         "the two frozen snapshots are not substituted for one another.", "",
@@ -368,7 +368,7 @@ def render_language_conclusion(language: str, rows: list[dict[str, str]]) -> str
         "- The evidence establishes within-resource transfer across withheld dictionary families. It",
         "  does not estimate unrelated domains, misspellings, arbitrary compounds, or external corpora.",
         "", "The complete ten-level table and split ranges remain in the",
-        "[independent generalization report](../generalization.md); raw counters and provenance are in",
+        "[complete generalization appendix](../generalization-results.md); raw counters and provenance are in",
         "[active machine-readable snapshot](../data/dictionary-generalization-2026-09-11.csv). The",
         "[frozen methodology](../reference/generalization-methodology.md) defines family-level",
         "splitting, unseen-surface leakage control, aggregation, and the limits of the claim.",
@@ -400,7 +400,7 @@ def render(rows: list[dict[str, str]], checksum: str, snapshot_name: str) -> str
         key=lambda language: endpoints[language][1] - endpoints[language][0],
     )
     lines = [
-        "# Dictionary-Family Generalization",
+        "# Dictionary-family generalization",
         "",
         "Radixor learns transformations from lexical families rather than storing a closed",
         "word-to-root answer list. This experiment measures how those transformations transfer",
@@ -417,7 +417,7 @@ def render(rows: list[dict[str, str]], checksum: str, snapshot_name: str) -> str
         "not claim performance on new domains, misspellings, arbitrary compounds, or other",
         "out-of-distribution text. See the [methodology and limitations](reference/generalization-methodology.md).",
         "",
-        "## All-Language Summary",
+        "## All-language summary",
         "",
         "Each cell is the language-macro mean across languages with a defined denominator, so large",
         "dictionaries do not dominate small ones. Changed-form exactness is the most demanding",
@@ -447,7 +447,9 @@ def render(rows: list[dict[str, str]], checksum: str, snapshot_name: str) -> str
         "Every language's evidence-derived endpoint conclusion is also published on its separate",
         "[language benchmark page](languages/index.md), rather than inferred from this macro mean.",
         "",
-        "## Per-Language Curves",
+        '<span id="per-language-curves"></span>',
+        "",
+        "## Per-language curves",
         "",
         "Values are the median across five frozen splits. Parentheses show the minimum–maximum",
         "split range. `Whole all exact` retains comparability with the earlier English coverage",
@@ -485,6 +487,8 @@ def render(rows: list[dict[str, str]], checksum: str, snapshot_name: str) -> str
             ))
         lines += ["", "</div>", "</details>", ""]
     lines += [
+        '<span id="provenance"></span>',
+        "",
         "## Provenance",
         "",
         f"- Measurement provenance is recorded per row. The active snapshot deliberately combines the frozen 20-language archive with the separately measured {len(LANGUAGES) - 20}-language continuation.",
@@ -501,6 +505,24 @@ def render(rows: list[dict[str, str]], checksum: str, snapshot_name: str) -> str
         "",
     ]
     return "\n".join(lines)
+
+
+def render_summary(rows: list[dict[str, str]], checksum: str, snapshot_name: str) -> str:
+    """Render the macro findings while keeping every language curve in the appendix."""
+
+    complete = render(rows, checksum, snapshot_name)
+    summary, separator, _details = complete.partition("## Per-language curves")
+    if not separator:
+        raise ValueError("Complete generalization report has no per-language section.")
+    return (
+        summary.rstrip()
+        + '\n\n<span id="provenance"></span>\n\n'
+        + "## Complete evidence\n\n"
+        + "The [lossless generalization appendix](generalization-results.md) preserves all "
+        + f"{len(LANGUAGES)} languages × {len(PERCENTS)} training levels, including 100% rows, "
+        + "five-seed medians and ranges, model identity, raw-counter links, and campaign provenance. "
+        + "The [language catalog](languages/index.md) links the evidence-derived conclusion for each model.\n"
+    )
 
 
 def main() -> None:
@@ -527,8 +549,10 @@ def main() -> None:
     )
     rows = read_and_validate(arguments.source, arguments.corpus)
     checksum = hashlib.sha256(arguments.source.read_bytes()).hexdigest()
-    expected = render(rows, checksum, arguments.snapshot_name)
+    expected = render_summary(rows, checksum, arguments.snapshot_name)
+    appendix_expected = render(rows, checksum, arguments.snapshot_name)
     target = arguments.documentation_root / "benchmarks/generalization.md"
+    appendix_target = arguments.documentation_root / "benchmarks/generalization-results.md"
     data_directory = arguments.documentation_root / "benchmarks/data"
     published_csv = data_directory / arguments.snapshot_name
     published_checksum = data_directory / arguments.snapshot_name.replace(".csv", ".sha256")
@@ -544,6 +568,7 @@ def main() -> None:
             page.read_text(encoding="utf-8"), section)
     if arguments.mode == "update":
         target.write_text(expected, encoding="utf-8")
+        appendix_target.write_text(appendix_expected, encoding="utf-8")
         for page, content in language_documents.items():
             page.write_text(content, encoding="utf-8")
         data_directory.mkdir(parents=True, exist_ok=True)
@@ -553,6 +578,10 @@ def main() -> None:
         return
     if target.read_text(encoding="utf-8") != expected:
         raise SystemExit(f"Generated generalization documentation is stale: {target}")
+    if appendix_target.read_text(encoding="utf-8") != appendix_expected:
+        raise SystemExit(
+            f"Generated generalization appendix is stale: {appendix_target}"
+        )
     for page, content in language_documents.items():
         if page.read_text(encoding="utf-8") != content:
             raise SystemExit(f"Generated language generalization conclusion is stale: {page}")

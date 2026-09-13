@@ -1,4 +1,4 @@
-# Basque Stemmer Benchmarks <span class="dictionary-rating" role="img" aria-label="Relative dictionary size 3 of 5; 10,401 distinct usable word forms" title="Relative dictionary size 3 of 5; 10,401 distinct usable word forms">★★★☆☆</span>
+# Basque stemmer benchmarks <span class="dictionary-rating" role="img" aria-label="Relative dictionary size 3 of 5; 10,401 distinct usable word forms" title="Relative dictionary size 3 of 5; 10,401 distinct usable word forms">★★★☆☆</span>
 
 !!! warning "Benchmark-only dictionary — not distributed"
     `eus-default` is privately retained for reproducible measurement only. Radixor does not distribute, install, publish, register, or support this dictionary because file-applicable redistribution rights are unresolved. It has no Maven coordinates, BOM/catalog entry, standard-package membership, or Python package.
@@ -11,13 +11,13 @@ Dictionary size: <span class="dictionary-rating" role="img" aria-label="Relative
 
 The corpus, quality, generalization, and speed evidence below belongs to the private `2026-09-11` Radixor/Java `4.4.0` documentation snapshot. It is never placed on a production or release classpath.
 
-## Dictionary Corpus
+## Dictionary corpus
 
 | Model ID | Private version | Language | Dictionary rows | Distinct usable forms | Complete tokens | Already-root | Changed | Timing workload | Timing tokens |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- | ---: |
 | `eus-default` | `1.0.0` | `EUS` | 26 | 10,401 | 11,535 | 52 | 11,483 | changed tokens | 11,483 |
 
-## Radixor Patch Command Distribution
+## Radixor patch-command distribution
 
 | Command class | Complete-corpus forms |
 | --- | ---: |
@@ -26,14 +26,14 @@ The corpus, quality, generalization, and speed evidence below belongs to the pri
 | `PreserveCommand` | 52 |
 | `ReplaceLastCharacterCommand` | 8 |
 
-## Exact-root Accuracy
+## Exact-root accuracy
 
 | Stemmer | All exact | Changed exact | Root preserved |
 | --- | ---: | ---: | ---: |
 | Private Radixor filesystem model | 90.394% | 90.351% | 100.000% |
 | Official Snowball 3.1.0 direct | 0.416% | 0.070% | 76.923% |
 
-## Pairwise Linguistic Quality
+## Pairwise linguistic quality
 
 OI and UI report over-stemming and under-stemming with raw numerators and denominators. A zero denominator is `n/a`.
 
@@ -44,7 +44,7 @@ OI and UI report over-stemming and under-stemming with raw numerators and denomi
 | Official Snowball 3.1.0 direct | `ALL_WORDS` | 10387 / 50961037 | 0.020382% | 3105390 / 3124163 | 99.399103% |
 | Official Snowball 3.1.0 direct | `LOWERCASE_GROUPS_ONLY` | 10387 / 50961037 | 0.020382% | 3105390 / 3124163 | 99.399103% |
 
-## Dictionary-family Generalization
+## Dictionary-family generalization
 
 This frozen five-seed curve measures transfer to withheld lexical families; it does not establish redistribution or support status.
 
@@ -61,7 +61,9 @@ This frozen five-seed curve measures transfer to withheld lexical families; it d
 | 90% | 1,187 | 1.853% | 1.355% | 100.000% |
 | 100% | 0 | n/a | n/a | n/a |
 
-## Speed
+<span id="speed"></span>
+
+## Runtime timing
 
 JMH average time uses 3 one-second warmup iterations, 5 one-second measurement iterations, 3 independent forks, and 1 thread.
 

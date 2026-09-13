@@ -1,8 +1,10 @@
-# Radixor Data Formats
+# Radixor data formats
 
-Radixor separates editable lexical evidence from the compact artifact used for
-runtime stemming. The same distinction applies across Java and both Python
-runtimes.
+This page defines the persistence and interoperability boundary between
+editable lexical evidence and the compact runtime artifact. It covers the
+compiled version 7 stream and the runtime support matrix; the complete source
+row grammar belongs to [Dictionary Format](dictionary-format.md), and public
+model artifact ownership belongs to [Stemmer Models](stemmer-models.md).
 
 ## Format overview
 
@@ -61,23 +63,17 @@ parsing, command generation or trie reduction.
 The decompressed v7 stream is interoperable:
 
 ```mermaid
-flowchart LR
-    source["Text dictionary<br>.tsv / .txt / .gz"]
-    javaCompiler["Java compiler<br>API or CLI"]
-    pythonCompiler["Python (PyO3)<br>compile()"]
-    trie["Compiled v7 trie<br>.rxc / .radixor.gz"]
-    javaRuntime["Java runtime"]
-    pythonRuntime["Python (PyO3)"]
-    cRuntime["Python-C"]
+flowchart TB
+    accTitle: Version 7 compiled model interoperability
+    accDescr: A text dictionary can be compiled by Java or Python PyO3 into a version 7 trie. The persisted trie can be loaded by Java, Python PyO3, or Python-C. The common boundary is the file format, not an in-memory object layout.
 
-    source --> javaCompiler
-    source --> pythonCompiler
-    javaCompiler --> trie
-    pythonCompiler --> trie
-    trie --> javaRuntime
-    trie --> pythonRuntime
-    trie --> cRuntime
+    DICTIONARY["Text dictionary<br/>.tsv, .txt, or .gz"] --> COMPILERS["Supported compilers<br/>Java API or CLI<br/>Python (PyO3) compile()"]
+    COMPILERS --> V7["Compiled version 7 trie<br/>.rxc or .radixor.gz"]
+    V7 --> RUNTIMES["Supported loaders<br/>Java runtime<br/>Python (PyO3) runtime<br/>Python-C runtime"]
+    RUNTIMES --> BOUNDARY["Shared persisted format<br/>distinct in-memory layouts"]
 ```
+
+The interoperability path is file-based: Java or Python (PyO3) compiles a text dictionary into a version 7 artifact, and Java, Python (PyO3), or Python-C loads that artifact. The runtimes do not share an in-memory object layout.
 
 The outer GZip bytes may differ between compressors without changing the model.
 Only v7 is promised across the Python runtimes; Java also owns migration and

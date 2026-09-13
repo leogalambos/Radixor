@@ -1,4 +1,4 @@
-# Technology and Lineage
+# Technology and lineage
 
 Radixor has an unusual position in the stemming ecosystem because its history
 predates several implementations with which it is now compared.
@@ -84,7 +84,7 @@ sufficiently comprehensive dictionary and continued dictionary updates.
 Radixor uses lexical resources differently. Its source data is **training
 evidence for transformations**. Word-to-root relationships are converted into
 patch commands, organized in a trie, structurally reduced, and compiled into a
-runtime machine. The deployed stemmer selects transformation behaviour and
+runtime machine. The deployed stemmer selects transformation behavior and
 applies it to the input token; it is not restricted to retrieving a stored
 analysis for an exact dictionary member.
 
@@ -92,7 +92,7 @@ This architectural difference matters when interpreting quality numbers.
 Morfologik can provide strong analyses for vocabulary covered by its dictionary,
 but that strength does not imply generalization to unseen forms. Radixor is
 designed to preserve the linguistic evidence of large lexical resources while
-turning it into reusable transformation behaviour.
+turning it into reusable transformation behavior.
 
 The current Polish benchmark also places the two approaches at very different
 points on the measured quality/performance envelope:
@@ -122,7 +122,7 @@ rules.
 
 They have a genuine advantage over closed dictionary lookup: their rules
 naturally apply to previously unseen words. The trade-off is that the
-linguistic behaviour is encoded in the hand-designed rule program itself rather
+linguistic behavior is encoded in the hand-designed rule program itself rather
 than learned from lexical evidence.
 
 At `N=100`, the current Python batch benchmark shows that rule-based
@@ -202,7 +202,7 @@ ground between direct dictionary analysis and pure suffix stemming.
 
 Its architecture is still different from Radixor's compiled patch-command trie:
 Hunspell interprets lexical and affix resources, whereas Radixor has already
-compiled observed transformation behaviour into a reduced runtime machine.
+compiled observed transformation behavior into a reduced runtime machine.
 
 ## What the current benchmark results justify saying
 
@@ -220,7 +220,7 @@ project is poorly designed. Different systems were built for different goals:
 
 | Family | Primary runtime idea | Typical strength | Key distinction from Radixor |
 | --- | --- | --- | --- |
-| Radixor | Learned patch commands in a reduced compiled trie | High-quality conflation with compact deterministic runtime | Training data compiles into reusable transformations |
+| Radixor | Learned patch commands in a reduced compiled trie | Dictionary-evaluated conflation with a compact deterministic runtime | Training data compiles into reusable transformations |
 | Stempel | Historical Egothor implementation + stemming tables | Proven legacy deployment, especially Polish | Same historical algorithmic lineage; older implementation branch |
 | Morfologik | Dictionary/FSA morphological lookup | Rich in-vocabulary lemmatization and multiple analyses | Closed-vocabulary lookup: unknown forms have no stemming fallback; Lucene passes them through unchanged |
 | Snowball / Porter | Fixed language rule programs | Portable rule-based stemming with natural OOV coverage | Rules generalize to unseen forms, but are authored rather than learned from lexical evidence |

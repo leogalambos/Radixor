@@ -1,4 +1,4 @@
-# Installing and Building Radixor-C
+# Installing and building Radixor-C
 
 ## Install from PyPI
 

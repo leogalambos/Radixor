@@ -1,8 +1,8 @@
-# Benchmark Environment And Reports
+# Benchmark environment and reports
 
 The values below are environment-specific and must not be read as universal performance claims.
 
-## Multilingual Generalization Run
+## Multilingual generalization run
 
 The generalization report is deterministic and publishes no runtime score, so
 CPU frequency, background load, and elapsed time do not affect its accuracy
@@ -34,7 +34,7 @@ used to support any generalization claim. The new report deliberately excludes
 speed; the Java timing environment below remains the provenance for the
 published 2026-09-11 JMH tables.
 
-## Edit-Cost Sensitivity Run
+## Edit-cost sensitivity run
 
 | Item | Value |
 | --- | --- |
@@ -52,14 +52,14 @@ published 2026-09-11 JMH tables.
 The edit-cost report publishes deterministic structure and quality counters, not timing scores.
 Elapsed time and memory describe the cost of reproducing the experiment and are not stemmer outcomes.
 
-## Java Accuracy and Performance Run
+## Java accuracy and performance run
 
 | Item | Value |
 | --- | --- |
 | Benchmark date | 2026-09-11 (Europe/Prague) |
 | Corpus command | `./gradlew benchmarkCorpusReport --no-daemon` |
 | Exact-root accuracy command | `tools/run-published-accuracy-benchmarks.sh 2026-09-11`; the exact-root benchmark suite is selected and timing scores are discarded |
-| Pairwise stemming quality | Complete 143-language default-model snapshot published as `stemming-quality-2026-09-11.csv`; the prior 20-language CSV remains an immutable archive |
+| Pairwise stemming quality | The 2026-09-11 complete matrix is the base of the active `stemming-quality-2026-09-13.csv`; that active snapshot adds twelve deterministic rows from the separately recorded six-language continuation, while the prior 20-language CSV remains an immutable archive |
 | Published speed command | `tools/run-published-speed-benchmarks.sh 2026-09-11 4.4.0` |
 | Speed campaign | 2026-09-11 14:51:53 to 17:47:25 Europe/Prague; the main CSV was complete before the final English coverage pass |
 | Stabilization interval | 30 s before the main speed matrix |
@@ -104,17 +104,70 @@ Elapsed time and memory describe the cost of reproducing the experiment and are 
 
 The workstation is not a hard real-time system. Normal kernel and desktop background activity was not removed, so the three independent forks and the published 99.9% error interval remain essential parts of result interpretation. Initial/final load and temperature sensor readings are stored in the environment report.
 
-## Contracted Trie Baseline
+<!-- LUCENE-CONTINUATION-SPEED:START -->
+
+## Targeted Lucene continuation environment
+
+The six newly registered exact-language Lucene filters were measured as a
+separate campaign rather than being assigned the 2026-09-11 machine identity.
+The continuation runner recorded the following live environment together with
+the complete source-state hashes before executing JMH:
+
+| Item | Value |
+| --- | --- |
+| Campaign date | 2026-09-13 (Europe/Prague) |
+| Campaign interval | 15:59:43 to 16:17:05 Europe/Prague |
+| Command | `tools/run-targeted-lucene-continuation.sh 2026-09-13 4.4.0` |
+| Scope | Arabic, Bulgarian, Bengali, Greek, Indonesian, and Latvian; paired Radixor and Lucene timings plus Lucene exact-root counters |
+| CPU | AMD Ryzen 5 7600, 6 physical / 12 logical CPUs |
+| Architecture | x86_64 |
+| Installed memory | 61 GiB reported by the operating system |
+| Java runtime | OpenJDK 25.0.4.1, Red Hat build 25.0.4.1+1 |
+| Operating system | Fedora Linux 44 (MATE-Compiz) |
+| Kernel | Linux 7.2.4-200.fc44.x86_64 |
+| CPU frequency policy | `performance` governor verified on every logical CPU immediately before measurement |
+| Speed protocol | Average time; 3 forks; 3 × 1 s warmup; 5 × 1 s measurement; one thread; `ns/op` |
+| Local reports | `build/reports/jmh/lucene-continuation-2026-09-13/` |
+| Published exact-root counters | [java-lucene-continuation-quality-2026-09-13.csv](../data/java-lucene-continuation-quality-2026-09-13.csv), SHA-256 `e4a1d7dffa556f281db223c24cf3f529623077d9c3044591b7ce496d84a7bd1d` |
+| Published speed report | [java-lucene-continuation-speed-2026-09-13.csv](../data/java-lucene-continuation-speed-2026-09-13.csv), SHA-256 `d0b56534e2b734752562c5529419758a81dd207dee4e3563c0708854512e2d8f` |
+| Active quality report | [stemming-quality-2026-09-13.csv](../data/stemming-quality-2026-09-13.csv), SHA-256 `d41e00160cda44758e806c37d210f2d9b90b1ebad22eebe5ece89a40f4ed9ab0` |
+| Core base commit | `4dc5d31d73cc111c216e82a9d9cb94a6c8234e1c` |
+| Measured tracked patch | SHA-256 `14023950ecc1a0a2162e66320129e7b574ee6d307817409f7bc093d37c9ad7a9` |
+| Measured untracked manifest | SHA-256 `cd342d0f960c102e99b519f58ae3104ea51dabd9943658fe987e8c6cab577da0` |
+| JMH executable / runtime classpath content | SHA-256 `8fbaba552cbbbf0c1baa1856b6fed50d65e3a7d7d9120a426810d097e3ec437d` / `6246556644de2266895f893fbfc8993abe23ac5e7919c3391c9eb6ab87f83371` |
+
+The paired point estimates are shown below. Errors are the JMH 99.9% intervals;
+the ratio is `Lucene / Radixor`, so a value below 1 means the Lucene point
+estimate is faster.
+
+| Language | Radixor (ms/op) | Lucene (ms/op) | Lucene / Radixor |
+| --- | ---: | ---: | ---: |
+| Arabic | 54.644 ± 1.813 | 55.670 ± 0.852 | 1.019 |
+| Bulgarian | 3.040 ± 0.124 | 2.923 ± 0.098 | 0.962 |
+| Bengali | 0.210 ± 0.003 | 1.566 ± 0.029 | 7.443 |
+| Greek | 6.004 ± 0.179 | 15.250 ± 0.344 | 2.540 |
+| Indonesian | 1.209 ± 0.018 | 1.636 ± 0.050 | 1.353 |
+| Latvian | 5.087 ± 0.089 | 9.632 ± 0.172 | 1.894 |
+
+The local `environment.txt` is authoritative for the complete state observed
+during the run. The table supports only the six within-campaign paired
+comparisons; it must not be combined with or ranked against the earlier Ryzen
+5 8600G timing campaign. Overlapping uncertainty intervals must also not be
+presented as evidence of a statistically significant difference.
+
+<!-- LUCENE-CONTINUATION-SPEED:END -->
+
+## Contracted trie baseline
 
 All Radixor rows use contracted compiled patch tries. During compilation, a subtree whose reachable entries all resolve to the same preferred patch command is represented as an accepting leaf. Runtime lookup can therefore stop as soon as that leaf is reached while preserving the preferred result used by `get()`.
 
-## Model And Source Identity
+## Model and source identity
 
 `benchmark-corpora.csv` records the model ID, independent artifact version, and descriptor SHA-256 for all 144 user-facing models. Every active stemming-quality CSV row repeats the same three fields for its complete 143-default-language scope. The performance environment report additionally records checksums of the executable JMH JAR, runtime classpath manifest, corpus report, quality report, measured source patch, and untracked-source manifest.
 
 The parameterized Radixor speed benchmark selects every one of the 144 model IDs, including optional PoliMorf under its separate identity. Pairwise stemming quality covers all 143 default languages; the prior 20-language file is retained only as an immutable archive. The contemporaneous 167-entry runtime-classpath content manifest has SHA-256 `482050ce83b50bae26dd894610871ca320a6953cbfe4238a88257fd3f20fafda`; the validated main speed CSV has SHA-256 `4dd2923a9f5cad599b5aee7146f155e9a76766714134647ce885d4db70839f37`.
 
-## Report Files
+## Report files
 
 Generated local report files for this benchmark update:
 
@@ -130,6 +183,10 @@ Generated local report files for this benchmark update:
 - `build/reports/jmh/english-coverage-speed-2026-09-11.csv`
 - `build/reports/jmh/english-coverage-speed-2026-09-11.txt`
 - `build/reports/jmh/performance-environment-2026-09-11.txt`
+- `build/reports/jmh/lucene-continuation-2026-09-13/environment.txt`
+- `build/reports/jmh/lucene-continuation-2026-09-13/speed.csv`
+- `build/reports/jmh/lucene-continuation-2026-09-13/quality.csv`
+- `build/reports/jmh/lucene-continuation-2026-09-13/stemming-quality-2026-09-13.csv`
 - `build/reports/stemming-quality/stemming-quality.csv`
 - `build/reports/stemming-quality/stemming-quality.md`
 - `build/reports/stemming-quality/metric-correlations-pearson.csv`
@@ -142,6 +199,6 @@ tables. The Python provenance JSON records its environment and run parameters. D
 logs and machine-state reports remain local build artifacts. The complete versioned input list and
 checksums are published on the [reproducibility page](reproducibility.md#published-performance-snapshots).
 
-## Published Metrics
+## Published metrics
 
 The historical English Radixor versus Porter performance badge is retired. `tools/generate-pages-badges.py` produces only coverage and mutation badge endpoint JSON files. Benchmark interpretation uses both speed and quality because a narrow or aggressive stemmer can be fast while disagreeing with the dictionary root much more often than Radixor.
