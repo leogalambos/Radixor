@@ -1,0 +1,7740 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Learned transformation stemming with interoperable Java, Python, and Python-C runtimes">
+      
+      
+      
+        <link rel="canonical" href="https://leogalambos.github.io/Radixor/benchmarks/reference/quality-results/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/radixor-logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Complete pairwise quality results - Radixor</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/extra.css">
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/landing-v2.css">
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/radixor-docs-safety.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#complete-pairwise-quality-results" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="Radixor" class="md-header__button md-logo" aria-label="Radixor" data-md-component="logo">
+      
+  <img src="../../../assets/images/radixor-logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Radixor
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Complete pairwise quality results
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="blue"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/leogalambos/Radixor" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    leogalambos/Radixor
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Radixor" class="md-nav__button md-logo" aria-label="Radixor" data-md-component="logo">
+      
+  <img src="../../../assets/images/radixor-logo.png" alt="logo">
+
+    </a>
+    Radixor
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/leogalambos/Radixor" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    leogalambos/Radixor
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Start
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Choose a runtime
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../why-radixor-is-different/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Understand the approach
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../fast-track/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    First Java result
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../python/fast-track/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    First Python result
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../python-c/quick-start/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    First Python-C result
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Evidence
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Evidence
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../benchmarking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Evidence overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Current results
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../scientific-results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research publications
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model behavior and generalization
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Model behavior and generalization
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../generalization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multilingual generalization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../edit-cost-sensitivity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Edit-cost sensitivity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../english-coverage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    English coverage and speed
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../python/performance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python runtime performance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../languages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Language explorer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Methods and provenance
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Methods and provenance
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../methodology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comparison methodology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../linguistic-quality/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linguistic quality
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../generalization-methodology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generalization protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../edit-cost-methodology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Edit-cost protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tested-stemmers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tested stemmers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reproducibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reproducibility and raw data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../corpora/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Corpora
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../environment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Environment and reports
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../candidates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Candidate evaluation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integrate
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Integrate
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_1" id="__nav_4_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Java
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Java
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../quick-start/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Production integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../integration-deep-dive/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration lifecycle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../programmatic-usage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../model-selection-and-loading/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model selection and loading
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../programmatic-loading-and-building/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Loading and building stemmers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../programmatic-querying-and-ambiguity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Querying and ambiguity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../programmatic-extending-and-persistence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Extending and persistence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../migration-and-backward-compatibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cli-compilation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI compilation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python runtimes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python runtimes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Compare Python runtimes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../python/fast-track/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    First Python result
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2_3" id="__nav_4_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python (PyO3)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python (PyO3)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../python/quick-start/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Production integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../python/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation and builds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../python/usage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Usage and API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../python/model-compilation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dictionary compilation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../python/customization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Customize dictionaries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2_4" id="__nav_4_2_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python-C
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_2_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python-C
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../python-c/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runtime scope
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../python-c/quick-start/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    First Python-C result
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../python-c/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation and builds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../python-c/usage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Usage and API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Models and dictionaries
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Models and dictionaries
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../stemmer-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts and ownership
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../model-selection-and-loading/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model selection and loading
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../built-in-languages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Built-in languages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../stemmer-model-catalog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Published model catalog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../filtered-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Filtered candidate models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../dictionary-format/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dictionary source format
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../data-formats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Compiled data formats
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../contributing-dictionaries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contribute a dictionary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Engineering reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Engineering reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../technology-lineage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Technology and lineage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../architecture-and-reduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Preparation and runtime flow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Component architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reduction-semantics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reduction semantics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lookup-edge-optimization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lookup-edge optimization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../compatibility-and-guarantees/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Compatibility guarantees
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maintain the project
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Maintain the project
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../trust-security-and-support/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trust, security, and support
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../quality-and-operations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quality and operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../stemming-quality/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stemming quality
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../test-taxonomy-and-filtering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Test taxonomy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reports/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Published reports
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#pairwise-quality-findings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pairwise quality findings
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Pairwise quality findings">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#per-language-result-matrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Per-language result matrix
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#secondary-metric-trade-offs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Secondary-metric trade-offs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#win-tie-and-placement-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Win, tie, and placement summary
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#radixor-full-coverage-aggregates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Radixor full-coverage aggregates
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reproducible-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reproducible data
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="complete-pairwise-quality-results">Complete pairwise quality results</h1>
+<p>This lossless appendix preserves the complete generated result matrix, placement tables, aggregate detail, secondary-metric cases, and provenance for the active quality snapshot. Start with the <a href="../../">current benchmark results</a> for the concise interpretation.</p>
+<!-- STEMMING-QUALITY-OVERVIEW:START -->
+
+<p><span id="per-language-winner-matrix"></span>
+<span id="radixor-full-coverage-aggregates"></span>
+<span id="reproducible-data"></span>
+<span id="secondary-metric-trade-offs"></span>
+<span id="win-tie-and-placement-summary"></span></p>
+<h2 id="pairwise-quality-findings">Pairwise quality findings</h2>
+<p>The validated snapshot is a broad multilingual evaluation covering the complete 143-language Radixor default-model universe, with one benchmark page per language. Radixor's models were trained from the same lexical resources that define the benchmark's dictionary-reference relations, so these results measure same-resource agreement rather than independent external linguistic validity. Third-party adapters receive the same evaluated forms but were not trained by this benchmark. Comparative rankings below apply only where at least two deterministic <code>PRIMARY_OUTPUT</code> rows use identical per-language inputs. Candidate-aware rows are intentionally excluded from this claim.</p>
+<div class="admonition success">
+<p class="admonition-title">Evidence-based primary-output result</p>
+<p>Across the directly comparable cohort, Radixor achieved the highest balanced accuracy among the evaluated deterministic stemmers for all 33 languages in both <code>ALL_WORDS</code> and <code>LOWERCASE_GROUPS_ONLY</code>: <strong>first place in all 66 directly compared language-mode matrices, with no exact first-place ties</strong>. 216 additional matrices contain only Radixor and therefore establish no comparative rank; 4 matrices have undefined balanced accuracy. This statement is limited to the evaluated implementations, versions, dictionaries, adapters, and balanced-accuracy metric; it is not a universal claim about every stemming use case.</p>
+</div>
+<h3 id="per-language-result-matrix">Per-language result matrix</h3>
+<table>
+<thead>
+<tr>
+<th>Language</th>
+<th>Dictionary mode</th>
+<th>Best measured result</th>
+<th style="text-align: right;">Balanced accuracy</th>
+<th>Runner-up</th>
+<th style="text-align: right;">Difference</th>
+<th>Comparison</th>
+<th style="text-align: right;">Deterministic stemmers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Adyghe (<code>ADY</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.999051</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Adyghe (<code>ADY</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.999051</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Afrikaans (<code>AF_ZA</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.982452</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Afrikaans (<code>AF_ZA</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.982452</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Aimele (<code>AIL</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.965734</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Aimele (<code>AIL</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.965734</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Akan (<code>AK</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.997522</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Akan (<code>AK</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.997522</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Albanian (<code>SQ_AL</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.996960</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Albanian (<code>SQ_AL</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.996960</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Alsatian (<code>GSW</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.995913</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Alsatian (<code>GSW</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.995913</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Amharic (<code>AM_ET</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.980052</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Amharic (<code>AM_ET</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.980052</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Amuzgo (<code>AZG</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.994697</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Amuzgo (<code>AZG</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.994697</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Ancient Greek (<code>GRC</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.995540</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Ancient Greek (<code>GRC</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.995540</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Anglo-Norman (<code>XNO</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">1.000000</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Anglo-Norman (<code>XNO</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">1.000000</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Arabic (<code>AR</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.987101</td>
+<td>SNOWBALL ARABIC DIRECT</td>
+<td style="text-align: right;">0.315268705</td>
+<td>direct</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Arabic (<code>AR</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.987101</td>
+<td>SNOWBALL ARABIC DIRECT</td>
+<td style="text-align: right;">0.315268705</td>
+<td>direct</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Armenian (<code>HY_AM</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.993984</td>
+<td>SNOWBALL ARMENIAN DIRECT</td>
+<td style="text-align: right;">0.427825813</td>
+<td>direct</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Armenian (<code>HY_AM</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.993984</td>
+<td>SNOWBALL ARMENIAN DIRECT</td>
+<td style="text-align: right;">0.427825813</td>
+<td>direct</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Ashaninka (<code>CNI</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.998172</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Ashaninka (<code>CNI</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.998172</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Assamese (<code>AS_IN</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.991853</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Assamese (<code>AS_IN</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.991853</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Asturian (<code>AST</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.994745</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Asturian (<code>AST</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.994745</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Aymara (<code>AYM</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.996564</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Aymara (<code>AYM</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.996564</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Azerbaijani (<code>AZ_AZ</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.999948</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Azerbaijani (<code>AZ_AZ</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.999948</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Bashkir (<code>BAK</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.998782</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Bashkir (<code>BAK</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.998782</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Belarusian (<code>BE_BY</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.996350</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Belarusian (<code>BE_BY</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.996350</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Bengali (<code>BN_BD</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.997025</td>
+<td>BENGALI LUCENE BENGALI STEM FILTER</td>
+<td style="text-align: right;">0.374055584</td>
+<td>direct</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Bengali (<code>BN_BD</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.997025</td>
+<td>BENGALI LUCENE BENGALI STEM FILTER</td>
+<td style="text-align: right;">0.374055584</td>
+<td>direct</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Bininj Kun-wok (<code>GUP</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.997625</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Bininj Kun-wok (<code>GUP</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.997625</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Braj (<code>BRA</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.989171</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Braj (<code>BRA</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.989171</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Breton (<code>BRE</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">1.000000</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Breton (<code>BRE</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">1.000000</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Bulgarian (<code>BG_BG</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.998003</td>
+<td>BULGARIAN LUCENE BULGARIAN STEM FILTER</td>
+<td style="text-align: right;">0.416433370</td>
+<td>direct</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Bulgarian (<code>BG_BG</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.998003</td>
+<td>BULGARIAN LUCENE BULGARIAN STEM FILTER</td>
+<td style="text-align: right;">0.416433370</td>
+<td>direct</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Catalan (<code>CA_ES</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.987704</td>
+<td>SNOWBALL CATALAN DIRECT</td>
+<td style="text-align: right;">0.076784766</td>
+<td>direct</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Catalan (<code>CA_ES</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.987704</td>
+<td>SNOWBALL CATALAN DIRECT</td>
+<td style="text-align: right;">0.076784766</td>
+<td>direct</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Cebuano (<code>CEB</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">1.000000</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Cebuano (<code>CEB</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">1.000000</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Chichewa (<code>NY_MW</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">1.000000</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Chichewa (<code>NY_MW</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">1.000000</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Chichicapan Zapotec (<code>ZPV</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.992863</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Chichicapan Zapotec (<code>ZPV</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.992863</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Chukchi (<code>CKT</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.990506</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Chukchi (<code>CKT</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.990506</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Church Slavonic (<code>CHU</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.918731</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Church Slavonic (<code>CHU</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.918731</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Classical Armenian (<code>XCL</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.949840</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Classical Armenian (<code>XCL</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.949840</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Classical Syriac (<code>SYC</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.993956</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Classical Syriac (<code>SYC</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.993956</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Congo Swahili (<code>SWC</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">1.000000</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Congo Swahili (<code>SWC</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">1.000000</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Copala Triqui (<code>CPA</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.895664</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Copala Triqui (<code>CPA</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.895664</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Cornish (<code>COR</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.997378</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Cornish (<code>COR</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.997378</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Cree (<code>CRE</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">1.000000</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Cree (<code>CRE</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">1.000000</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Crimean Tatar (<code>CRH</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.999524</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Crimean Tatar (<code>CRH</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.999524</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Czech (<code>CS_CZ</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.996617</td>
+<td>HUNSPELL CZECH LUCENE FILTER</td>
+<td style="text-align: right;">0.142485045</td>
+<td>direct</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Czech (<code>CS_CZ</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.997195</td>
+<td>HUNSPELL CZECH LUCENE FILTER</td>
+<td style="text-align: right;">0.144045088</td>
+<td>direct</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Dakota (<code>DAK</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.994385</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Dakota (<code>DAK</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.994385</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Danish (<code>DA_DK</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.996243</td>
+<td>SNOWBALL DANISH DIRECT</td>
+<td style="text-align: right;">0.053760569</td>
+<td>direct</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Danish (<code>DA_DK</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.996482</td>
+<td>SNOWBALL DANISH DIRECT</td>
+<td style="text-align: right;">0.054099342</td>
+<td>direct</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Dutch (<code>NL_NL</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.988733</td>
+<td>SNOWBALL DUTCH DIRECT</td>
+<td style="text-align: right;">0.261639748</td>
+<td>direct</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Dutch (<code>NL_NL</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.989114</td>
+<td>SNOWBALL DUTCH DIRECT</td>
+<td style="text-align: right;">0.258605347</td>
+<td>direct</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Eastern Chatino (<code>CLY</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.924863</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Eastern Chatino (<code>CLY</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.924863</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Egyptian Arabic (<code>ARZ</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.978579</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Egyptian Arabic (<code>ARZ</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.978579</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>English (<code>US_UK</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.976120</td>
+<td>ENGLISH LUCENE PORTER COPIED</td>
+<td style="text-align: right;">0.010985401</td>
+<td>direct</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr>
+<td>English (<code>US_UK</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.976863</td>
+<td>ENGLISH LUCENE PORTER COPIED</td>
+<td style="text-align: right;">0.011393230</td>
+<td>direct</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr>
+<td>Estonian (<code>ET_EE</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.997030</td>
+<td>SNOWBALL ESTONIAN DIRECT</td>
+<td style="text-align: right;">0.255774903</td>
+<td>direct</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Estonian (<code>ET_EE</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.997030</td>
+<td>SNOWBALL ESTONIAN DIRECT</td>
+<td style="text-align: right;">0.255774903</td>
+<td>direct</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Evenki (<code>EVN</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.996169</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Evenki (<code>EVN</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.996169</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Faroese (<code>FO_FO</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.979257</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Faroese (<code>FO_FO</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.979257</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Finnish (<code>FI_FI</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.984838</td>
+<td>SNOWBALL FINNISH LUCENE FILTER</td>
+<td style="text-align: right;">0.244558928</td>
+<td>direct</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Finnish (<code>FI_FI</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.988242</td>
+<td>SNOWBALL FINNISH DIRECT</td>
+<td style="text-align: right;">0.249699076</td>
+<td>direct</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>French (<code>FR_FR</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.958627</td>
+<td>SNOWBALL FRENCH DIRECT</td>
+<td style="text-align: right;">0.109964908</td>
+<td>direct</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>French (<code>FR_FR</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.958856</td>
+<td>SNOWBALL FRENCH DIRECT</td>
+<td style="text-align: right;">0.110030565</td>
+<td>direct</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>Friulian (<code>FUR</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.997938</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Friulian (<code>FUR</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.997938</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Ga (<code>GAA</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.997872</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Ga (<code>GAA</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.997872</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Galolen (<code>GAL</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.983508</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Galolen (<code>GAL</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.983508</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>German (<code>DE_DE</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.910445</td>
+<td>GERMAN CISTEM</td>
+<td style="text-align: right;">0.031918024</td>
+<td>direct</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>German (<code>DE_DE</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.966959</td>
+<td>GERMAN CISTEM</td>
+<td style="text-align: right;">0.052231588</td>
+<td>direct</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>Gothic (<code>GOT</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.981471</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Gothic (<code>GOT</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.981471</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Greek (<code>EL_GR</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.978296</td>
+<td>SNOWBALL GREEK DIRECT</td>
+<td style="text-align: right;">0.106884319</td>
+<td>direct</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Greek (<code>EL_GR</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.978296</td>
+<td>SNOWBALL GREEK DIRECT</td>
+<td style="text-align: right;">0.106884319</td>
+<td>direct</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Gulf Arabic (<code>AFB</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.986901</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Gulf Arabic (<code>AFB</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.986901</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Haida (<code>HAI</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">1.000000</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Haida (<code>HAI</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">1.000000</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Hebrew (<code>HE_IL</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.986253</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Hebrew (<code>HE_IL</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.986253</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Hiligaynon (<code>HIL</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.985981</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Hiligaynon (<code>HIL</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.985981</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Hsilimo (<code>HSI</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.996914</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Hsilimo (<code>HSI</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.996914</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Hungarian (<code>HU_HU</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.995555</td>
+<td>SNOWBALL HUNGARIAN LUCENE FILTER</td>
+<td style="text-align: right;">0.172591951</td>
+<td>direct</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Hungarian (<code>HU_HU</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.996227</td>
+<td>SNOWBALL HUNGARIAN DIRECT</td>
+<td style="text-align: right;">0.174150583</td>
+<td>direct</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Icelandic (<code>IS_IS</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.981831</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Icelandic (<code>IS_IS</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.981831</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Indonesian (<code>ID_ID</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.999914</td>
+<td>SNOWBALL INDONESIAN DIRECT</td>
+<td style="text-align: right;">0.128496605</td>
+<td>direct</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Indonesian (<code>ID_ID</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.999914</td>
+<td>SNOWBALL INDONESIAN DIRECT</td>
+<td style="text-align: right;">0.128496605</td>
+<td>direct</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Ingrian (<code>IZH</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">1.000000</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Ingrian (<code>IZH</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">1.000000</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Irish (<code>GA_IE</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.975677</td>
+<td>SNOWBALL IRISH DIRECT</td>
+<td style="text-align: right;">0.462889616</td>
+<td>direct</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Irish (<code>GA_IE</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.975677</td>
+<td>SNOWBALL IRISH DIRECT</td>
+<td style="text-align: right;">0.462889616</td>
+<td>direct</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Italian (<code>IT_IT</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.996651</td>
+<td>SNOWBALL ITALIAN DIRECT</td>
+<td style="text-align: right;">0.130360651</td>
+<td>direct</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Italian (<code>IT_IT</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.996656</td>
+<td>SNOWBALL ITALIAN DIRECT</td>
+<td style="text-align: right;">0.130349693</td>
+<td>direct</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Itelmen (<code>ITL</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.999389</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Itelmen (<code>ITL</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.999389</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Japanese (<code>JA_JP</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.919503</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Japanese (<code>JA_JP</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.919503</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Kabardian (<code>KBD</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">1.000000</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Kabardian (<code>KBD</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">1.000000</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Kalaallisut (<code>KL_GL</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">1.000000</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Kalaallisut (<code>KL_GL</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">1.000000</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Kannada (<code>KN_IN</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.898695</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Kannada (<code>KN_IN</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.898695</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Karelian (<code>KRL</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">1.000000</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Karelian (<code>KRL</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">1.000000</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Kashubian (<code>CSB</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.995801</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Kashubian (<code>CSB</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.995801</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Kazakh (<code>KK_KZ</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.998095</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Kazakh (<code>KK_KZ</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.998095</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Khakas (<code>KJH</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">1.000000</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Khakas (<code>KJH</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">1.000000</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Khaling (<code>KLR</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.944247</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Khaling (<code>KLR</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.944247</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Kodi (<code>KOD</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">1.000000</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Kodi (<code>KOD</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">1.000000</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Kongo (<code>KON</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.998208</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Kongo (<code>KON</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.998208</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Kyrgyz (<code>KY_KG</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">1.000000</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Kyrgyz (<code>KY_KG</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">1.000000</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Ladin (<code>LLD</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.997844</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Ladin (<code>LLD</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.997844</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Latin (<code>LA</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.963898</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Latin (<code>LA</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.963898</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Latvian (<code>LV_LV</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.941147</td>
+<td>LATVIAN LUCENE LATVIAN STEM FILTER</td>
+<td style="text-align: right;">0.121479470</td>
+<td>direct</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Latvian (<code>LV_LV</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.941147</td>
+<td>LATVIAN LUCENE LATVIAN STEM FILTER</td>
+<td style="text-align: right;">0.121479470</td>
+<td>direct</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Lingala (<code>LIN</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">1.000000</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Lingala (<code>LIN</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">1.000000</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Lithuanian (<code>LT_LT</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.998532</td>
+<td>SNOWBALL LITHUANIAN DIRECT</td>
+<td style="text-align: right;">0.212439399</td>
+<td>direct</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Lithuanian (<code>LT_LT</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.998532</td>
+<td>SNOWBALL LITHUANIAN DIRECT</td>
+<td style="text-align: right;">0.212439399</td>
+<td>direct</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Livonian (<code>LIV</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.997482</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Livonian (<code>LIV</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.997482</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Low German (<code>NDS</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.980207</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Low German (<code>NDS</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.980207</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Lower Sorbian (<code>DSB</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.992702</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Lower Sorbian (<code>DSB</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.992702</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Luganda (<code>LG_UG</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.994127</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Luganda (<code>LG_UG</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.994127</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Macedonian (<code>MK_MK</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.996059</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Macedonian (<code>MK_MK</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.996059</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Magahi (<code>MAG</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.986749</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Magahi (<code>MAG</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.986749</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Malagasy (<code>MG_MG</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">1.000000</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Malagasy (<code>MG_MG</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">1.000000</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Maltese (<code>MT_MT</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.996750</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Maltese (<code>MT_MT</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.996750</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Manx (<code>GV_IM</code>)</td>
+<td>ALL_WORDS</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>undefined</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Manx (<code>GV_IM</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>undefined</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Maori (<code>MI_NZ</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.995192</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Maori (<code>MI_NZ</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.995192</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Mapudungun (<code>ARN</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">1.000000</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Mapudungun (<code>ARN</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">1.000000</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Middle French (<code>FRM</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.996418</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Middle French (<code>FRM</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.996418</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Middle High German (<code>GMH</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">1.000000</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Middle High German (<code>GMH</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">1.000000</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Middle Low German (<code>GML</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.978543</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Middle Low German (<code>GML</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.978543</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Mongolian (<code>MN_MN</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.979541</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Mongolian (<code>MN_MN</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.979541</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Murrinh-Patha (<code>MWF</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.861762</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Murrinh-Patha (<code>MWF</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.861762</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Navajo (<code>NAV</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.976188</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Navajo (<code>NAV</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.976188</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Neapolitan (<code>NAP</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">1.000000</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Neapolitan (<code>NAP</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">1.000000</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>North Frisian (<code>FRR</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.954614</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>North Frisian (<code>FRR</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.954614</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Northern Sami (<code>SME</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.991171</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Northern Sami (<code>SME</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.991171</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Norwegian Bokmål (<code>NB_NO</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.976021</td>
+<td>SNOWBALL NORWEGIAN BOKMAL DIRECT</td>
+<td style="text-align: right;">0.101762107</td>
+<td>direct</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>Norwegian Bokmål (<code>NB_NO</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.976240</td>
+<td>SNOWBALL NORWEGIAN BOKMAL DIRECT</td>
+<td style="text-align: right;">0.101954266</td>
+<td>direct</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>Norwegian Nynorsk (<code>NN_NO</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.950991</td>
+<td>SNOWBALL NORWEGIAN NYNORSK DIRECT</td>
+<td style="text-align: right;">0.082896791</td>
+<td>direct</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Norwegian Nynorsk (<code>NN_NO</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.951104</td>
+<td>SNOWBALL NORWEGIAN NYNORSK DIRECT</td>
+<td style="text-align: right;">0.082851757</td>
+<td>direct</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Old English (<code>ANG</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.970779</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Old English (<code>ANG</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.970779</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Old French (<code>FRO</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.965650</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Old French (<code>FRO</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.965650</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Old High German (<code>GOH</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.992668</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Old High German (<code>GOH</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.992668</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Old Irish (<code>SGA</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.997869</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Old Irish (<code>SGA</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.997869</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Old Norse (<code>NON</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.940817</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Old Norse (<code>NON</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.940817</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Old Saxon (<code>OSX</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.987927</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Old Saxon (<code>OSX</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.987927</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Oodham (<code>OOD</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.988769</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Oodham (<code>OOD</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.988769</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Otomi (ote) (<code>OTE</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.953277</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Otomi (ote) (<code>OTE</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.953277</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Pashto (<code>PS_AF</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.955597</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Pashto (<code>PS_AF</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.955597</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Persian (<code>FA_IR</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.975610</td>
+<td>SNOWBALL PERSIAN DIRECT</td>
+<td style="text-align: right;">0.440486794</td>
+<td>direct</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Persian (<code>FA_IR</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.975610</td>
+<td>SNOWBALL PERSIAN DIRECT</td>
+<td style="text-align: right;">0.440486794</td>
+<td>direct</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Polish (<code>PL_PL</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.991105</td>
+<td>POLISH LUCENE MORFOLOGIK FILTER</td>
+<td style="text-align: right;">0.042712804</td>
+<td>direct</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>Polish (<code>PL_PL</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.991301</td>
+<td>POLISH LUCENE MORFOLOGIK FILTER</td>
+<td style="text-align: right;">0.042883749</td>
+<td>direct</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>Portuguese (<code>PT_PT</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.998542</td>
+<td>SNOWBALL PORTUGUESE DIRECT</td>
+<td style="text-align: right;">0.059619854</td>
+<td>direct</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>Portuguese (<code>PT_PT</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.998542</td>
+<td>SNOWBALL PORTUGUESE DIRECT</td>
+<td style="text-align: right;">0.059619854</td>
+<td>direct</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>Quechua (<code>QUE</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.986835</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Quechua (<code>QUE</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.986835</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Romanian (<code>RO_RO</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.994415</td>
+<td>SNOWBALL ROMANIAN DIRECT</td>
+<td style="text-align: right;">0.145283621</td>
+<td>direct</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Romanian (<code>RO_RO</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.994415</td>
+<td>SNOWBALL ROMANIAN DIRECT</td>
+<td style="text-align: right;">0.145283621</td>
+<td>direct</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Russian (<code>RU_RU</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.990188</td>
+<td>SNOWBALL RUSSIAN LUCENE FILTER</td>
+<td style="text-align: right;">0.155623602</td>
+<td>direct</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Russian (<code>RU_RU</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.990213</td>
+<td>SNOWBALL RUSSIAN DIRECT</td>
+<td style="text-align: right;">0.155670422</td>
+<td>direct</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Seneca (<code>SEE</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.998027</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Seneca (<code>SEE</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.998027</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Serbo-Croatian (<code>HBS</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.987756</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Serbo-Croatian (<code>HBS</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.987756</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Shipibo-Conibo (<code>SHP</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.978699</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Shipibo-Conibo (<code>SHP</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.978699</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Shona (<code>SN_ZW</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">1.000000</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Shona (<code>SN_ZW</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">1.000000</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Sotho, Southern (<code>ST_ZA</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">1.000000</td>
+<td>SNOWBALL SESOTHO DIRECT</td>
+<td style="text-align: right;">0.496582532</td>
+<td>direct</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Sotho, Southern (<code>ST_ZA</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">1.000000</td>
+<td>SNOWBALL SESOTHO DIRECT</td>
+<td style="text-align: right;">0.496582532</td>
+<td>direct</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Southern Kurdish (<code>SDH</code>)</td>
+<td>ALL_WORDS</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>undefined</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Southern Kurdish (<code>SDH</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>undefined</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Spanish (<code>ES_ES</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.989448</td>
+<td>SNOWBALL SPANISH LUCENE FILTER</td>
+<td style="text-align: right;">0.337009985</td>
+<td>direct</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td>Spanish (<code>ES_ES</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.989580</td>
+<td>SNOWBALL SPANISH DIRECT</td>
+<td style="text-align: right;">0.337037572</td>
+<td>direct</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td>Swedish (<code>SV_SE</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.977619</td>
+<td>SNOWBALL SWEDISH DIRECT</td>
+<td style="text-align: right;">0.169075635</td>
+<td>direct</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>Swedish (<code>SV_SE</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.977573</td>
+<td>SNOWBALL SWEDISH DIRECT</td>
+<td style="text-align: right;">0.168961385</td>
+<td>direct</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>Tagalog (<code>TL_PH</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.997116</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Tagalog (<code>TL_PH</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.997116</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Turkish (<code>TR_TR</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.991555</td>
+<td>SNOWBALL TURKISH DIRECT</td>
+<td style="text-align: right;">0.378971891</td>
+<td>direct</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Turkish (<code>TR_TR</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.991555</td>
+<td>SNOWBALL TURKISH DIRECT</td>
+<td style="text-align: right;">0.378971891</td>
+<td>direct</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Ukrainian (<code>UK_UA</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.995816</td>
+<td>UKRAINIAN LUCENE MORFOLOGIK FILTER</td>
+<td style="text-align: right;">0.066909929</td>
+<td>direct</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Ukrainian (<code>UK_UA</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.995815</td>
+<td>UKRAINIAN LUCENE MORFOLOGIK FILTER</td>
+<td style="text-align: right;">0.066926372</td>
+<td>direct</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Uyghur (<code>UG_CN</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.996210</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Uyghur (<code>UG_CN</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.996210</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Uzbek (<code>UZ_UZ</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.999762</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Uzbek (<code>UZ_UZ</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.999762</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Voro (<code>VRO</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.998340</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Voro (<code>VRO</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.998340</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Western Highland Chatino (<code>CTP</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.971433</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Western Highland Chatino (<code>CTP</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.971433</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Xibe (<code>SJO</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.970067</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Xibe (<code>SJO</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.970067</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Yanesha’ (<code>AME</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.991071</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Yanesha’ (<code>AME</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.991071</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Yiddish (<code>YI</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.989079</td>
+<td>SNOWBALL YIDDISH DIRECT</td>
+<td style="text-align: right;">0.097960961</td>
+<td>direct</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Yiddish (<code>YI</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.989079</td>
+<td>SNOWBALL YIDDISH DIRECT</td>
+<td style="text-align: right;">0.097960961</td>
+<td>direct</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Yoloxóchitl Mixtec (<code>XTY</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.990824</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Yoloxóchitl Mixtec (<code>XTY</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.990824</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Zarma (<code>DJE</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">1.000000</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Zarma (<code>DJE</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">1.000000</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Zenzontepec Chatino (<code>CZN</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.973968</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Zenzontepec Chatino (<code>CZN</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.973968</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Zulu (<code>ZU_ZA</code>)</td>
+<td>ALL_WORDS</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.993145</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Zulu (<code>ZU_ZA</code>)</td>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td>Radixor</td>
+<td style="text-align: right;">0.993145</td>
+<td>n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>not compared</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+<h3 id="secondary-metric-trade-offs">Secondary-metric trade-offs</h3>
+<p>Balanced-accuracy leadership does not imply leadership on every error trade-off. The table below lists all <strong>0</strong> deterministic primary-output language-mode-metric cases where a non-Radixor adapter has the best displayed value. Equal values are resolved by the authoritative row ordering and should be read as ties when the unrounded values are equal. Throughput leadership remains in the separate performance tables.</p>
+<details class="quality-details">
+<summary>Non-Radixor secondary-metric leaders</summary>
+<table>
+<thead>
+<tr>
+<th>Language</th>
+<th>Dictionary mode</th>
+<th>Metric</th>
+<th>Leader</th>
+<th style="text-align: right;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</details>
+<h3 id="win-tie-and-placement-summary">Win, tie, and placement summary</h3>
+<p>Counts use only directly compared <code>PRIMARY_OUTPUT</code> matrices and retain each adapter configuration as a separate stemmer except that language-specific Radixor identifiers are combined as Radixor. Radixor-only and undefined matrices are excluded because they establish no placement. Coverage is displayed explicitly; unsupported languages are absent, not losses.</p>
+<details class="quality-details">
+<summary>ALL_WORDS placements</summary>
+<table>
+<thead>
+<tr>
+<th>Stemmer</th>
+<th style="text-align: right;">Evaluated languages</th>
+<th style="text-align: right;">Wins</th>
+<th style="text-align: right;">Exact first-place ties</th>
+<th style="text-align: right;">Top-three placements</th>
+<th style="text-align: right;">Average rank</th>
+<th style="text-align: right;">Median rank</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Radixor</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">1.000</td>
+</tr>
+<tr>
+<td>ARABIC LUCENE ARABIC STEM FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4.000</td>
+<td style="text-align: right;">4.000</td>
+</tr>
+<tr>
+<td>BENGALI LUCENE BENGALI STEM FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.000</td>
+<td style="text-align: right;">2.000</td>
+</tr>
+<tr>
+<td>BULGARIAN LUCENE BULGARIAN STEM FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.000</td>
+<td style="text-align: right;">2.000</td>
+</tr>
+<tr>
+<td>CZECH LUCENE CZECH STEM FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.000</td>
+<td style="text-align: right;">3.000</td>
+</tr>
+<tr>
+<td>ENGLISH LUCENE KSTEM FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">8.000</td>
+<td style="text-align: right;">8.000</td>
+</tr>
+<tr>
+<td>ENGLISH LUCENE MINIMAL FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">9.000</td>
+<td style="text-align: right;">9.000</td>
+</tr>
+<tr>
+<td>ENGLISH LUCENE PORTER COPIED</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.000</td>
+<td style="text-align: right;">2.000</td>
+</tr>
+<tr>
+<td>ENGLISH LUCENE PORTER FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.000</td>
+<td style="text-align: right;">3.000</td>
+</tr>
+<tr>
+<td>ENGLISH LUCENE POSSESSIVE FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">11.000</td>
+<td style="text-align: right;">11.000</td>
+</tr>
+<tr>
+<td>ENGLISH OPENNLP PORTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4.000</td>
+<td style="text-align: right;">4.000</td>
+</tr>
+<tr>
+<td>ENGLISH PAICE HUSK LANCASTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">7.000</td>
+<td style="text-align: right;">7.000</td>
+</tr>
+<tr>
+<td>ENGLISH SNOWBALL ORIGINAL PORTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">6.000</td>
+<td style="text-align: right;">6.000</td>
+</tr>
+<tr>
+<td>ENGLISH SNOWBALL PORTER2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5.000</td>
+<td style="text-align: right;">5.000</td>
+</tr>
+<tr>
+<td>FINNISH LUCENE FINNISH LIGHT STEM FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4.000</td>
+<td style="text-align: right;">4.000</td>
+</tr>
+<tr>
+<td>FRENCH LUCENE FRENCH LIGHT STEM FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5.000</td>
+<td style="text-align: right;">5.000</td>
+</tr>
+<tr>
+<td>FRENCH LUCENE FRENCH MINIMAL STEM FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">6.000</td>
+<td style="text-align: right;">6.000</td>
+</tr>
+<tr>
+<td>GERMAN CISTEM</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.000</td>
+<td style="text-align: right;">2.000</td>
+</tr>
+<tr>
+<td>GERMAN LUCENE GERMAN LIGHT STEM FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5.000</td>
+<td style="text-align: right;">5.000</td>
+</tr>
+<tr>
+<td>GERMAN LUCENE GERMAN MINIMAL STEM FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">8.000</td>
+<td style="text-align: right;">8.000</td>
+</tr>
+<tr>
+<td>GERMAN LUCENE GERMAN STEM FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">6.000</td>
+<td style="text-align: right;">6.000</td>
+</tr>
+<tr>
+<td>GREEK LUCENE GREEK STEM FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4.000</td>
+<td style="text-align: right;">4.000</td>
+</tr>
+<tr>
+<td>HUNGARIAN LUCENE HUNGARIAN LIGHT STEM FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4.000</td>
+<td style="text-align: right;">4.000</td>
+</tr>
+<tr>
+<td>HUNSPELL CZECH LUCENE FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.000</td>
+<td style="text-align: right;">2.000</td>
+</tr>
+<tr>
+<td>HUNSPELL DUTCH LUCENE FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.000</td>
+<td style="text-align: right;">3.000</td>
+</tr>
+<tr>
+<td>HUNSPELL ENGLISH LUCENE FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">10.000</td>
+<td style="text-align: right;">10.000</td>
+</tr>
+<tr>
+<td>HUNSPELL FRENCH LUCENE FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4.000</td>
+<td style="text-align: right;">4.000</td>
+</tr>
+<tr>
+<td>HUNSPELL GERMAN LUCENE FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">7.000</td>
+<td style="text-align: right;">7.000</td>
+</tr>
+<tr>
+<td>HUNSPELL POLISH LUCENE FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.000</td>
+<td style="text-align: right;">3.000</td>
+</tr>
+<tr>
+<td>HUNSPELL SPANISH LUCENE FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4.000</td>
+<td style="text-align: right;">4.000</td>
+</tr>
+<tr>
+<td>HUNSPELL UKRAINIAN LUCENE FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4.000</td>
+<td style="text-align: right;">4.000</td>
+</tr>
+<tr>
+<td>INDONESIAN LUCENE INDONESIAN STEM FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4.000</td>
+<td style="text-align: right;">4.000</td>
+</tr>
+<tr>
+<td>ITALIAN LUCENE ITALIAN LIGHT STEM FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4.000</td>
+<td style="text-align: right;">4.000</td>
+</tr>
+<tr>
+<td>LATVIAN LUCENE LATVIAN STEM FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.000</td>
+<td style="text-align: right;">2.000</td>
+</tr>
+<tr>
+<td>NORWEGIAN BOKMAL LUCENE NORWEGIAN LIGHT STEM FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4.000</td>
+<td style="text-align: right;">4.000</td>
+</tr>
+<tr>
+<td>NORWEGIAN BOKMAL LUCENE NORWEGIAN MINIMAL STEM FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5.000</td>
+<td style="text-align: right;">5.000</td>
+</tr>
+<tr>
+<td>PERSIAN LUCENE PERSIAN STEM FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.000</td>
+<td style="text-align: right;">3.000</td>
+</tr>
+<tr>
+<td>POLISH LUCENE MORFOLOGIK FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.000</td>
+<td style="text-align: right;">2.000</td>
+</tr>
+<tr>
+<td>POLISH LUCENE STEMPEL DIRECT</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4.000</td>
+<td style="text-align: right;">4.000</td>
+</tr>
+<tr>
+<td>POLISH LUCENE STEMPEL FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5.000</td>
+<td style="text-align: right;">5.000</td>
+</tr>
+<tr>
+<td>PORTUGUESE LUCENE PORTUGUESE LIGHT STEM FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5.000</td>
+<td style="text-align: right;">5.000</td>
+</tr>
+<tr>
+<td>PORTUGUESE LUCENE PORTUGUESE MINIMAL STEM FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">6.000</td>
+<td style="text-align: right;">6.000</td>
+</tr>
+<tr>
+<td>PORTUGUESE LUCENE PORTUGUESE STEM FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4.000</td>
+<td style="text-align: right;">4.000</td>
+</tr>
+<tr>
+<td>RUSSIAN LUCENE RUSSIAN LIGHT STEM FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4.000</td>
+<td style="text-align: right;">4.000</td>
+</tr>
+<tr>
+<td>SNOWBALL ARABIC DIRECT</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.000</td>
+<td style="text-align: right;">2.000</td>
+</tr>
+<tr>
+<td>SNOWBALL ARABIC LUCENE FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.000</td>
+<td style="text-align: right;">3.000</td>
+</tr>
+<tr>
+<td>SNOWBALL ARMENIAN DIRECT</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.000</td>
+<td style="text-align: right;">2.000</td>
+</tr>
+<tr>
+<td>SNOWBALL ARMENIAN LUCENE FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.000</td>
+<td style="text-align: right;">3.000</td>
+</tr>
+<tr>
+<td>SNOWBALL CATALAN DIRECT</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.000</td>
+<td style="text-align: right;">2.000</td>
+</tr>
+<tr>
+<td>SNOWBALL CATALAN LUCENE FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.000</td>
+<td style="text-align: right;">3.000</td>
+</tr>
+<tr>
+<td>SNOWBALL CZECH DIRECT</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4.000</td>
+<td style="text-align: right;">4.000</td>
+</tr>
+<tr>
+<td>SNOWBALL DANISH DIRECT</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.000</td>
+<td style="text-align: right;">2.000</td>
+</tr>
+<tr>
+<td>SNOWBALL DANISH LUCENE FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.000</td>
+<td style="text-align: right;">3.000</td>
+</tr>
+<tr>
+<td>SNOWBALL DUTCH DIRECT</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.000</td>
+<td style="text-align: right;">2.000</td>
+</tr>
+<tr>
+<td>SNOWBALL DUTCH LUCENE FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4.000</td>
+<td style="text-align: right;">4.000</td>
+</tr>
+<tr>
+<td>SNOWBALL ESTONIAN DIRECT</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.000</td>
+<td style="text-align: right;">2.000</td>
+</tr>
+<tr>
+<td>SNOWBALL ESTONIAN LUCENE FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.000</td>
+<td style="text-align: right;">3.000</td>
+</tr>
+<tr>
+<td>SNOWBALL FINNISH DIRECT</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.000</td>
+<td style="text-align: right;">3.000</td>
+</tr>
+<tr>
+<td>SNOWBALL FINNISH LUCENE FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.000</td>
+<td style="text-align: right;">2.000</td>
+</tr>
+<tr>
+<td>SNOWBALL FRENCH DIRECT</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.000</td>
+<td style="text-align: right;">2.000</td>
+</tr>
+<tr>
+<td>SNOWBALL FRENCH LUCENE FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.000</td>
+<td style="text-align: right;">3.000</td>
+</tr>
+<tr>
+<td>SNOWBALL GERMAN DIRECT</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.000</td>
+<td style="text-align: right;">3.000</td>
+</tr>
+<tr>
+<td>SNOWBALL GERMAN LUCENE FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4.000</td>
+<td style="text-align: right;">4.000</td>
+</tr>
+<tr>
+<td>SNOWBALL GREEK DIRECT</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.000</td>
+<td style="text-align: right;">2.000</td>
+</tr>
+<tr>
+<td>SNOWBALL GREEK LUCENE FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.000</td>
+<td style="text-align: right;">3.000</td>
+</tr>
+<tr>
+<td>SNOWBALL HUNGARIAN DIRECT</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.000</td>
+<td style="text-align: right;">3.000</td>
+</tr>
+<tr>
+<td>SNOWBALL HUNGARIAN LUCENE FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.000</td>
+<td style="text-align: right;">2.000</td>
+</tr>
+<tr>
+<td>SNOWBALL INDONESIAN DIRECT</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.000</td>
+<td style="text-align: right;">2.000</td>
+</tr>
+<tr>
+<td>SNOWBALL INDONESIAN LUCENE FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.000</td>
+<td style="text-align: right;">3.000</td>
+</tr>
+<tr>
+<td>SNOWBALL IRISH DIRECT</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.000</td>
+<td style="text-align: right;">2.000</td>
+</tr>
+<tr>
+<td>SNOWBALL IRISH LUCENE FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.000</td>
+<td style="text-align: right;">3.000</td>
+</tr>
+<tr>
+<td>SNOWBALL ITALIAN DIRECT</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.000</td>
+<td style="text-align: right;">2.000</td>
+</tr>
+<tr>
+<td>SNOWBALL ITALIAN LUCENE FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.000</td>
+<td style="text-align: right;">3.000</td>
+</tr>
+<tr>
+<td>SNOWBALL LITHUANIAN DIRECT</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.000</td>
+<td style="text-align: right;">2.000</td>
+</tr>
+<tr>
+<td>SNOWBALL LITHUANIAN LUCENE FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.000</td>
+<td style="text-align: right;">3.000</td>
+</tr>
+<tr>
+<td>SNOWBALL NORWEGIAN BOKMAL DIRECT</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.000</td>
+<td style="text-align: right;">2.000</td>
+</tr>
+<tr>
+<td>SNOWBALL NORWEGIAN BOKMAL LUCENE FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.000</td>
+<td style="text-align: right;">3.000</td>
+</tr>
+<tr>
+<td>SNOWBALL NORWEGIAN NYNORSK DIRECT</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.000</td>
+<td style="text-align: right;">2.000</td>
+</tr>
+<tr>
+<td>SNOWBALL NORWEGIAN NYNORSK LUCENE FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.000</td>
+<td style="text-align: right;">3.000</td>
+</tr>
+<tr>
+<td>SNOWBALL PERSIAN DIRECT</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.000</td>
+<td style="text-align: right;">2.000</td>
+</tr>
+<tr>
+<td>SNOWBALL POLISH DIRECT</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">6.000</td>
+<td style="text-align: right;">6.000</td>
+</tr>
+<tr>
+<td>SNOWBALL PORTUGUESE DIRECT</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.000</td>
+<td style="text-align: right;">2.000</td>
+</tr>
+<tr>
+<td>SNOWBALL PORTUGUESE LUCENE FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.000</td>
+<td style="text-align: right;">3.000</td>
+</tr>
+<tr>
+<td>SNOWBALL ROMANIAN DIRECT</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.000</td>
+<td style="text-align: right;">2.000</td>
+</tr>
+<tr>
+<td>SNOWBALL ROMANIAN LUCENE FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.000</td>
+<td style="text-align: right;">3.000</td>
+</tr>
+<tr>
+<td>SNOWBALL RUSSIAN DIRECT</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.000</td>
+<td style="text-align: right;">3.000</td>
+</tr>
+<tr>
+<td>SNOWBALL RUSSIAN LUCENE FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.000</td>
+<td style="text-align: right;">2.000</td>
+</tr>
+<tr>
+<td>SNOWBALL SESOTHO DIRECT</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.000</td>
+<td style="text-align: right;">2.000</td>
+</tr>
+<tr>
+<td>SNOWBALL SPANISH DIRECT</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.000</td>
+<td style="text-align: right;">3.000</td>
+</tr>
+<tr>
+<td>SNOWBALL SPANISH LUCENE FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.000</td>
+<td style="text-align: right;">2.000</td>
+</tr>
+<tr>
+<td>SNOWBALL SWEDISH DIRECT</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.000</td>
+<td style="text-align: right;">2.000</td>
+</tr>
+<tr>
+<td>SNOWBALL SWEDISH LUCENE FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.000</td>
+<td style="text-align: right;">3.000</td>
+</tr>
+<tr>
+<td>SNOWBALL TURKISH DIRECT</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.000</td>
+<td style="text-align: right;">2.000</td>
+</tr>
+<tr>
+<td>SNOWBALL TURKISH LUCENE FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.000</td>
+<td style="text-align: right;">3.000</td>
+</tr>
+<tr>
+<td>SNOWBALL YIDDISH DIRECT</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.000</td>
+<td style="text-align: right;">2.000</td>
+</tr>
+<tr>
+<td>SNOWBALL YIDDISH LUCENE FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.000</td>
+<td style="text-align: right;">3.000</td>
+</tr>
+<tr>
+<td>SPANISH LUCENE SPANISH LIGHT STEM FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5.000</td>
+<td style="text-align: right;">5.000</td>
+</tr>
+<tr>
+<td>SPANISH LUCENE SPANISH MINIMAL STEM FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">7.000</td>
+<td style="text-align: right;">7.000</td>
+</tr>
+<tr>
+<td>SPANISH LUCENE SPANISH PLURAL STEM FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">6.000</td>
+<td style="text-align: right;">6.000</td>
+</tr>
+<tr>
+<td>SWEDISH LUCENE SWEDISH LIGHT STEM FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5.000</td>
+<td style="text-align: right;">5.000</td>
+</tr>
+<tr>
+<td>SWEDISH LUCENE SWEDISH MINIMAL STEM FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4.000</td>
+<td style="text-align: right;">4.000</td>
+</tr>
+<tr>
+<td>UKRAINIAN LUCENE MORFOLOGIK FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.000</td>
+<td style="text-align: right;">2.000</td>
+</tr>
+<tr>
+<td>UKRAINIAN MORFOLOGIK DIRECT</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.000</td>
+<td style="text-align: right;">3.000</td>
+</tr>
+</tbody>
+</table>
+</details>
+<details class="quality-details">
+<summary>LOWERCASE_GROUPS_ONLY placements</summary>
+<table>
+<thead>
+<tr>
+<th>Stemmer</th>
+<th style="text-align: right;">Evaluated languages</th>
+<th style="text-align: right;">Wins</th>
+<th style="text-align: right;">Exact first-place ties</th>
+<th style="text-align: right;">Top-three placements</th>
+<th style="text-align: right;">Average rank</th>
+<th style="text-align: right;">Median rank</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Radixor</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">1.000</td>
+</tr>
+<tr>
+<td>ARABIC LUCENE ARABIC STEM FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4.000</td>
+<td style="text-align: right;">4.000</td>
+</tr>
+<tr>
+<td>BENGALI LUCENE BENGALI STEM FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.000</td>
+<td style="text-align: right;">2.000</td>
+</tr>
+<tr>
+<td>BULGARIAN LUCENE BULGARIAN STEM FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.000</td>
+<td style="text-align: right;">2.000</td>
+</tr>
+<tr>
+<td>CZECH LUCENE CZECH STEM FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.000</td>
+<td style="text-align: right;">3.000</td>
+</tr>
+<tr>
+<td>ENGLISH LUCENE KSTEM FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">8.000</td>
+<td style="text-align: right;">8.000</td>
+</tr>
+<tr>
+<td>ENGLISH LUCENE MINIMAL FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">9.000</td>
+<td style="text-align: right;">9.000</td>
+</tr>
+<tr>
+<td>ENGLISH LUCENE PORTER COPIED</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.000</td>
+<td style="text-align: right;">2.000</td>
+</tr>
+<tr>
+<td>ENGLISH LUCENE PORTER FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.000</td>
+<td style="text-align: right;">3.000</td>
+</tr>
+<tr>
+<td>ENGLISH LUCENE POSSESSIVE FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">11.000</td>
+<td style="text-align: right;">11.000</td>
+</tr>
+<tr>
+<td>ENGLISH OPENNLP PORTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4.000</td>
+<td style="text-align: right;">4.000</td>
+</tr>
+<tr>
+<td>ENGLISH PAICE HUSK LANCASTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">7.000</td>
+<td style="text-align: right;">7.000</td>
+</tr>
+<tr>
+<td>ENGLISH SNOWBALL ORIGINAL PORTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">6.000</td>
+<td style="text-align: right;">6.000</td>
+</tr>
+<tr>
+<td>ENGLISH SNOWBALL PORTER2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5.000</td>
+<td style="text-align: right;">5.000</td>
+</tr>
+<tr>
+<td>FINNISH LUCENE FINNISH LIGHT STEM FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4.000</td>
+<td style="text-align: right;">4.000</td>
+</tr>
+<tr>
+<td>FRENCH LUCENE FRENCH LIGHT STEM FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5.000</td>
+<td style="text-align: right;">5.000</td>
+</tr>
+<tr>
+<td>FRENCH LUCENE FRENCH MINIMAL STEM FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">6.000</td>
+<td style="text-align: right;">6.000</td>
+</tr>
+<tr>
+<td>GERMAN CISTEM</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.000</td>
+<td style="text-align: right;">2.000</td>
+</tr>
+<tr>
+<td>GERMAN LUCENE GERMAN LIGHT STEM FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5.000</td>
+<td style="text-align: right;">5.000</td>
+</tr>
+<tr>
+<td>GERMAN LUCENE GERMAN MINIMAL STEM FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">8.000</td>
+<td style="text-align: right;">8.000</td>
+</tr>
+<tr>
+<td>GERMAN LUCENE GERMAN STEM FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">6.000</td>
+<td style="text-align: right;">6.000</td>
+</tr>
+<tr>
+<td>GREEK LUCENE GREEK STEM FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4.000</td>
+<td style="text-align: right;">4.000</td>
+</tr>
+<tr>
+<td>HUNGARIAN LUCENE HUNGARIAN LIGHT STEM FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4.000</td>
+<td style="text-align: right;">4.000</td>
+</tr>
+<tr>
+<td>HUNSPELL CZECH LUCENE FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.000</td>
+<td style="text-align: right;">2.000</td>
+</tr>
+<tr>
+<td>HUNSPELL DUTCH LUCENE FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.000</td>
+<td style="text-align: right;">3.000</td>
+</tr>
+<tr>
+<td>HUNSPELL ENGLISH LUCENE FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">10.000</td>
+<td style="text-align: right;">10.000</td>
+</tr>
+<tr>
+<td>HUNSPELL FRENCH LUCENE FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4.000</td>
+<td style="text-align: right;">4.000</td>
+</tr>
+<tr>
+<td>HUNSPELL GERMAN LUCENE FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">7.000</td>
+<td style="text-align: right;">7.000</td>
+</tr>
+<tr>
+<td>HUNSPELL POLISH LUCENE FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.000</td>
+<td style="text-align: right;">3.000</td>
+</tr>
+<tr>
+<td>HUNSPELL SPANISH LUCENE FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4.000</td>
+<td style="text-align: right;">4.000</td>
+</tr>
+<tr>
+<td>HUNSPELL UKRAINIAN LUCENE FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4.000</td>
+<td style="text-align: right;">4.000</td>
+</tr>
+<tr>
+<td>INDONESIAN LUCENE INDONESIAN STEM FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4.000</td>
+<td style="text-align: right;">4.000</td>
+</tr>
+<tr>
+<td>ITALIAN LUCENE ITALIAN LIGHT STEM FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4.000</td>
+<td style="text-align: right;">4.000</td>
+</tr>
+<tr>
+<td>LATVIAN LUCENE LATVIAN STEM FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.000</td>
+<td style="text-align: right;">2.000</td>
+</tr>
+<tr>
+<td>NORWEGIAN BOKMAL LUCENE NORWEGIAN LIGHT STEM FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4.000</td>
+<td style="text-align: right;">4.000</td>
+</tr>
+<tr>
+<td>NORWEGIAN BOKMAL LUCENE NORWEGIAN MINIMAL STEM FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5.000</td>
+<td style="text-align: right;">5.000</td>
+</tr>
+<tr>
+<td>PERSIAN LUCENE PERSIAN STEM FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.000</td>
+<td style="text-align: right;">3.000</td>
+</tr>
+<tr>
+<td>POLISH LUCENE MORFOLOGIK FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.000</td>
+<td style="text-align: right;">2.000</td>
+</tr>
+<tr>
+<td>POLISH LUCENE STEMPEL DIRECT</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4.000</td>
+<td style="text-align: right;">4.000</td>
+</tr>
+<tr>
+<td>POLISH LUCENE STEMPEL FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5.000</td>
+<td style="text-align: right;">5.000</td>
+</tr>
+<tr>
+<td>PORTUGUESE LUCENE PORTUGUESE LIGHT STEM FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5.000</td>
+<td style="text-align: right;">5.000</td>
+</tr>
+<tr>
+<td>PORTUGUESE LUCENE PORTUGUESE MINIMAL STEM FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">6.000</td>
+<td style="text-align: right;">6.000</td>
+</tr>
+<tr>
+<td>PORTUGUESE LUCENE PORTUGUESE STEM FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4.000</td>
+<td style="text-align: right;">4.000</td>
+</tr>
+<tr>
+<td>RUSSIAN LUCENE RUSSIAN LIGHT STEM FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4.000</td>
+<td style="text-align: right;">4.000</td>
+</tr>
+<tr>
+<td>SNOWBALL ARABIC DIRECT</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.000</td>
+<td style="text-align: right;">2.000</td>
+</tr>
+<tr>
+<td>SNOWBALL ARABIC LUCENE FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.000</td>
+<td style="text-align: right;">3.000</td>
+</tr>
+<tr>
+<td>SNOWBALL ARMENIAN DIRECT</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.000</td>
+<td style="text-align: right;">2.000</td>
+</tr>
+<tr>
+<td>SNOWBALL ARMENIAN LUCENE FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.000</td>
+<td style="text-align: right;">3.000</td>
+</tr>
+<tr>
+<td>SNOWBALL CATALAN DIRECT</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.000</td>
+<td style="text-align: right;">2.000</td>
+</tr>
+<tr>
+<td>SNOWBALL CATALAN LUCENE FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.000</td>
+<td style="text-align: right;">3.000</td>
+</tr>
+<tr>
+<td>SNOWBALL CZECH DIRECT</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4.000</td>
+<td style="text-align: right;">4.000</td>
+</tr>
+<tr>
+<td>SNOWBALL DANISH DIRECT</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.000</td>
+<td style="text-align: right;">2.000</td>
+</tr>
+<tr>
+<td>SNOWBALL DANISH LUCENE FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.000</td>
+<td style="text-align: right;">3.000</td>
+</tr>
+<tr>
+<td>SNOWBALL DUTCH DIRECT</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.000</td>
+<td style="text-align: right;">2.000</td>
+</tr>
+<tr>
+<td>SNOWBALL DUTCH LUCENE FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4.000</td>
+<td style="text-align: right;">4.000</td>
+</tr>
+<tr>
+<td>SNOWBALL ESTONIAN DIRECT</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.000</td>
+<td style="text-align: right;">2.000</td>
+</tr>
+<tr>
+<td>SNOWBALL ESTONIAN LUCENE FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.000</td>
+<td style="text-align: right;">3.000</td>
+</tr>
+<tr>
+<td>SNOWBALL FINNISH DIRECT</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.000</td>
+<td style="text-align: right;">2.000</td>
+</tr>
+<tr>
+<td>SNOWBALL FINNISH LUCENE FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.000</td>
+<td style="text-align: right;">3.000</td>
+</tr>
+<tr>
+<td>SNOWBALL FRENCH DIRECT</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.000</td>
+<td style="text-align: right;">2.000</td>
+</tr>
+<tr>
+<td>SNOWBALL FRENCH LUCENE FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.000</td>
+<td style="text-align: right;">3.000</td>
+</tr>
+<tr>
+<td>SNOWBALL GERMAN DIRECT</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.000</td>
+<td style="text-align: right;">3.000</td>
+</tr>
+<tr>
+<td>SNOWBALL GERMAN LUCENE FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4.000</td>
+<td style="text-align: right;">4.000</td>
+</tr>
+<tr>
+<td>SNOWBALL GREEK DIRECT</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.000</td>
+<td style="text-align: right;">2.000</td>
+</tr>
+<tr>
+<td>SNOWBALL GREEK LUCENE FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.000</td>
+<td style="text-align: right;">3.000</td>
+</tr>
+<tr>
+<td>SNOWBALL HUNGARIAN DIRECT</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.000</td>
+<td style="text-align: right;">2.000</td>
+</tr>
+<tr>
+<td>SNOWBALL HUNGARIAN LUCENE FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.000</td>
+<td style="text-align: right;">3.000</td>
+</tr>
+<tr>
+<td>SNOWBALL INDONESIAN DIRECT</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.000</td>
+<td style="text-align: right;">2.000</td>
+</tr>
+<tr>
+<td>SNOWBALL INDONESIAN LUCENE FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.000</td>
+<td style="text-align: right;">3.000</td>
+</tr>
+<tr>
+<td>SNOWBALL IRISH DIRECT</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.000</td>
+<td style="text-align: right;">2.000</td>
+</tr>
+<tr>
+<td>SNOWBALL IRISH LUCENE FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.000</td>
+<td style="text-align: right;">3.000</td>
+</tr>
+<tr>
+<td>SNOWBALL ITALIAN DIRECT</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.000</td>
+<td style="text-align: right;">2.000</td>
+</tr>
+<tr>
+<td>SNOWBALL ITALIAN LUCENE FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.000</td>
+<td style="text-align: right;">3.000</td>
+</tr>
+<tr>
+<td>SNOWBALL LITHUANIAN DIRECT</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.000</td>
+<td style="text-align: right;">2.000</td>
+</tr>
+<tr>
+<td>SNOWBALL LITHUANIAN LUCENE FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.000</td>
+<td style="text-align: right;">3.000</td>
+</tr>
+<tr>
+<td>SNOWBALL NORWEGIAN BOKMAL DIRECT</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.000</td>
+<td style="text-align: right;">2.000</td>
+</tr>
+<tr>
+<td>SNOWBALL NORWEGIAN BOKMAL LUCENE FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.000</td>
+<td style="text-align: right;">3.000</td>
+</tr>
+<tr>
+<td>SNOWBALL NORWEGIAN NYNORSK DIRECT</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.000</td>
+<td style="text-align: right;">2.000</td>
+</tr>
+<tr>
+<td>SNOWBALL NORWEGIAN NYNORSK LUCENE FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.000</td>
+<td style="text-align: right;">3.000</td>
+</tr>
+<tr>
+<td>SNOWBALL PERSIAN DIRECT</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.000</td>
+<td style="text-align: right;">2.000</td>
+</tr>
+<tr>
+<td>SNOWBALL POLISH DIRECT</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">6.000</td>
+<td style="text-align: right;">6.000</td>
+</tr>
+<tr>
+<td>SNOWBALL PORTUGUESE DIRECT</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.000</td>
+<td style="text-align: right;">2.000</td>
+</tr>
+<tr>
+<td>SNOWBALL PORTUGUESE LUCENE FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.000</td>
+<td style="text-align: right;">3.000</td>
+</tr>
+<tr>
+<td>SNOWBALL ROMANIAN DIRECT</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.000</td>
+<td style="text-align: right;">2.000</td>
+</tr>
+<tr>
+<td>SNOWBALL ROMANIAN LUCENE FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.000</td>
+<td style="text-align: right;">3.000</td>
+</tr>
+<tr>
+<td>SNOWBALL RUSSIAN DIRECT</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.000</td>
+<td style="text-align: right;">2.000</td>
+</tr>
+<tr>
+<td>SNOWBALL RUSSIAN LUCENE FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.000</td>
+<td style="text-align: right;">3.000</td>
+</tr>
+<tr>
+<td>SNOWBALL SESOTHO DIRECT</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.000</td>
+<td style="text-align: right;">2.000</td>
+</tr>
+<tr>
+<td>SNOWBALL SPANISH DIRECT</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.000</td>
+<td style="text-align: right;">2.000</td>
+</tr>
+<tr>
+<td>SNOWBALL SPANISH LUCENE FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.000</td>
+<td style="text-align: right;">3.000</td>
+</tr>
+<tr>
+<td>SNOWBALL SWEDISH DIRECT</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.000</td>
+<td style="text-align: right;">2.000</td>
+</tr>
+<tr>
+<td>SNOWBALL SWEDISH LUCENE FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.000</td>
+<td style="text-align: right;">3.000</td>
+</tr>
+<tr>
+<td>SNOWBALL TURKISH DIRECT</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.000</td>
+<td style="text-align: right;">2.000</td>
+</tr>
+<tr>
+<td>SNOWBALL TURKISH LUCENE FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.000</td>
+<td style="text-align: right;">3.000</td>
+</tr>
+<tr>
+<td>SNOWBALL YIDDISH DIRECT</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.000</td>
+<td style="text-align: right;">2.000</td>
+</tr>
+<tr>
+<td>SNOWBALL YIDDISH LUCENE FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.000</td>
+<td style="text-align: right;">3.000</td>
+</tr>
+<tr>
+<td>SPANISH LUCENE SPANISH LIGHT STEM FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5.000</td>
+<td style="text-align: right;">5.000</td>
+</tr>
+<tr>
+<td>SPANISH LUCENE SPANISH MINIMAL STEM FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">7.000</td>
+<td style="text-align: right;">7.000</td>
+</tr>
+<tr>
+<td>SPANISH LUCENE SPANISH PLURAL STEM FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">6.000</td>
+<td style="text-align: right;">6.000</td>
+</tr>
+<tr>
+<td>SWEDISH LUCENE SWEDISH LIGHT STEM FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5.000</td>
+<td style="text-align: right;">5.000</td>
+</tr>
+<tr>
+<td>SWEDISH LUCENE SWEDISH MINIMAL STEM FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4.000</td>
+<td style="text-align: right;">4.000</td>
+</tr>
+<tr>
+<td>UKRAINIAN LUCENE MORFOLOGIK FILTER</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.000</td>
+<td style="text-align: right;">2.000</td>
+</tr>
+<tr>
+<td>UKRAINIAN MORFOLOGIK DIRECT</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.000</td>
+<td style="text-align: right;">3.000</td>
+</tr>
+</tbody>
+</table>
+</details>
+<h3 id="radixor-full-coverage-aggregates">Radixor full-coverage aggregates</h3>
+<p>These aggregates cover all 143 documented languages. Macro balanced accuracy gives each language equal weight. Micro metrics first sum raw pair counts across languages. Unsupported third-party languages are never inserted as zero results, so this full-coverage table is not presented as a cross-stemmer common-language ranking.</p>
+<table>
+<thead>
+<tr>
+<th>Dictionary mode</th>
+<th style="text-align: right;">Languages</th>
+<th style="text-align: right;">Macro balanced accuracy</th>
+<th style="text-align: right;">Micro balanced accuracy</th>
+<th style="text-align: right;">Micro precision</th>
+<th style="text-align: right;">Micro recall</th>
+<th style="text-align: right;">Micro F1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ALL_WORDS</td>
+<td style="text-align: right;">141 / 143</td>
+<td style="text-align: right;">0.984680</td>
+<td style="text-align: right;">0.987120</td>
+<td style="text-align: right;">0.999993</td>
+<td style="text-align: right;">0.974239</td>
+<td style="text-align: right;">0.986948</td>
+</tr>
+<tr>
+<td>LOWERCASE_GROUPS_ONLY</td>
+<td style="text-align: right;">141 / 143</td>
+<td style="text-align: right;">0.985130</td>
+<td style="text-align: right;">0.988026</td>
+<td style="text-align: right;">0.999996</td>
+<td style="text-align: right;">0.976053</td>
+<td style="text-align: right;">0.987879</td>
+</tr>
+</tbody>
+</table>
+<h3 id="reproducible-data">Reproducible data</h3>
+<ul>
+<li><a href="../../data/stemming-quality-2026-09-13.csv">Machine-readable quality snapshot</a></li>
+<li>SHA-256: <code>d41e00160cda44758e806c37d210f2d9b90b1ebad22eebe5ece89a40f4ed9ab0</code></li>
+<li><a href="../linguistic-quality/">Linguistic quality methodology</a></li>
+<li><a href="../tested-stemmers/">Tested stemmer inventory</a></li>
+<li><a href="../reproducibility/">Reproducibility and raw data</a></li>
+<li>Pearson and Spearman correlation files are generated under <code>build/reports/stemming-quality/</code>; they are separated by dictionary mode and output policy. Correlation does not establish metric equivalence.</li>
+</ul>
+<!-- STEMMING-QUALITY-OVERVIEW:END -->
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © 2026 Egothor · Radixor software is BSD-3-Clause licensed.
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../../assets/vendor/mermaid/mermaid-11.14.0.min.js"></script>
+      
+        <script src="../../../assets/javascripts/mermaid.js"></script>
+      
+    
+  </body>
+</html>

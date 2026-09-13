@@ -1,0 +1,13 @@
+Mermaid browser bundle provenance
+
+Package: mermaid
+Version: 11.14.0
+File: mermaid-11.14.0.min.js
+SHA-256: 217b66ef4279c33c141b4afe22effad10a91c02558dc70917be2c0981e78ed87
+License: MIT, reproduced in LICENSE
+Source used for vendoring: the exact browser distribution bundled with the
+locally installed @mermaid-js/mermaid-cli 11.14.0 package, at
+node_modules/mermaid/dist/mermaid.min.js
+
+The file is checked into the documentation tree so the published Pages site
+does not depend on a CDN, network fetch, or workstation package installation.

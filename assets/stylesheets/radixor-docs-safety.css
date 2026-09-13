@@ -162,9 +162,14 @@
 }
 
 .md-typeset .mermaid {
+  box-sizing: border-box;
   width: 100%;
   max-width: 100%;
+  margin: 0.8rem 0;
+  padding: 0.5rem;
   overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  background: var(--md-default-bg-color);
   text-align: center;
 }
 
@@ -174,4 +179,10 @@
   max-width: 100%;
   height: auto;
   margin-inline: auto;
+}
+
+/* Mermaid uses a fixed high-contrast canvas that remains readable in either site palette. */
+[data-md-color-scheme="slate"] .md-typeset .mermaid {
+  background: #ffffff;
+  border-radius: 0.2rem;
 }

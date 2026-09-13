@@ -1,0 +1,13 @@
+Benchmark,Mode,Threads,Samples,Score,Score Error (99.9%),Unit
+org.egothor.stemmer.benchmark.MultiLanguageStemmerComparisonBenchmark.arabicLuceneArabicStemFilter,avgt,1,15,55669773.310916,852081.858966,ns/op
+org.egothor.stemmer.benchmark.MultiLanguageStemmerComparisonBenchmark.arabicRadixor,avgt,1,15,54643893.805600,1813199.962755,ns/op
+org.egothor.stemmer.benchmark.MultiLanguageStemmerComparisonBenchmark.bengaliLuceneBengaliStemFilter,avgt,1,15,1566044.472834,29478.608995,ns/op
+org.egothor.stemmer.benchmark.MultiLanguageStemmerComparisonBenchmark.bengaliRadixor,avgt,1,15,210404.789719,3379.059616,ns/op
+org.egothor.stemmer.benchmark.MultiLanguageStemmerComparisonBenchmark.bulgarianLuceneBulgarianStemFilter,avgt,1,15,2923386.868381,97661.351192,ns/op
+org.egothor.stemmer.benchmark.MultiLanguageStemmerComparisonBenchmark.bulgarianRadixor,avgt,1,15,3040332.943676,123993.961548,ns/op
+org.egothor.stemmer.benchmark.MultiLanguageStemmerComparisonBenchmark.greekLuceneGreekStemFilter,avgt,1,15,15249672.192118,344331.834083,ns/op
+org.egothor.stemmer.benchmark.MultiLanguageStemmerComparisonBenchmark.greekRadixor,avgt,1,15,6004149.795585,178863.534159,ns/op
+org.egothor.stemmer.benchmark.MultiLanguageStemmerComparisonBenchmark.indonesianLuceneIndonesianStemFilter,avgt,1,15,1636254.501136,50000.929899,ns/op
+org.egothor.stemmer.benchmark.MultiLanguageStemmerComparisonBenchmark.indonesianRadixor,avgt,1,15,1209148.920858,18123.655951,ns/op
+org.egothor.stemmer.benchmark.MultiLanguageStemmerComparisonBenchmark.latvianLuceneLatvianStemFilter,avgt,1,15,9631969.377595,171680.335228,ns/op
+org.egothor.stemmer.benchmark.MultiLanguageStemmerComparisonBenchmark.latvianRadixor,avgt,1,15,5086639.906296,89112.431446,ns/op

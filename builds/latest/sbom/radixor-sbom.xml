@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<bom serialNumber="urn:uuid:f82ee7fa-95c3-4c9e-86ca-4e4e5d2e00f5" version="1" xmlns="http://cyclonedx.org/schema/bom/1.6">
+<bom serialNumber="urn:uuid:46782ca8-cddc-4210-ae8e-251ca821afc7" version="1" xmlns="http://cyclonedx.org/schema/bom/1.6">
   <metadata>
-    <timestamp>2026-09-12T19:49:22Z</timestamp>
+    <timestamp>2026-09-13T21:46:34Z</timestamp>
     <tools>
       <components>
         <component type="application">
@@ -11,15 +11,15 @@
         </component>
       </components>
     </tools>
-    <component type="library" bom-ref="pkg:maven/org.egothor/Radixor@4.3.0-1-g1b1cac3?project_path=%3A">
+    <component type="library" bom-ref="pkg:maven/org.egothor/Radixor@4.4.0-1-gdaa8471?project_path=%3A">
       <group>org.egothor</group>
       <name>Radixor</name>
-      <version>4.3.0-1-g1b1cac3</version>
-      <purl>pkg:maven/org.egothor/Radixor@4.3.0-1-g1b1cac3?project_path=%3A</purl>
+      <version>4.4.0-1-gdaa8471</version>
+      <purl>pkg:maven/org.egothor/Radixor@4.4.0-1-gdaa8471?project_path=%3A</purl>
       <modified>false</modified>
       <externalReferences>
         <reference type="build-system">
-          <url>https://github.com/leogalambos/Radixor/actions/runs/34713546018</url>
+          <url>https://github.com/leogalambos/Radixor/actions/runs/34784296726</url>
         </reference>
         <reference type="vcs">
           <url>https://github.com/leogalambos/Radixor</url>
@@ -28,6 +28,6 @@
     </component>
   </metadata>
   <dependencies>
-    <dependency ref="pkg:maven/org.egothor/Radixor@4.3.0-1-g1b1cac3?project_path=%3A"/>
+    <dependency ref="pkg:maven/org.egothor/Radixor@4.4.0-1-gdaa8471?project_path=%3A"/>
   </dependencies>
 </bom>

@@ -118,7 +118,7 @@
   }
 }
 
-/* Current Radixor mark and language-labelled performance chart. */
+/* Current Radixor mark and language-labeled performance chart. */
 .rx2-brand img,
 .rx2-final-card > img,
 .rx2-case-head img {
@@ -242,4 +242,30 @@
   .rx2-hero-copy > p {
     max-width: 100%;
   }
+}
+
+/* Keep explanatory copy readable without changing the dense evidence layout. */
+.rx2-assurances b,
+.rx2-hero-links a,
+.rx2-highlight-stat span,
+.rx2-note,
+.rx2-java-copy p,
+.rx2-verify,
+.rx2-case-row small,
+.rx2-language-label span,
+.rx2-code-card a,
+.rx2-benefits span,
+.rx2-final-card p {
+  font-size: max(.7rem, 11px);
+}
+
+.rx2-assurances small,
+.rx2-chart-range small,
+.rx2-language span,
+.rx2-language small,
+.rx2-language .dictionary-rating,
+.rx2-ratio-axis,
+.rx2-ratio-row,
+.rx2-ratio-row > b {
+  font-size: max(.62rem, 10px);
 }

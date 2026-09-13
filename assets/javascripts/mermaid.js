@@ -32,8 +32,21 @@
 const renderRadixorDiagrams = () => {
   mermaid.initialize({
     startOnLoad: false,
-    theme: "neutral",
-    flowchart: { htmlLabels: true, useMaxWidth: true },
+    securityLevel: "strict",
+    theme: "base",
+    themeVariables: {
+      background: "#ffffff",
+      primaryColor: "#edf4ff",
+      primaryTextColor: "#14213d",
+      primaryBorderColor: "#31516f",
+      secondaryColor: "#eef9f6",
+      tertiaryColor: "#fff8e7",
+      lineColor: "#31516f",
+      edgeLabelBackground: "#ffffff",
+      fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif",
+      fontSize: "16px",
+    },
+    flowchart: { htmlLabels: false, useMaxWidth: false },
   });
   return mermaid.run({ querySelector: ".mermaid" });
 };
