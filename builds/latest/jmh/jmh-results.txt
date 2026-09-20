@@ -12,20 +12,20 @@
 
 # Run progress: 0.00% complete, ETA 00:02:20
 # Fork: 1 of 1
-# Warmup Iteration   1: 54914027.158 ns/op
-# Warmup Iteration   2: 48255730.857 ns/op
-# Warmup Iteration   3: 42824324.542 ns/op
-Iteration   1: 41267319.320 ns/op
-Iteration   2: 43598662.696 ns/op
-Iteration   3: 49032445.667 ns/op
-Iteration   4: 53086366.842 ns/op
-Iteration   5: 40112037.280 ns/op
+# Warmup Iteration   1: 78593338.231 ns/op
+# Warmup Iteration   2: 73900324.143 ns/op
+# Warmup Iteration   3: 68590937.000 ns/op
+Iteration   1: 72423676.643 ns/op
+Iteration   2: 72634895.000 ns/op
+Iteration   3: 68745354.467 ns/op
+Iteration   4: 73777951.286 ns/op
+Iteration   5: 68182717.067 ns/op
 
 
 Result "org.egothor.stemmer.benchmark.EnglishStemmerComparisonBenchmark.luceneEnglishMinimalStemFilter":
-  45419366.361 ±(99.9%) 21139950.728 ns/op [Average]
-  (min, avg, max) = (40112037.280, 45419366.361, 53086366.842), stdev = 5489978.071
-  CI (99.9%): [24279415.633, 66559317.089] (assumes normal distribution)
+  71152918.892 ±(99.9%) 9688089.051 ns/op [Average]
+  (min, avg, max) = (68182717.067, 71152918.892, 73777951.286), stdev = 2515965.961
+  CI (99.9%): [61464829.842, 80841007.943] (assumes normal distribution)
 
 
 # JMH version: 1.37
@@ -42,20 +42,20 @@ Result "org.egothor.stemmer.benchmark.EnglishStemmerComparisonBenchmark.luceneEn
 
 # Run progress: 5.71% complete, ETA 00:03:24
 # Fork: 1 of 1
-# Warmup Iteration   1: 63138263.813 ns/op
-# Warmup Iteration   2: 45812541.000 ns/op
-# Warmup Iteration   3: 46328432.727 ns/op
-Iteration   1: 45133751.130 ns/op
-Iteration   2: 50077360.650 ns/op
-Iteration   3: 42403523.375 ns/op
-Iteration   4: 44144493.167 ns/op
-Iteration   5: 38963983.615 ns/op
+# Warmup Iteration   1: 58501667.944 ns/op
+# Warmup Iteration   2: 60028064.824 ns/op
+# Warmup Iteration   3: 50064590.750 ns/op
+Iteration   1: 48769240.000 ns/op
+Iteration   2: 55933254.111 ns/op
+Iteration   3: 52306996.900 ns/op
+Iteration   4: 47647863.143 ns/op
+Iteration   5: 57782524.278 ns/op
 
 
 Result "org.egothor.stemmer.benchmark.EnglishStemmerComparisonBenchmark.luceneEnglishPossessiveFilter":
-  44144622.387 ±(99.9%) 15646863.444 ns/op [Average]
-  (min, avg, max) = (38963983.615, 44144622.387, 50077360.650), stdev = 4063440.748
-  CI (99.9%): [28497758.944, 59791485.831] (assumes normal distribution)
+  52487975.686 ±(99.9%) 16915531.453 ns/op [Average]
+  (min, avg, max) = (47647863.143, 52487975.686, 57782524.278), stdev = 4392909.801
+  CI (99.9%): [35572444.233, 69403507.139] (assumes normal distribution)
 
 
 # JMH version: 1.37
@@ -72,20 +72,20 @@ Result "org.egothor.stemmer.benchmark.EnglishStemmerComparisonBenchmark.luceneEn
 
 # Run progress: 11.43% complete, ETA 00:03:12
 # Fork: 1 of 1
-# Warmup Iteration   1: 129799851.375 ns/op
-# Warmup Iteration   2: 100560680.091 ns/op
-# Warmup Iteration   3: 105561534.100 ns/op
-Iteration   1: 98130144.273 ns/op
-Iteration   2: 104696180.700 ns/op
-Iteration   3: 95983976.636 ns/op
-Iteration   4: 98657767.909 ns/op
-Iteration   5: 102775795.200 ns/op
+# Warmup Iteration   1: 200758024.400 ns/op
+# Warmup Iteration   2: 121445287.000 ns/op
+# Warmup Iteration   3: 121117218.333 ns/op
+Iteration   1: 125657088.000 ns/op
+Iteration   2: 118025857.889 ns/op
+Iteration   3: 119641004.556 ns/op
+Iteration   4: 126486544.000 ns/op
+Iteration   5: 116907419.333 ns/op
 
 
 Result "org.egothor.stemmer.benchmark.EnglishStemmerComparisonBenchmark.luceneKStemFilter":
-  100048772.944 ±(99.9%) 13772936.950 ns/op [Average]
-  (min, avg, max) = (95983976.636, 100048772.944, 104696180.700), stdev = 3576787.988
-  CI (99.9%): [86275835.994, 113821709.893] (assumes normal distribution)
+  121343582.756 ±(99.9%) 17073817.118 ns/op [Average]
+  (min, avg, max) = (116907419.333, 121343582.756, 126486544.000), stdev = 4434016.085
+  CI (99.9%): [104269765.637, 138417399.874] (assumes normal distribution)
 
 
 # JMH version: 1.37
@@ -102,20 +102,20 @@ Result "org.egothor.stemmer.benchmark.EnglishStemmerComparisonBenchmark.luceneKS
 
 # Run progress: 17.14% complete, ETA 00:03:00
 # Fork: 1 of 1
-# Warmup Iteration   1: 92169342.182 ns/op
-# Warmup Iteration   2: 85367143.583 ns/op
-# Warmup Iteration   3: 73186622.500 ns/op
-Iteration   1: 77501567.846 ns/op
-Iteration   2: 73385661.071 ns/op
-Iteration   3: 77263901.385 ns/op
-Iteration   4: 69241342.000 ns/op
-Iteration   5: 77055409.538 ns/op
+# Warmup Iteration   1: 114299985.556 ns/op
+# Warmup Iteration   2: 97882407.727 ns/op
+# Warmup Iteration   3: 86184314.250 ns/op
+Iteration   1: 94433463.250 ns/op
+Iteration   2: 87650600.083 ns/op
+Iteration   3: 86341074.417 ns/op
+Iteration   4: 89603770.417 ns/op
+Iteration   5: 85171176.667 ns/op
 
 
 Result "org.egothor.stemmer.benchmark.EnglishStemmerComparisonBenchmark.lucenePorterStemFilter":
-  74889576.368 ±(99.9%) 13791954.194 ns/op [Average]
-  (min, avg, max) = (69241342.000, 74889576.368, 77501567.846), stdev = 3581726.706
-  CI (99.9%): [61097622.174, 88681530.562] (assumes normal distribution)
+  88640016.967 ±(99.9%) 13988729.610 ns/op [Average]
+  (min, avg, max) = (85171176.667, 88640016.967, 94433463.250), stdev = 3632828.657
+  CI (99.9%): [74651287.356, 102628746.577] (assumes normal distribution)
 
 
 # JMH version: 1.37
@@ -132,20 +132,20 @@ Result "org.egothor.stemmer.benchmark.EnglishStemmerComparisonBenchmark.lucenePo
 
 # Run progress: 22.86% complete, ETA 00:02:47
 # Fork: 1 of 1
-# Warmup Iteration   1: 46025489.609 ns/op
-# Warmup Iteration   2: 38059931.926 ns/op
-# Warmup Iteration   3: 38604069.038 ns/op
-Iteration   1: 40609365.360 ns/op
-Iteration   2: 39854499.538 ns/op
-Iteration   3: 37408678.963 ns/op
-Iteration   4: 37480851.407 ns/op
-Iteration   5: 37409484.481 ns/op
+# Warmup Iteration   1: 53793328.316 ns/op
+# Warmup Iteration   2: 42243210.625 ns/op
+# Warmup Iteration   3: 41778397.542 ns/op
+Iteration   1: 42805219.917 ns/op
+Iteration   2: 43777275.696 ns/op
+Iteration   3: 43626962.000 ns/op
+Iteration   4: 42768674.208 ns/op
+Iteration   5: 43014324.833 ns/op
 
 
 Result "org.egothor.stemmer.benchmark.EnglishStemmerComparisonBenchmark.lucenePorterStemmerCopied":
-  38552575.950 ±(99.9%) 5993023.387 ns/op [Average]
-  (min, avg, max) = (37408678.963, 38552575.950, 40609365.360), stdev = 1556369.142
-  CI (99.9%): [32559552.563, 44545599.337] (assumes normal distribution)
+  43198491.331 ±(99.9%) 1818283.806 ns/op [Average]
+  (min, avg, max) = (42768674.208, 43198491.331, 43777275.696), stdev = 472202.530
+  CI (99.9%): [41380207.525, 45016775.137] (assumes normal distribution)
 
 
 # JMH version: 1.37
@@ -162,20 +162,20 @@ Result "org.egothor.stemmer.benchmark.EnglishStemmerComparisonBenchmark.lucenePo
 
 # Run progress: 28.57% complete, ETA 00:02:35
 # Fork: 1 of 1
-# Warmup Iteration   1: 41312339.960 ns/op
-# Warmup Iteration   2: 37425371.074 ns/op
-# Warmup Iteration   3: 38939061.231 ns/op
-Iteration   1: 38797175.615 ns/op
-Iteration   2: 36144448.750 ns/op
-Iteration   3: 35791005.429 ns/op
-Iteration   4: 35633718.621 ns/op
-Iteration   5: 36576682.929 ns/op
+# Warmup Iteration   1: 48918257.476 ns/op
+# Warmup Iteration   2: 44744083.696 ns/op
+# Warmup Iteration   3: 43677096.000 ns/op
+Iteration   1: 44796103.087 ns/op
+Iteration   2: 46951682.091 ns/op
+Iteration   3: 43276060.917 ns/op
+Iteration   4: 44109388.522 ns/op
+Iteration   5: 45396325.739 ns/op
 
 
 Result "org.egothor.stemmer.benchmark.EnglishStemmerComparisonBenchmark.opennlpPorterStemmer":
-  36588606.269 ±(99.9%) 4954917.782 ns/op [Average]
-  (min, avg, max) = (35633718.621, 36588606.269, 38797175.615), stdev = 1286776.413
-  CI (99.9%): [31633688.487, 41543524.050] (assumes normal distribution)
+  44905912.071 ±(99.9%) 5352465.391 ns/op [Average]
+  (min, avg, max) = (43276060.917, 44905912.071, 46951682.091), stdev = 1390018.265
+  CI (99.9%): [39553446.680, 50258377.462] (assumes normal distribution)
 
 
 # JMH version: 1.37
@@ -190,22 +190,22 @@ Result "org.egothor.stemmer.benchmark.EnglishStemmerComparisonBenchmark.opennlpP
 # Benchmark mode: Average time, time/op
 # Benchmark: org.egothor.stemmer.benchmark.EnglishStemmerComparisonBenchmark.paiceHuskLancaster
 
-# Run progress: 34.28% complete, ETA 00:02:22
+# Run progress: 34.28% complete, ETA 00:02:23
 # Fork: 1 of 1
-# Warmup Iteration   1: 422841076.333 ns/op
-# Warmup Iteration   2: 270457058.000 ns/op
-# Warmup Iteration   3: 272964880.000 ns/op
-Iteration   1: 272849969.250 ns/op
-Iteration   2: 272315401.500 ns/op
-Iteration   3: 274848817.250 ns/op
-Iteration   4: 274313214.750 ns/op
-Iteration   5: 274859688.750 ns/op
+# Warmup Iteration   1: 371166640.000 ns/op
+# Warmup Iteration   2: 284269166.000 ns/op
+# Warmup Iteration   3: 288300063.500 ns/op
+Iteration   1: 279111289.750 ns/op
+Iteration   2: 288099869.750 ns/op
+Iteration   3: 288107001.500 ns/op
+Iteration   4: 269235248.500 ns/op
+Iteration   5: 266449723.250 ns/op
 
 
 Result "org.egothor.stemmer.benchmark.EnglishStemmerComparisonBenchmark.paiceHuskLancaster":
-  273837418.300 ±(99.9%) 4550419.236 ns/op [Average]
-  (min, avg, max) = (272315401.500, 273837418.300, 274859688.750), stdev = 1181729.425
-  CI (99.9%): [269286999.064, 278387837.536] (assumes normal distribution)
+  278200626.550 ±(99.9%) 39241742.055 ns/op [Average]
+  (min, avg, max) = (266449723.250, 278200626.550, 288107001.500), stdev = 10190955.794
+  CI (99.9%): [238958884.495, 317442368.605] (assumes normal distribution)
 
 
 # JMH version: 1.37
@@ -220,22 +220,22 @@ Result "org.egothor.stemmer.benchmark.EnglishStemmerComparisonBenchmark.paiceHus
 # Benchmark mode: Average time, time/op
 # Benchmark: org.egothor.stemmer.benchmark.EnglishStemmerComparisonBenchmark.radixorUsUkProfiPreferredStem
 
-# Run progress: 40.00% complete, ETA 00:02:10
+# Run progress: 40.00% complete, ETA 00:02:11
 # Fork: 1 of 1
-# Warmup Iteration   1: 31224473.545 ns/op
-# Warmup Iteration   2: 30908861.879 ns/op
-# Warmup Iteration   3: 25772761.564 ns/op
-Iteration   1: 28363910.778 ns/op
-Iteration   2: 25936443.179 ns/op
-Iteration   3: 25799761.590 ns/op
-Iteration   4: 25899846.154 ns/op
-Iteration   5: 28721437.216 ns/op
+# Warmup Iteration   1: 47840976.286 ns/op
+# Warmup Iteration   2: 44213753.174 ns/op
+# Warmup Iteration   3: 40156740.520 ns/op
+Iteration   1: 40586513.400 ns/op
+Iteration   2: 40108486.360 ns/op
+Iteration   3: 40832367.360 ns/op
+Iteration   4: 42693829.417 ns/op
+Iteration   5: 39365457.962 ns/op
 
 
 Result "org.egothor.stemmer.benchmark.EnglishStemmerComparisonBenchmark.radixorUsUkProfiPreferredStem":
-  26944279.783 ±(99.9%) 5642914.325 ns/op [Average]
-  (min, avg, max) = (25799761.590, 26944279.783, 28721437.216), stdev = 1465446.930
-  CI (99.9%): [21301365.458, 32587194.109] (assumes normal distribution)
+  40717330.900 ±(99.9%) 4768873.307 ns/op [Average]
+  (min, avg, max) = (39365457.962, 40717330.900, 42693829.417), stdev = 1238461.254
+  CI (99.9%): [35948457.592, 45486204.207] (assumes normal distribution)
 
 
 # JMH version: 1.37
@@ -250,22 +250,22 @@ Result "org.egothor.stemmer.benchmark.EnglishStemmerComparisonBenchmark.radixorU
 # Benchmark mode: Average time, time/op
 # Benchmark: org.egothor.stemmer.benchmark.EnglishStemmerComparisonBenchmark.snowballEnglishPorter2
 
-# Run progress: 45.71% complete, ETA 00:01:57
+# Run progress: 45.71% complete, ETA 00:01:58
 # Fork: 1 of 1
-# Warmup Iteration   1: 87934793.000 ns/op
-# Warmup Iteration   2: 62898546.500 ns/op
-# Warmup Iteration   3: 61470919.176 ns/op
-Iteration   1: 62864711.500 ns/op
-Iteration   2: 64013869.375 ns/op
-Iteration   3: 64247635.250 ns/op
-Iteration   4: 61689556.353 ns/op
-Iteration   5: 61912673.412 ns/op
+# Warmup Iteration   1: 113816511.111 ns/op
+# Warmup Iteration   2: 92375625.273 ns/op
+# Warmup Iteration   3: 86367881.833 ns/op
+Iteration   1: 85743609.667 ns/op
+Iteration   2: 86580285.417 ns/op
+Iteration   3: 86034399.000 ns/op
+Iteration   4: 89114040.750 ns/op
+Iteration   5: 85807360.000 ns/op
 
 
 Result "org.egothor.stemmer.benchmark.EnglishStemmerComparisonBenchmark.snowballEnglishPorter2":
-  62945689.178 ±(99.9%) 4510196.105 ns/op [Average]
-  (min, avg, max) = (61689556.353, 62945689.178, 64247635.250), stdev = 1171283.606
-  CI (99.9%): [58435493.073, 67455885.283] (assumes normal distribution)
+  86655938.967 ±(99.9%) 5441114.788 ns/op [Average]
+  (min, avg, max) = (85743609.667, 86655938.967, 89114040.750), stdev = 1413040.231
+  CI (99.9%): [81214824.179, 92097053.754] (assumes normal distribution)
 
 
 # JMH version: 1.37
@@ -280,22 +280,22 @@ Result "org.egothor.stemmer.benchmark.EnglishStemmerComparisonBenchmark.snowball
 # Benchmark mode: Average time, time/op
 # Benchmark: org.egothor.stemmer.benchmark.EnglishStemmerComparisonBenchmark.snowballOriginalPorter
 
-# Run progress: 51.42% complete, ETA 00:01:45
+# Run progress: 51.42% complete, ETA 00:01:46
 # Fork: 1 of 1
-# Warmup Iteration   1: 61475029.706 ns/op
-# Warmup Iteration   2: 48438135.905 ns/op
-# Warmup Iteration   3: 47974194.810 ns/op
-Iteration   1: 49164676.952 ns/op
-Iteration   2: 49838476.857 ns/op
-Iteration   3: 52060610.600 ns/op
-Iteration   4: 48050635.571 ns/op
-Iteration   5: 48389861.143 ns/op
+# Warmup Iteration   1: 86368276.083 ns/op
+# Warmup Iteration   2: 65812637.813 ns/op
+# Warmup Iteration   3: 66493337.250 ns/op
+Iteration   1: 72181180.429 ns/op
+Iteration   2: 67208252.200 ns/op
+Iteration   3: 67413436.067 ns/op
+Iteration   4: 65090253.500 ns/op
+Iteration   5: 69636680.067 ns/op
 
 
 Result "org.egothor.stemmer.benchmark.EnglishStemmerComparisonBenchmark.snowballOriginalPorter":
-  49500852.225 ±(99.9%) 6123854.678 ns/op [Average]
-  (min, avg, max) = (48050635.571, 49500852.225, 52060610.600), stdev = 1590345.613
-  CI (99.9%): [43376997.547, 55624706.903] (assumes normal distribution)
+  68305960.452 ±(99.9%) 10391474.540 ns/op [Average]
+  (min, avg, max) = (65090253.500, 68305960.452, 72181180.429), stdev = 2698632.938
+  CI (99.9%): [57914485.913, 78697434.992] (assumes normal distribution)
 
 
 # JMH version: 1.37
@@ -310,12 +310,12 @@ Result "org.egothor.stemmer.benchmark.EnglishStemmerComparisonBenchmark.snowball
 # Benchmark mode: Average time, time/op
 # Benchmark: org.egothor.stemmer.benchmark.EnglishStemmerComparisonBenchmarkQuality.radixorUsUkProfiPreferredStemAccuracy
 
-# Run progress: 57.14% complete, ETA 00:01:32
+# Run progress: 57.14% complete, ETA 00:01:33
 # Fork: 1 of 1
-# Warmup Iteration   1: 90857688.739 ns/op
-# Warmup Iteration   2: 85721362.624 ns/op
-# Warmup Iteration   3: 82994977.603 ns/op
-Iteration   1: 81748026.000 ns/op
+# Warmup Iteration   1: 91410345.891 ns/op
+# Warmup Iteration   2: 89354334.518 ns/op
+# Warmup Iteration   3: 93389825.157 ns/op
+Iteration   1: 88891737.000 ns/op
                  changedCorrectMatches:  204599.000 #
                  changedEvaluatedTokens: 208540.000 #
                  correctMatches:         979039.000 #
@@ -323,7 +323,7 @@ Iteration   1: 81748026.000 ns/op
                  rootEvaluatedTokens:    793874.000 #
                  rootPreservedMatches:   774440.000 #
 
-Iteration   2: 82923125.000 ns/op
+Iteration   2: 89397789.000 ns/op
                  changedCorrectMatches:  204599.000 #
                  changedEvaluatedTokens: 208540.000 #
                  correctMatches:         979039.000 #
@@ -331,7 +331,7 @@ Iteration   2: 82923125.000 ns/op
                  rootEvaluatedTokens:    793874.000 #
                  rootPreservedMatches:   774440.000 #
 
-Iteration   3: 83325430.000 ns/op
+Iteration   3: 92375913.000 ns/op
                  changedCorrectMatches:  204599.000 #
                  changedEvaluatedTokens: 208540.000 #
                  correctMatches:         979039.000 #
@@ -339,7 +339,7 @@ Iteration   3: 83325430.000 ns/op
                  rootEvaluatedTokens:    793874.000 #
                  rootPreservedMatches:   774440.000 #
 
-Iteration   4: 82108264.000 ns/op
+Iteration   4: 90044812.000 ns/op
                  changedCorrectMatches:  204599.000 #
                  changedEvaluatedTokens: 208540.000 #
                  correctMatches:         979039.000 #
@@ -347,7 +347,7 @@ Iteration   4: 82108264.000 ns/op
                  rootEvaluatedTokens:    793874.000 #
                  rootPreservedMatches:   774440.000 #
 
-Iteration   5: 100366784.000 ns/op
+Iteration   5: 89692925.000 ns/op
                  changedCorrectMatches:  204599.000 #
                  changedEvaluatedTokens: 208540.000 #
                  correctMatches:         979039.000 #
@@ -358,9 +358,9 @@ Iteration   5: 100366784.000 ns/op
 
 
 Result "org.egothor.stemmer.benchmark.EnglishStemmerComparisonBenchmarkQuality.radixorUsUkProfiPreferredStemAccuracy":
-  86094325.800 ±(99.9%) 30817505.437 ns/op [Average]
-  (min, avg, max) = (81748026.000, 86094325.800, 100366784.000), stdev = 8003208.297
-  CI (99.9%): [55276820.363, 116911831.237] (assumes normal distribution)
+  90080635.200 ±(99.9%) 5201812.544 ns/op [Average]
+  (min, avg, max) = (88891737.000, 90080635.200, 92375913.000), stdev = 1350894.199
+  CI (99.9%): [84878822.656, 95282447.744] (assumes normal distribution)
 
 Secondary result "org.egothor.stemmer.benchmark.EnglishStemmerComparisonBenchmarkQuality.radixorUsUkProfiPreferredStemAccuracy:changedCorrectMatches":
   1022995.000 ±(99.9%) 0.001 # [Sum]
@@ -407,10 +407,10 @@ Secondary result "org.egothor.stemmer.benchmark.EnglishStemmerComparisonBenchmar
 
 # Run progress: 78.57% complete, ETA 00:00:43
 # Fork: 1 of 1
-# Warmup Iteration   1: 214951581.106 ns/op
-# Warmup Iteration   2: 213539727.532 ns/op
-# Warmup Iteration   3: 217226039.426 ns/op
-Iteration   1: 218011427.000 ns/op
+# Warmup Iteration   1: 251239976.675 ns/op
+# Warmup Iteration   2: 247349986.220 ns/op
+# Warmup Iteration   3: 247252164.537 ns/op
+Iteration   1: 245387699.000 ns/op
                  changedCorrectMatches:  97207.000 #
                  changedEvaluatedTokens: 208540.000 #
                  correctMatches:         397019.000 #
@@ -418,7 +418,7 @@ Iteration   1: 218011427.000 ns/op
                  rootEvaluatedTokens:    793874.000 #
                  rootPreservedMatches:   299812.000 #
 
-Iteration   2: 215037435.000 ns/op
+Iteration   2: 246338705.000 ns/op
                  changedCorrectMatches:  97207.000 #
                  changedEvaluatedTokens: 208540.000 #
                  correctMatches:         397019.000 #
@@ -426,7 +426,7 @@ Iteration   2: 215037435.000 ns/op
                  rootEvaluatedTokens:    793874.000 #
                  rootPreservedMatches:   299812.000 #
 
-Iteration   3: 216664786.000 ns/op
+Iteration   3: 245292779.000 ns/op
                  changedCorrectMatches:  97207.000 #
                  changedEvaluatedTokens: 208540.000 #
                  correctMatches:         397019.000 #
@@ -434,7 +434,7 @@ Iteration   3: 216664786.000 ns/op
                  rootEvaluatedTokens:    793874.000 #
                  rootPreservedMatches:   299812.000 #
 
-Iteration   4: 211239660.000 ns/op
+Iteration   4: 246083821.000 ns/op
                  changedCorrectMatches:  97207.000 #
                  changedEvaluatedTokens: 208540.000 #
                  correctMatches:         397019.000 #
@@ -442,7 +442,7 @@ Iteration   4: 211239660.000 ns/op
                  rootEvaluatedTokens:    793874.000 #
                  rootPreservedMatches:   299812.000 #
 
-Iteration   5: 211518060.000 ns/op
+Iteration   5: 245217829.000 ns/op
                  changedCorrectMatches:  97207.000 #
                  changedEvaluatedTokens: 208540.000 #
                  correctMatches:         397019.000 #
@@ -453,9 +453,9 @@ Iteration   5: 211518060.000 ns/op
 
 
 Result "org.egothor.stemmer.benchmark.EnglishStemmerComparisonBenchmarkQuality.snowballOriginalPorterAccuracy":
-  214494273.600 ±(99.9%) 11683845.093 ns/op [Average]
-  (min, avg, max) = (211239660.000, 214494273.600, 218011427.000), stdev = 3034257.467
-  CI (99.9%): [202810428.507, 226178118.693] (assumes normal distribution)
+  245664166.600 ±(99.9%) 1967875.154 ns/op [Average]
+  (min, avg, max) = (245217829.000, 245664166.600, 246338705.000), stdev = 511050.928
+  CI (99.9%): [243696291.446, 247632041.754] (assumes normal distribution)
 
 Secondary result "org.egothor.stemmer.benchmark.EnglishStemmerComparisonBenchmarkQuality.snowballOriginalPorterAccuracy:changedCorrectMatches":
   486035.000 ±(99.9%) 0.001 # [Sum]
@@ -488,7 +488,7 @@ Secondary result "org.egothor.stemmer.benchmark.EnglishStemmerComparisonBenchmar
   CI (99.9%): [1499060.000, 1499060.000] (assumes normal distribution)
 
 
-# Run complete. Total time: 00:03:13
+# Run complete. Total time: 00:03:16
 
 REMEMBER: The numbers below are just data. To gain reusable insights, you need to follow up on
 why the numbers are the way they are. Use profilers (see -prof, -lprof), design factorial
@@ -503,24 +503,24 @@ different JVMs are already problematic, the performance difference caused by dif
 modes can be very significant. Please make sure you use the consistent Blackhole mode for comparisons.
 
 Benchmark                                                                                              Mode  Cnt          Score          Error  Units
-EnglishStemmerComparisonBenchmark.luceneEnglishMinimalStemFilter                                       avgt    5   45419366.361 ± 21139950.728  ns/op
-EnglishStemmerComparisonBenchmark.luceneEnglishPossessiveFilter                                        avgt    5   44144622.387 ± 15646863.444  ns/op
-EnglishStemmerComparisonBenchmark.luceneKStemFilter                                                    avgt    5  100048772.944 ± 13772936.950  ns/op
-EnglishStemmerComparisonBenchmark.lucenePorterStemFilter                                               avgt    5   74889576.368 ± 13791954.194  ns/op
-EnglishStemmerComparisonBenchmark.lucenePorterStemmerCopied                                            avgt    5   38552575.950 ±  5993023.387  ns/op
-EnglishStemmerComparisonBenchmark.opennlpPorterStemmer                                                 avgt    5   36588606.269 ±  4954917.782  ns/op
-EnglishStemmerComparisonBenchmark.paiceHuskLancaster                                                   avgt    5  273837418.300 ±  4550419.236  ns/op
-EnglishStemmerComparisonBenchmark.radixorUsUkProfiPreferredStem                                        avgt    5   26944279.783 ±  5642914.325  ns/op
-EnglishStemmerComparisonBenchmark.snowballEnglishPorter2                                               avgt    5   62945689.178 ±  4510196.105  ns/op
-EnglishStemmerComparisonBenchmark.snowballOriginalPorter                                               avgt    5   49500852.225 ±  6123854.678  ns/op
-EnglishStemmerComparisonBenchmarkQuality.radixorUsUkProfiPreferredStemAccuracy                         avgt    5   86094325.800 ± 30817505.437  ns/op
+EnglishStemmerComparisonBenchmark.luceneEnglishMinimalStemFilter                                       avgt    5   71152918.892 ±  9688089.051  ns/op
+EnglishStemmerComparisonBenchmark.luceneEnglishPossessiveFilter                                        avgt    5   52487975.686 ± 16915531.453  ns/op
+EnglishStemmerComparisonBenchmark.luceneKStemFilter                                                    avgt    5  121343582.756 ± 17073817.118  ns/op
+EnglishStemmerComparisonBenchmark.lucenePorterStemFilter                                               avgt    5   88640016.967 ± 13988729.610  ns/op
+EnglishStemmerComparisonBenchmark.lucenePorterStemmerCopied                                            avgt    5   43198491.331 ±  1818283.806  ns/op
+EnglishStemmerComparisonBenchmark.opennlpPorterStemmer                                                 avgt    5   44905912.071 ±  5352465.391  ns/op
+EnglishStemmerComparisonBenchmark.paiceHuskLancaster                                                   avgt    5  278200626.550 ± 39241742.055  ns/op
+EnglishStemmerComparisonBenchmark.radixorUsUkProfiPreferredStem                                        avgt    5   40717330.900 ±  4768873.307  ns/op
+EnglishStemmerComparisonBenchmark.snowballEnglishPorter2                                               avgt    5   86655938.967 ±  5441114.788  ns/op
+EnglishStemmerComparisonBenchmark.snowballOriginalPorter                                               avgt    5   68305960.452 ± 10391474.540  ns/op
+EnglishStemmerComparisonBenchmarkQuality.radixorUsUkProfiPreferredStemAccuracy                         avgt    5   90080635.200 ±  5201812.544  ns/op
 EnglishStemmerComparisonBenchmarkQuality.radixorUsUkProfiPreferredStemAccuracy:changedCorrectMatches   avgt    5    1022995.000                     #
 EnglishStemmerComparisonBenchmarkQuality.radixorUsUkProfiPreferredStemAccuracy:changedEvaluatedTokens  avgt    5    1042700.000                     #
 EnglishStemmerComparisonBenchmarkQuality.radixorUsUkProfiPreferredStemAccuracy:correctMatches          avgt    5    4895195.000                     #
 EnglishStemmerComparisonBenchmarkQuality.radixorUsUkProfiPreferredStemAccuracy:evaluatedTokens         avgt    5    5012070.000                     #
 EnglishStemmerComparisonBenchmarkQuality.radixorUsUkProfiPreferredStemAccuracy:rootEvaluatedTokens     avgt    5    3969370.000                     #
 EnglishStemmerComparisonBenchmarkQuality.radixorUsUkProfiPreferredStemAccuracy:rootPreservedMatches    avgt    5    3872200.000                     #
-EnglishStemmerComparisonBenchmarkQuality.snowballOriginalPorterAccuracy                                avgt    5  214494273.600 ± 11683845.093  ns/op
+EnglishStemmerComparisonBenchmarkQuality.snowballOriginalPorterAccuracy                                avgt    5  245664166.600 ±  1967875.154  ns/op
 EnglishStemmerComparisonBenchmarkQuality.snowballOriginalPorterAccuracy:changedCorrectMatches          avgt    5     486035.000                     #
 EnglishStemmerComparisonBenchmarkQuality.snowballOriginalPorterAccuracy:changedEvaluatedTokens         avgt    5    1042700.000                     #
 EnglishStemmerComparisonBenchmarkQuality.snowballOriginalPorterAccuracy:correctMatches                 avgt    5    1985095.000                     #

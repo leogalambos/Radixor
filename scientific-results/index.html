@@ -855,6 +855,62 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#topic-8-retrieval-quality-ranking-depth-and-adaptable-lexical-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Topic 8 — Retrieval quality, ranking depth, and adaptable lexical policy
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Topic 8 — Retrieval quality, ranking depth, and adaptable lexical policy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#where-retrieval-quality-goes-rethinking-stemming-in-modern-search" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where Retrieval Quality Goes: Rethinking Stemming in Modern Search
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#topic-9-two-sided-adaptation-and-verified-stemming-policies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Topic 9 — Two-sided adaptation and verified stemming policies
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Topic 9 — Two-sided adaptation and verified stemming policies">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#from-lexical-edits-to-verified-stemming-policies-two-sided-adaptation-in-radixor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From Lexical Edits to Verified Stemming Policies: Two-Sided Adaptation in Radixor
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#how-to-read-and-cite-the-series" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3205,6 +3261,62 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#topic-8-retrieval-quality-ranking-depth-and-adaptable-lexical-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Topic 8 — Retrieval quality, ranking depth, and adaptable lexical policy
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Topic 8 — Retrieval quality, ranking depth, and adaptable lexical policy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#where-retrieval-quality-goes-rethinking-stemming-in-modern-search" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where Retrieval Quality Goes: Rethinking Stemming in Modern Search
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#topic-9-two-sided-adaptation-and-verified-stemming-policies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Topic 9 — Two-sided adaptation and verified stemming policies
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Topic 9 — Two-sided adaptation and verified stemming policies">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#from-lexical-edits-to-verified-stemming-policies-two-sided-adaptation-in-radixor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From Lexical Edits to Verified Stemming Policies: Two-Sided Adaptation in Radixor
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#how-to-read-and-cite-the-series" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3236,7 +3348,7 @@
 
 
 <h1 id="scientific-results-and-publications">Scientific results and publications</h1>
-<p>Radixor is developed as both production software and a reproducible research program. The seven-paper Radixor series separates questions that are often mixed together in stemmer evaluation: generalization beyond training forms, hyperparameter sensitivity, multi-objective error trade-offs, learned conflation policy, runtime structure, lexical-resource consistency, and compiler semantics.</p>
+<p>Radixor is developed as both production software and a reproducible research program. The nine-paper Radixor series separates questions that are often mixed together in stemmer evaluation: generalization beyond training forms, hyperparameter sensitivity, multi-objective error trade-offs, learned conflation policy, runtime structure, lexical-resource consistency, compiler semantics, retrieval-system interaction, and verified two-sided adaptation of compiled stemming policies.</p>
 <p>Together, the papers characterize Radixor as a <strong>lexicon-trained transformation system rather than a dictionary lookup engine</strong>: lexical resources provide training evidence, the compiler induces executable patch commands and trie structure, and runtime behavior can extend beyond explicitly listed forms. Each paper establishes a deliberately narrower part of that statement and publishes its own evidence boundary.</p>
 <div class="admonition note">
 <p class="admonition-title">Publication and evidence status</p>
@@ -3288,9 +3400,19 @@
 <td>Formal semantics for mode-specific canonicalization and accepting-leaf contraction</td>
 <td style="text-align: right;">7</td>
 </tr>
+<tr>
+<td>Is retrieval quality a property of a fixed stemmer, or of the jointly chosen lexical policy, ranker, and evaluation depth?</td>
+<td>Controlled MIRACL evidence that an adapted Radixor policy can outperform the standard dictionary across all recorded retrieval metrics, with explicit scorer and objective sensitivity</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>Can a standard compiled stemming model be adapted in both directions and its realized policy verified after compilation?</td>
+<td>Positive assignments, negative membership boundaries, persistence, closure checks, and a technical prior-art comparison of transformation expressivity</td>
+<td style="text-align: right;">9</td>
+</tr>
 </tbody>
 </table>
-<p>The sequence is intentional. Papers 1--6 establish empirical properties and measurement boundaries from different directions; Paper 7 isolates the formal compiler semantics that explain what the reduced patch-command trie preserves and what accepting leaves are allowed to generalize.</p>
+<p>The sequence is intentional. Papers 1–6 establish empirical properties and measurement boundaries from different directions; Paper 7 isolates the formal compiler semantics that explain what the reduced patch-command trie preserves and what accepting leaves are allowed to generalize. Paper 8 moves from intrinsic and structural properties to downstream retrieval, showing why stemming effectiveness depends on the lexical policy, ranker, evaluation objective, and ranking depth. Paper 9 then isolates the engineering and semantic mechanism that turns a standard compiled model into a positively and negatively adaptable, verifiable stemming policy.</p>
 <hr />
 <h2 id="topic-1-generalization-beyond-the-training-lexicon">Topic 1 — Generalization beyond the training lexicon</h2>
 <h3 id="does-a-lexicon-trained-stemmer-generalize-a-20-language-study-of-held-out-lexical-families"><em>Does a Lexicon-Trained Stemmer Generalize? A 20-Language Study of Held-Out Lexical Families</em></h3>
@@ -3318,7 +3440,7 @@
 <a class="md-button" href="../benchmarks/">Benchmark results</a>
 <a class="md-button" href="../benchmarks/reference/linguistic-quality/">Linguistic-quality method</a></p>
 <p><strong>Research question.</strong> A scalar score can hide whether a stemmer fails mainly through under-conflation or over-conflation. What does the comparison look like when those error dimensions are treated explicitly?</p>
-<p><strong>Principal result.</strong> The paper classifies deterministic systems in a two-objective under-/over-conflation error space using candidate-set-relative recursive Pareto strata. It distinguishes aggregate <strong>error-vector equivalence</strong> from output equivalence; identifies recall, specificity, supported-compromise, and unsupported-efficient regimes; derives exact support intervals for the raw pair cost <code>C_rho = rho * FN + FP</code>; and follows constrained multi-output trajectories. The frozen analysis maps <strong>190 deterministic implementation rows to 174 aggregate error vectors</strong>.</p>
+<p><strong>Principal result.</strong> The paper classifies deterministic systems in a two-objective under-/over-conflation error space using candidate-set-relative recursive Pareto strata. It distinguishes aggregate <strong>error-vector equivalence</strong> from output equivalence; identifies recall, specificity, supported-compromise, and unsupported-efficient regimes; derives exact support intervals for the raw pair cost <span class="arithmatex">\(C_{\rho} = \rho\,FN + FP\)</span>; and follows constrained multi-output trajectories. The frozen analysis maps <strong>190 deterministic implementation rows to 174 aggregate error vectors</strong>.</p>
 <p><strong>Interpretation boundary.</strong> Pareto depth and regime are conditional on the language, reference resource, processing mode, implementation version, output policy, and candidate set.</p>
 <p>For the current Radixor quality campaign, the learned model and reference relation come from the same lexical resource. The measurements therefore establish same-resource agreement; they do not constitute independent external linguistic validation. The <a href="../benchmarks/reference/quality-results/">complete quality appendix</a> preserves the current 66 directly compared language-mode matrices across 33 unique languages, the 216 Radixor-only matrices, and the 4 undefined matrices.</p>
 <p><strong>Why it matters.</strong> The paper makes the quality comparison auditable without forcing every application into one arbitrary scalar preference between false splits and false merges.</p>
@@ -3338,7 +3460,7 @@
 <a class="md-button" href="../benchmarking/">Benchmarking framework</a>
 <a class="md-button" href="../benchmarks/">Published benchmark results</a></p>
 <p><strong>Research question.</strong> Does training from a large lexicon imply dictionary-like online cost, or is runtime governed more directly by the compact structure compiled from that lexicon?</p>
-<p><strong>Principal result.</strong> On the frozen Java workstation and dictionary-derived timing workload, canonical Radixor execution spans <strong>42.8--150.6 ns per occurrence</strong>, with an unweighted 20-resource median of <strong>67.8 ns</strong>. Across 18 direct Snowball comparisons, the unweighted median Snowball/Radixor ratio is <strong>2.33×</strong> under the primary closest-available same-harness policy and <strong>2.57×</strong> under the canonical policy; a cross-policy invariant yields <strong>17 stable Radixor advantages and one Finnish parity case</strong>. Internal-node count has Spearman <code>rho = 0.931</code> with canonical runtime, compared with <code>rho = 0.723</code> for training rows.</p>
+<p><strong>Principal result.</strong> On the frozen Java workstation and dictionary-derived timing workload, canonical Radixor execution spans <strong>42.8–150.6 ns per occurrence</strong>, with an unweighted 20-resource median of <strong>67.8 ns</strong>. Across 18 direct Snowball comparisons, the unweighted median Snowball/Radixor ratio is <strong>2.33×</strong> under the primary closest-available same-harness policy and <strong>2.57×</strong> under the canonical policy; a cross-policy invariant yields <strong>17 stable Radixor advantages and one Finnish parity case</strong>. Internal-node count has Spearman <span class="arithmatex">\(\rho = 0.931\)</span> with canonical runtime, compared with <span class="arithmatex">\(\rho = 0.723\)</span> for training rows.</p>
 <p><strong>Interpretation boundary.</strong> The workload is dictionary-derived, not natural production traffic or an OOV corpus. The paper does not claim universal fastest-stemmer status or causal per-node cost.</p>
 <p><strong>Why it matters.</strong> Lexical training size and runtime state are separate layers; compiled structure is the more informative description of the online execution problem.</p>
 <hr />
@@ -3362,20 +3484,37 @@
 <li><strong>mode-specific semantic subtree canonicalization</strong>, which shares recursively equivalent decision subgraphs while preserving the selected reduction-mode observable; and</li>
 <li><strong>uniform accepting-leaf contraction</strong>, which preserves the existing singleton value semantics of a locally uniform region while extending that value decision to additional continuations.</li>
 </ol>
-<p>For stemming, accepting leaves generalize <strong>command selection</strong>, not a constant stem. If <code>C(w)</code> selects a patch command and <code>Exec(c, w)</code> executes it, runtime output is <code>H(w) = Exec(C(w), w)</code>.</p>
+<p>For stemming, accepting leaves generalize <strong>command selection</strong>, not a constant stem. If <span class="arithmatex">\(C(w)\)</span> selects a patch command and <span class="arithmatex">\(\operatorname{Exec}(c,w)\)</span> executes it, runtime output is <span class="arithmatex">\(H(w) = \operatorname{Exec}(C(w),w)\)</span>.</p>
 <p>The paper proves soundness/congruence of the computable reduction signature for all public reduction modes, aggregation stability, completeness for productive ranked and unordered nodes in the contraction-free exact-trie phase, relative state minimality for that canonicalization-only quotient, quotient acyclicity, finite termination/decidability under the stated assumptions, and a value-semantic domain-extension theorem for uniform contraction. It also records that repeated recursive signature hashing admits quadratic work on a degenerate chain.</p>
 <p><strong>Interpretation boundary.</strong> The theorem is about compiler semantics, not the linguistic correctness of newly covered forms. It does not claim global minimality of the production contraction-enabled graph, minimum bytes or runtime, or arbitrary-input exact equivalence after accepting-leaf contraction.</p>
 <p><strong>Why it matters.</strong> Structural sharing and behavioral extension are distinct operations, and suffix-conditioned command selection is not the same claim as discovering linguistic morpheme rules.</p>
 <hr />
+<h2 id="topic-8-retrieval-quality-ranking-depth-and-adaptable-lexical-policy">Topic 8 — Retrieval quality, ranking depth, and adaptable lexical policy</h2>
+<h3 id="where-retrieval-quality-goes-rethinking-stemming-in-modern-search"><em>Where Retrieval Quality Goes: Rethinking Stemming in Modern Search</em></h3>
+<p><a class="md-button" href="https://doi.org/10.13140/RG.2.2.22208.90887">ResearchGate</a></p>
+<p><strong>Research question.</strong> Is stemming effectiveness meaningfully characterized by the result of one fixed default dictionary, or does retrieval quality depend on the jointly chosen lexical policy, ranker, evaluation objective, and ranking depth?</p>
+<p><strong>Principal result.</strong> The study evaluates English MIRACL development data with <strong>799 queries over 32.9 million passages</strong>. At a common BM25 operating point, the task-adapted Radixor model improves the standard Radixor dictionary by <strong>3.667% in nDCG@10</strong>, <strong>4.043% in Recall@100</strong>, and <strong>5.340% in AP@1000</strong>; all five recorded metric means improve over both standard Radixor and PyStemmer in the reported comparison. A separately identified <strong>164-evaluation BM25 study</strong> demonstrates scorer and objective sensitivity, while the final index statistics show fewer output terms but more term–document incidences, excluding a simple pure-merge or pure-split explanation of the representation change.</p>
+<p><strong>Interpretation boundary.</strong> The lexical policy was selected and reported on the same development judgments. The result therefore demonstrates <strong>in-sample feasibility and attainable policy improvement on the studied task</strong>, not unseen-query superiority or population-level generalization. The evidence is also specific to the evaluated English collection, ranker family, relevance judgments, and recorded objectives.</p>
+<p><strong>Why it matters.</strong> A fixed stemmer instance is not necessarily the correct unit of scientific comparison when the underlying mechanism is adaptable. The paper shows concretely why apparently conflicting stemming results can arise when studies evaluate different lexical policies, ranker settings, objectives, and ranking depths, even when all of them report a single scalar notion of “stemming quality.”</p>
+<hr />
+<h2 id="topic-9-two-sided-adaptation-and-verified-stemming-policies">Topic 9 — Two-sided adaptation and verified stemming policies</h2>
+<h3 id="from-lexical-edits-to-verified-stemming-policies-two-sided-adaptation-in-radixor"><em>From Lexical Edits to Verified Stemming Policies: Two-Sided Adaptation in Radixor</em></h3>
+<p><a class="md-button" href="https://doi.org/10.13140/RG.2.2.24725.49120">ResearchGate</a></p>
+<p><strong>Research question.</strong> Can a standard compiled Radixor model be reused as the substrate for a task-specific stemming policy that supports both positive lexical assignments and negative membership boundaries, while verifying that compilation preserves the intended policy?</p>
+<p><strong>Principal result.</strong> The paper specifies a two-sided adaptation workflow in which <strong>positive assignments</strong> merge or redirect selected forms and <strong>negative membership boundaries</strong> prevent generalizing rules from admitting unwanted forms into protected classes. The extensions are installed into a reopened standard model, persisted as a compiled artifact, and checked against both intended positive assignments and forbidden memberships. In the shared MIRACL development case, a reported positive-only realization admits <strong>11,291 unintended surfaces</strong>, motivating observed-vocabulary closure before the final policy is accepted. The resulting adapted deployment improves the standard model on all five recorded retrieval metrics; the companion retrieval paper analyzes those selected-task outcomes in detail.</p>
+<p>The technical comparison also distinguishes Radixor's operational adaptation mechanism from the expressivity of earlier transformation systems. In particular, XSTEM's terminal cut-and-append action can be represented within the older Egothor patch executor, whereas a single Egothor/Radixor patch can preserve source characters between edits. The comparison treats later suffix-deletion and captured-span methods according to their actual transformation cores rather than using software-package citations as substitutes for algorithmic attribution.</p>
+<p><strong>Interpretation boundary.</strong> Policy closure is established only over the checked inventory; it is not a proof of unrestricted out-of-vocabulary transfer. The available artifacts do not support an equal-budget empirical comparison against every historical adaptive stemmer, and some original audit artifacts are incomplete. The prior-art analysis therefore establishes specific representational and operational distinctions, not universal dominance over every possible composed pipeline.</p>
+<p><strong>Why it matters.</strong> Radixor turns a standard compiled dictionary into a <strong>reusable, two-sidedly adaptable and verifiable lexical-policy substrate</strong>. This connects learned lexical edits to a deployable model whose realized conflation boundaries can be checked explicitly, rather than treating customization as an opaque post-processing exception list.</p>
+<hr />
 <h2 id="how-to-read-and-cite-the-series">How to read and cite the series</h2>
-<p>The seven papers are cumulative in <strong>scope</strong>, not cumulative in the sense that a later result silently broadens an earlier claim. For scientific use:</p>
+<p>The nine papers are cumulative in <strong>scope</strong>, not cumulative in the sense that a later result silently broadens an earlier claim. For scientific use:</p>
 <ul>
 <li>cite the individual paper for the frozen experiment, theorem, or analysis it reports;</li>
 <li>use the current documentation for present software behavior, API contracts, model catalogs, and continuously maintained benchmark pages;</li>
 <li>preserve each paper's stated population, reference-resource, metric, and implementation boundaries when quoting numerical results; and</li>
 <li>treat reproducibility artifacts, source identities, checksums, and explicit negative claims as part of the result rather than as supplementary marketing material.</li>
 </ul>
-<p>The resulting research program is intentionally modular: <strong>empirical linguistics, multi-objective evaluation, systems performance, data quality, and compiler correctness are tested separately and connected only where the evidence supports the connection.</strong></p>
+<p>The resulting research program is intentionally modular: <strong>empirical linguistics, multi-objective evaluation, systems performance, data quality, compiler correctness, retrieval effectiveness, and adaptive policy verification are tested separately and connected only where the evidence supports the connection.</strong></p>
 
 
 
@@ -3438,6 +3577,10 @@
         <script src="../assets/vendor/mermaid/mermaid-11.14.0.min.js"></script>
       
         <script src="../assets/javascripts/mermaid.js"></script>
+      
+        <script src="../assets/javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
       
     
   </body>
