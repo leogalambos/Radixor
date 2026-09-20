@@ -33,11 +33,15 @@ extra_css:
 extra_javascript:
   - assets/vendor/mermaid/mermaid-11.14.0.min.js
   - assets/javascripts/mermaid.js
+  - assets/javascripts/mathjax.js
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
 
 markdown_extensions:
   - admonition
   - attr_list
   - md_in_html
+  - pymdownx.arithmatex:
+      generic: true
   - pymdownx.details
   - pymdownx.highlight
   - pymdownx.superfences:
