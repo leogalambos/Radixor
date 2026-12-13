@@ -1,0 +1,531 @@
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-LTS
+# VM invoker: /usr/lib/jvm/temurin-21-jdk-amd64/bin/java
+# VM options: -Dfile.encoding=UTF-8 -Djava.io.tmpdir=/home/runner/work/Radixor/Radixor/build/tmp/jmh -Duser.country -Duser.language=en -Duser.variant
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.egothor.stemmer.benchmark.EnglishStemmerComparisonBenchmark.luceneEnglishMinimalStemFilter
+
+# Run progress: 0.00% complete, ETA 00:02:20
+# Fork: 1 of 1
+# Warmup Iteration   1: 101900401.700 ns/op
+# Warmup Iteration   2: 117103552.778 ns/op
+# Warmup Iteration   3: 84085602.083 ns/op
+Iteration   1: 108236015.300 ns/op
+Iteration   2: 87622556.750 ns/op
+Iteration   3: 91936865.417 ns/op
+Iteration   4: 85919485.167 ns/op
+Iteration   5: 89245212.583 ns/op
+
+
+Result "org.egothor.stemmer.benchmark.EnglishStemmerComparisonBenchmark.luceneEnglishMinimalStemFilter":
+  92592027.043 ±(99.9%) 34740364.753 ns/op [Average]
+  (min, avg, max) = (85919485.167, 92592027.043, 108236015.300), stdev = 9021962.404
+  CI (99.9%): [57851662.290, 127332391.797] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-LTS
+# VM invoker: /usr/lib/jvm/temurin-21-jdk-amd64/bin/java
+# VM options: -Dfile.encoding=UTF-8 -Djava.io.tmpdir=/home/runner/work/Radixor/Radixor/build/tmp/jmh -Duser.country -Duser.language=en -Duser.variant
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.egothor.stemmer.benchmark.EnglishStemmerComparisonBenchmark.luceneEnglishPossessiveFilter
+
+# Run progress: 5.71% complete, ETA 00:03:48
+# Fork: 1 of 1
+# Warmup Iteration   1: 93125484.364 ns/op
+# Warmup Iteration   2: 100886050.100 ns/op
+# Warmup Iteration   3: 84235114.917 ns/op
+Iteration   1: 69241191.533 ns/op
+Iteration   2: 72213080.500 ns/op
+Iteration   3: 76711206.929 ns/op
+Iteration   4: 74043805.500 ns/op
+Iteration   5: 78411651.385 ns/op
+
+
+Result "org.egothor.stemmer.benchmark.EnglishStemmerComparisonBenchmark.luceneEnglishPossessiveFilter":
+  74124187.169 ±(99.9%) 13960570.093 ns/op [Average]
+  (min, avg, max) = (69241191.533, 74124187.169, 78411651.385), stdev = 3625515.719
+  CI (99.9%): [60163617.076, 88084757.262] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-LTS
+# VM invoker: /usr/lib/jvm/temurin-21-jdk-amd64/bin/java
+# VM options: -Dfile.encoding=UTF-8 -Djava.io.tmpdir=/home/runner/work/Radixor/Radixor/build/tmp/jmh -Duser.country -Duser.language=en -Duser.variant
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.egothor.stemmer.benchmark.EnglishStemmerComparisonBenchmark.luceneKStemFilter
+
+# Run progress: 11.43% complete, ETA 00:03:31
+# Fork: 1 of 1
+# Warmup Iteration   1: 214218364.600 ns/op
+# Warmup Iteration   2: 143981906.750 ns/op
+# Warmup Iteration   3: 175382038.833 ns/op
+Iteration   1: 178321071.333 ns/op
+Iteration   2: 143298139.714 ns/op
+Iteration   3: 143200575.571 ns/op
+Iteration   4: 143186234.125 ns/op
+Iteration   5: 145257354.143 ns/op
+
+
+Result "org.egothor.stemmer.benchmark.EnglishStemmerComparisonBenchmark.luceneKStemFilter":
+  150652674.977 ±(99.9%) 59654551.723 ns/op [Average]
+  (min, avg, max) = (143186234.125, 150652674.977, 178321071.333), stdev = 15492097.641
+  CI (99.9%): [90998123.254, 210307226.700] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-LTS
+# VM invoker: /usr/lib/jvm/temurin-21-jdk-amd64/bin/java
+# VM options: -Dfile.encoding=UTF-8 -Djava.io.tmpdir=/home/runner/work/Radixor/Radixor/build/tmp/jmh -Duser.country -Duser.language=en -Duser.variant
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.egothor.stemmer.benchmark.EnglishStemmerComparisonBenchmark.lucenePorterStemFilter
+
+# Run progress: 17.14% complete, ETA 00:03:18
+# Fork: 1 of 1
+# Warmup Iteration   1: 138434475.375 ns/op
+# Warmup Iteration   2: 129677100.500 ns/op
+# Warmup Iteration   3: 151510470.571 ns/op
+Iteration   1: 114453547.444 ns/op
+Iteration   2: 109610125.200 ns/op
+Iteration   3: 115281941.444 ns/op
+Iteration   4: 115406422.444 ns/op
+Iteration   5: 116944419.667 ns/op
+
+
+Result "org.egothor.stemmer.benchmark.EnglishStemmerComparisonBenchmark.lucenePorterStemFilter":
+  114339291.240 ±(99.9%) 10752904.805 ns/op [Average]
+  (min, avg, max) = (109610125.200, 114339291.240, 116944419.667), stdev = 2792495.230
+  CI (99.9%): [103586386.435, 125092196.045] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-LTS
+# VM invoker: /usr/lib/jvm/temurin-21-jdk-amd64/bin/java
+# VM options: -Dfile.encoding=UTF-8 -Djava.io.tmpdir=/home/runner/work/Radixor/Radixor/build/tmp/jmh -Duser.country -Duser.language=en -Duser.variant
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.egothor.stemmer.benchmark.EnglishStemmerComparisonBenchmark.lucenePorterStemmerCopied
+
+# Run progress: 22.86% complete, ETA 00:03:03
+# Fork: 1 of 1
+# Warmup Iteration   1: 51246835.300 ns/op
+# Warmup Iteration   2: 46718049.909 ns/op
+# Warmup Iteration   3: 42169065.333 ns/op
+Iteration   1: 43504352.565 ns/op
+Iteration   2: 47240828.636 ns/op
+Iteration   3: 49652581.048 ns/op
+Iteration   4: 45048083.957 ns/op
+Iteration   5: 40428295.520 ns/op
+
+
+Result "org.egothor.stemmer.benchmark.EnglishStemmerComparisonBenchmark.lucenePorterStemmerCopied":
+  45174828.345 ±(99.9%) 13566998.650 ns/op [Average]
+  (min, avg, max) = (40428295.520, 45174828.345, 49652581.048), stdev = 3523306.466
+  CI (99.9%): [31607829.695, 58741826.995] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-LTS
+# VM invoker: /usr/lib/jvm/temurin-21-jdk-amd64/bin/java
+# VM options: -Dfile.encoding=UTF-8 -Djava.io.tmpdir=/home/runner/work/Radixor/Radixor/build/tmp/jmh -Duser.country -Duser.language=en -Duser.variant
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.egothor.stemmer.benchmark.EnglishStemmerComparisonBenchmark.opennlpPorterStemmer
+
+# Run progress: 28.57% complete, ETA 00:02:49
+# Fork: 1 of 1
+# Warmup Iteration   1: 50291624.050 ns/op
+# Warmup Iteration   2: 46812693.955 ns/op
+# Warmup Iteration   3: 47987099.095 ns/op
+Iteration   1: 56021831.056 ns/op
+Iteration   2: 47184712.409 ns/op
+Iteration   3: 42304977.458 ns/op
+Iteration   4: 42911298.208 ns/op
+Iteration   5: 45793336.682 ns/op
+
+
+Result "org.egothor.stemmer.benchmark.EnglishStemmerComparisonBenchmark.opennlpPorterStemmer":
+  46843231.163 ±(99.9%) 21224125.071 ns/op [Average]
+  (min, avg, max) = (42304977.458, 46843231.163, 56021831.056), stdev = 5511837.881
+  CI (99.9%): [25619106.092, 68067356.234] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-LTS
+# VM invoker: /usr/lib/jvm/temurin-21-jdk-amd64/bin/java
+# VM options: -Dfile.encoding=UTF-8 -Djava.io.tmpdir=/home/runner/work/Radixor/Radixor/build/tmp/jmh -Duser.country -Duser.language=en -Duser.variant
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.egothor.stemmer.benchmark.EnglishStemmerComparisonBenchmark.paiceHuskLancaster
+
+# Run progress: 34.28% complete, ETA 00:02:35
+# Fork: 1 of 1
+# Warmup Iteration   1: 535793109.000 ns/op
+# Warmup Iteration   2: 392272983.000 ns/op
+# Warmup Iteration   3: 309917556.750 ns/op
+Iteration   1: 318303878.250 ns/op
+Iteration   2: 309302609.000 ns/op
+Iteration   3: 317493172.250 ns/op
+Iteration   4: 310944036.000 ns/op
+Iteration   5: 299676912.500 ns/op
+
+
+Result "org.egothor.stemmer.benchmark.EnglishStemmerComparisonBenchmark.paiceHuskLancaster":
+  311144121.600 ±(99.9%) 28975977.029 ns/op [Average]
+  (min, avg, max) = (299676912.500, 311144121.600, 318303878.250), stdev = 7524969.217
+  CI (99.9%): [282168144.571, 340120098.629] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-LTS
+# VM invoker: /usr/lib/jvm/temurin-21-jdk-amd64/bin/java
+# VM options: -Dfile.encoding=UTF-8 -Djava.io.tmpdir=/home/runner/work/Radixor/Radixor/build/tmp/jmh -Duser.country -Duser.language=en -Duser.variant
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.egothor.stemmer.benchmark.EnglishStemmerComparisonBenchmark.radixorUsUkProfiPreferredStem
+
+# Run progress: 40.00% complete, ETA 00:02:24
+# Fork: 1 of 1
+# Warmup Iteration   1: 49308395.381 ns/op
+# Warmup Iteration   2: 41011255.400 ns/op
+# Warmup Iteration   3: 37147086.704 ns/op
+Iteration   1: 36827319.857 ns/op
+Iteration   2: 39516881.346 ns/op
+Iteration   3: 36915365.643 ns/op
+Iteration   4: 36296847.036 ns/op
+Iteration   5: 39718923.077 ns/op
+
+
+Result "org.egothor.stemmer.benchmark.EnglishStemmerComparisonBenchmark.radixorUsUkProfiPreferredStem":
+  37855067.392 ±(99.9%) 6269263.016 ns/op [Average]
+  (min, avg, max) = (36296847.036, 37855067.392, 39718923.077), stdev = 1628107.696
+  CI (99.9%): [31585804.376, 44124330.408] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-LTS
+# VM invoker: /usr/lib/jvm/temurin-21-jdk-amd64/bin/java
+# VM options: -Dfile.encoding=UTF-8 -Djava.io.tmpdir=/home/runner/work/Radixor/Radixor/build/tmp/jmh -Duser.country -Duser.language=en -Duser.variant
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.egothor.stemmer.benchmark.EnglishStemmerComparisonBenchmark.snowballEnglishPorter2
+
+# Run progress: 45.71% complete, ETA 00:02:10
+# Fork: 1 of 1
+# Warmup Iteration   1: 127042547.625 ns/op
+# Warmup Iteration   2: 90960532.364 ns/op
+# Warmup Iteration   3: 99086672.636 ns/op
+Iteration   1: 98783761.909 ns/op
+Iteration   2: 88647736.083 ns/op
+Iteration   3: 88663659.667 ns/op
+Iteration   4: 92780796.182 ns/op
+Iteration   5: 90644628.750 ns/op
+
+
+Result "org.egothor.stemmer.benchmark.EnglishStemmerComparisonBenchmark.snowballEnglishPorter2":
+  91904116.518 ±(99.9%) 16198923.954 ns/op [Average]
+  (min, avg, max) = (88647736.083, 91904116.518, 98783761.909), stdev = 4206809.109
+  CI (99.9%): [75705192.564, 108103040.472] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-LTS
+# VM invoker: /usr/lib/jvm/temurin-21-jdk-amd64/bin/java
+# VM options: -Dfile.encoding=UTF-8 -Djava.io.tmpdir=/home/runner/work/Radixor/Radixor/build/tmp/jmh -Duser.country -Duser.language=en -Duser.variant
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.egothor.stemmer.benchmark.EnglishStemmerComparisonBenchmark.snowballOriginalPorter
+
+# Run progress: 51.42% complete, ETA 00:01:56
+# Fork: 1 of 1
+# Warmup Iteration   1: 75816426.071 ns/op
+# Warmup Iteration   2: 65205221.063 ns/op
+# Warmup Iteration   3: 72922172.786 ns/op
+Iteration   1: 72109109.286 ns/op
+Iteration   2: 72887415.143 ns/op
+Iteration   3: 63491022.750 ns/op
+Iteration   4: 63559640.750 ns/op
+Iteration   5: 63553148.938 ns/op
+
+
+Result "org.egothor.stemmer.benchmark.EnglishStemmerComparisonBenchmark.snowballOriginalPorter":
+  67120067.373 ±(99.9%) 18935064.268 ns/op [Average]
+  (min, avg, max) = (63491022.750, 67120067.373, 72887415.143), stdev = 4917376.060
+  CI (99.9%): [48185003.105, 86055131.641] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-LTS
+# VM invoker: /usr/lib/jvm/temurin-21-jdk-amd64/bin/java
+# VM options: -Dfile.encoding=UTF-8 -Djava.io.tmpdir=/home/runner/work/Radixor/Radixor/build/tmp/jmh -Duser.country -Duser.language=en -Duser.variant
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 10 s each
+# Measurement: 5 iterations, 1 ms each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.egothor.stemmer.benchmark.EnglishStemmerComparisonBenchmarkQuality.radixorUsUkProfiPreferredStemAccuracy
+
+# Run progress: 57.14% complete, ETA 00:01:42
+# Fork: 1 of 1
+# Warmup Iteration   1: 90040305.063 ns/op
+# Warmup Iteration   2: 94518498.104 ns/op
+# Warmup Iteration   3: 93706121.804 ns/op
+Iteration   1: 99908663.000 ns/op
+                 changedCorrectMatches:  204599.000 #
+                 changedEvaluatedTokens: 208540.000 #
+                 correctMatches:         979039.000 #
+                 evaluatedTokens:        1002414.000 #
+                 rootEvaluatedTokens:    793874.000 #
+                 rootPreservedMatches:   774440.000 #
+
+Iteration   2: 93845374.000 ns/op
+                 changedCorrectMatches:  204599.000 #
+                 changedEvaluatedTokens: 208540.000 #
+                 correctMatches:         979039.000 #
+                 evaluatedTokens:        1002414.000 #
+                 rootEvaluatedTokens:    793874.000 #
+                 rootPreservedMatches:   774440.000 #
+
+Iteration   3: 94155389.000 ns/op
+                 changedCorrectMatches:  204599.000 #
+                 changedEvaluatedTokens: 208540.000 #
+                 correctMatches:         979039.000 #
+                 evaluatedTokens:        1002414.000 #
+                 rootEvaluatedTokens:    793874.000 #
+                 rootPreservedMatches:   774440.000 #
+
+Iteration   4: 94573760.000 ns/op
+                 changedCorrectMatches:  204599.000 #
+                 changedEvaluatedTokens: 208540.000 #
+                 correctMatches:         979039.000 #
+                 evaluatedTokens:        1002414.000 #
+                 rootEvaluatedTokens:    793874.000 #
+                 rootPreservedMatches:   774440.000 #
+
+Iteration   5: 91998528.000 ns/op
+                 changedCorrectMatches:  204599.000 #
+                 changedEvaluatedTokens: 208540.000 #
+                 correctMatches:         979039.000 #
+                 evaluatedTokens:        1002414.000 #
+                 rootEvaluatedTokens:    793874.000 #
+                 rootPreservedMatches:   774440.000 #
+
+
+
+Result "org.egothor.stemmer.benchmark.EnglishStemmerComparisonBenchmarkQuality.radixorUsUkProfiPreferredStemAccuracy":
+  94896342.800 ±(99.9%) 11435552.202 ns/op [Average]
+  (min, avg, max) = (91998528.000, 94896342.800, 99908663.000), stdev = 2969776.592
+  CI (99.9%): [83460790.598, 106331895.002] (assumes normal distribution)
+
+Secondary result "org.egothor.stemmer.benchmark.EnglishStemmerComparisonBenchmarkQuality.radixorUsUkProfiPreferredStemAccuracy:changedCorrectMatches":
+  1022995.000 ±(99.9%) 0.001 # [Sum]
+  (min, avg, max) = (204599.000, 204599.000, 204599.000), stdev = 0.001
+  CI (99.9%): [1022995.000, 1022995.000] (assumes normal distribution)
+
+Secondary result "org.egothor.stemmer.benchmark.EnglishStemmerComparisonBenchmarkQuality.radixorUsUkProfiPreferredStemAccuracy:changedEvaluatedTokens":
+  1042700.000 ±(99.9%) 0.001 # [Sum]
+  (min, avg, max) = (208540.000, 208540.000, 208540.000), stdev = 0.001
+  CI (99.9%): [1042700.000, 1042700.000] (assumes normal distribution)
+
+Secondary result "org.egothor.stemmer.benchmark.EnglishStemmerComparisonBenchmarkQuality.radixorUsUkProfiPreferredStemAccuracy:correctMatches":
+  4895195.000 ±(99.9%) 0.001 # [Sum]
+  (min, avg, max) = (979039.000, 979039.000, 979039.000), stdev = 0.001
+  CI (99.9%): [4895195.000, 4895195.000] (assumes normal distribution)
+
+Secondary result "org.egothor.stemmer.benchmark.EnglishStemmerComparisonBenchmarkQuality.radixorUsUkProfiPreferredStemAccuracy:evaluatedTokens":
+  5012070.000 ±(99.9%) 0.001 # [Sum]
+  (min, avg, max) = (1002414.000, 1002414.000, 1002414.000), stdev = 0.001
+  CI (99.9%): [5012070.000, 5012070.000] (assumes normal distribution)
+
+Secondary result "org.egothor.stemmer.benchmark.EnglishStemmerComparisonBenchmarkQuality.radixorUsUkProfiPreferredStemAccuracy:rootEvaluatedTokens":
+  3969370.000 ±(99.9%) 0.001 # [Sum]
+  (min, avg, max) = (793874.000, 793874.000, 793874.000), stdev = 0.001
+  CI (99.9%): [3969370.000, 3969370.000] (assumes normal distribution)
+
+Secondary result "org.egothor.stemmer.benchmark.EnglishStemmerComparisonBenchmarkQuality.radixorUsUkProfiPreferredStemAccuracy:rootPreservedMatches":
+  3872200.000 ±(99.9%) 0.001 # [Sum]
+  (min, avg, max) = (774440.000, 774440.000, 774440.000), stdev = 0.001
+  CI (99.9%): [3872200.000, 3872200.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-LTS
+# VM invoker: /usr/lib/jvm/temurin-21-jdk-amd64/bin/java
+# VM options: -Dfile.encoding=UTF-8 -Djava.io.tmpdir=/home/runner/work/Radixor/Radixor/build/tmp/jmh -Duser.country -Duser.language=en -Duser.variant
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 10 s each
+# Measurement: 5 iterations, 1 ms each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.egothor.stemmer.benchmark.EnglishStemmerComparisonBenchmarkQuality.snowballOriginalPorterAccuracy
+
+# Run progress: 78.57% complete, ETA 00:00:46
+# Fork: 1 of 1
+# Warmup Iteration   1: 259376018.769 ns/op
+# Warmup Iteration   2: 238729873.333 ns/op
+# Warmup Iteration   3: 238498861.071 ns/op
+Iteration   1: 236486915.000 ns/op
+                 changedCorrectMatches:  97207.000 #
+                 changedEvaluatedTokens: 208540.000 #
+                 correctMatches:         397019.000 #
+                 evaluatedTokens:        1002414.000 #
+                 rootEvaluatedTokens:    793874.000 #
+                 rootPreservedMatches:   299812.000 #
+
+Iteration   2: 236391106.000 ns/op
+                 changedCorrectMatches:  97207.000 #
+                 changedEvaluatedTokens: 208540.000 #
+                 correctMatches:         397019.000 #
+                 evaluatedTokens:        1002414.000 #
+                 rootEvaluatedTokens:    793874.000 #
+                 rootPreservedMatches:   299812.000 #
+
+Iteration   3: 239215198.000 ns/op
+                 changedCorrectMatches:  97207.000 #
+                 changedEvaluatedTokens: 208540.000 #
+                 correctMatches:         397019.000 #
+                 evaluatedTokens:        1002414.000 #
+                 rootEvaluatedTokens:    793874.000 #
+                 rootPreservedMatches:   299812.000 #
+
+Iteration   4: 236512934.000 ns/op
+                 changedCorrectMatches:  97207.000 #
+                 changedEvaluatedTokens: 208540.000 #
+                 correctMatches:         397019.000 #
+                 evaluatedTokens:        1002414.000 #
+                 rootEvaluatedTokens:    793874.000 #
+                 rootPreservedMatches:   299812.000 #
+
+Iteration   5: 242910272.000 ns/op
+                 changedCorrectMatches:  97207.000 #
+                 changedEvaluatedTokens: 208540.000 #
+                 correctMatches:         397019.000 #
+                 evaluatedTokens:        1002414.000 #
+                 rootEvaluatedTokens:    793874.000 #
+                 rootPreservedMatches:   299812.000 #
+
+
+
+Result "org.egothor.stemmer.benchmark.EnglishStemmerComparisonBenchmarkQuality.snowballOriginalPorterAccuracy":
+  238303285.000 ±(99.9%) 10928114.536 ns/op [Average]
+  (min, avg, max) = (236391106.000, 238303285.000, 242910272.000), stdev = 2837996.641
+  CI (99.9%): [227375170.464, 249231399.536] (assumes normal distribution)
+
+Secondary result "org.egothor.stemmer.benchmark.EnglishStemmerComparisonBenchmarkQuality.snowballOriginalPorterAccuracy:changedCorrectMatches":
+  486035.000 ±(99.9%) 0.001 # [Sum]
+  (min, avg, max) = (97207.000, 97207.000, 97207.000), stdev = 0.001
+  CI (99.9%): [486035.000, 486035.000] (assumes normal distribution)
+
+Secondary result "org.egothor.stemmer.benchmark.EnglishStemmerComparisonBenchmarkQuality.snowballOriginalPorterAccuracy:changedEvaluatedTokens":
+  1042700.000 ±(99.9%) 0.001 # [Sum]
+  (min, avg, max) = (208540.000, 208540.000, 208540.000), stdev = 0.001
+  CI (99.9%): [1042700.000, 1042700.000] (assumes normal distribution)
+
+Secondary result "org.egothor.stemmer.benchmark.EnglishStemmerComparisonBenchmarkQuality.snowballOriginalPorterAccuracy:correctMatches":
+  1985095.000 ±(99.9%) 0.001 # [Sum]
+  (min, avg, max) = (397019.000, 397019.000, 397019.000), stdev = 0.001
+  CI (99.9%): [1985095.000, 1985095.000] (assumes normal distribution)
+
+Secondary result "org.egothor.stemmer.benchmark.EnglishStemmerComparisonBenchmarkQuality.snowballOriginalPorterAccuracy:evaluatedTokens":
+  5012070.000 ±(99.9%) 0.001 # [Sum]
+  (min, avg, max) = (1002414.000, 1002414.000, 1002414.000), stdev = 0.001
+  CI (99.9%): [5012070.000, 5012070.000] (assumes normal distribution)
+
+Secondary result "org.egothor.stemmer.benchmark.EnglishStemmerComparisonBenchmarkQuality.snowballOriginalPorterAccuracy:rootEvaluatedTokens":
+  3969370.000 ±(99.9%) 0.001 # [Sum]
+  (min, avg, max) = (793874.000, 793874.000, 793874.000), stdev = 0.001
+  CI (99.9%): [3969370.000, 3969370.000] (assumes normal distribution)
+
+Secondary result "org.egothor.stemmer.benchmark.EnglishStemmerComparisonBenchmarkQuality.snowballOriginalPorterAccuracy:rootPreservedMatches":
+  1499060.000 ±(99.9%) 0.001 # [Sum]
+  (min, avg, max) = (299812.000, 299812.000, 299812.000), stdev = 0.001
+  CI (99.9%): [1499060.000, 1499060.000] (assumes normal distribution)
+
+
+# Run complete. Total time: 00:03:28
+
+REMEMBER: The numbers below are just data. To gain reusable insights, you need to follow up on
+why the numbers are the way they are. Use profilers (see -prof, -lprof), design factorial
+experiments, perform baseline and negative tests that provide experimental control, make sure
+the benchmarking environment is safe on JVM/OS/HW level, ask for reviews from the domain experts.
+Do not assume the numbers tell you what you want them to tell.
+
+NOTE: Current JVM experimentally supports Compiler Blackholes, and they are in use. Please exercise
+extra caution when trusting the results, look into the generated code to check the benchmark still
+works, and factor in a small probability of new VM bugs. Additionally, while comparisons between
+different JVMs are already problematic, the performance difference caused by different Blackhole
+modes can be very significant. Please make sure you use the consistent Blackhole mode for comparisons.
+
+Benchmark                                                                                              Mode  Cnt          Score          Error  Units
+EnglishStemmerComparisonBenchmark.luceneEnglishMinimalStemFilter                                       avgt    5   92592027.043 ± 34740364.753  ns/op
+EnglishStemmerComparisonBenchmark.luceneEnglishPossessiveFilter                                        avgt    5   74124187.169 ± 13960570.093  ns/op
+EnglishStemmerComparisonBenchmark.luceneKStemFilter                                                    avgt    5  150652674.977 ± 59654551.723  ns/op
+EnglishStemmerComparisonBenchmark.lucenePorterStemFilter                                               avgt    5  114339291.240 ± 10752904.805  ns/op
+EnglishStemmerComparisonBenchmark.lucenePorterStemmerCopied                                            avgt    5   45174828.345 ± 13566998.650  ns/op
+EnglishStemmerComparisonBenchmark.opennlpPorterStemmer                                                 avgt    5   46843231.163 ± 21224125.071  ns/op
+EnglishStemmerComparisonBenchmark.paiceHuskLancaster                                                   avgt    5  311144121.600 ± 28975977.029  ns/op
+EnglishStemmerComparisonBenchmark.radixorUsUkProfiPreferredStem                                        avgt    5   37855067.392 ±  6269263.016  ns/op
+EnglishStemmerComparisonBenchmark.snowballEnglishPorter2                                               avgt    5   91904116.518 ± 16198923.954  ns/op
+EnglishStemmerComparisonBenchmark.snowballOriginalPorter                                               avgt    5   67120067.373 ± 18935064.268  ns/op
+EnglishStemmerComparisonBenchmarkQuality.radixorUsUkProfiPreferredStemAccuracy                         avgt    5   94896342.800 ± 11435552.202  ns/op
+EnglishStemmerComparisonBenchmarkQuality.radixorUsUkProfiPreferredStemAccuracy:changedCorrectMatches   avgt    5    1022995.000                     #
+EnglishStemmerComparisonBenchmarkQuality.radixorUsUkProfiPreferredStemAccuracy:changedEvaluatedTokens  avgt    5    1042700.000                     #
+EnglishStemmerComparisonBenchmarkQuality.radixorUsUkProfiPreferredStemAccuracy:correctMatches          avgt    5    4895195.000                     #
+EnglishStemmerComparisonBenchmarkQuality.radixorUsUkProfiPreferredStemAccuracy:evaluatedTokens         avgt    5    5012070.000                     #
+EnglishStemmerComparisonBenchmarkQuality.radixorUsUkProfiPreferredStemAccuracy:rootEvaluatedTokens     avgt    5    3969370.000                     #
+EnglishStemmerComparisonBenchmarkQuality.radixorUsUkProfiPreferredStemAccuracy:rootPreservedMatches    avgt    5    3872200.000                     #
+EnglishStemmerComparisonBenchmarkQuality.snowballOriginalPorterAccuracy                                avgt    5  238303285.000 ± 10928114.536  ns/op
+EnglishStemmerComparisonBenchmarkQuality.snowballOriginalPorterAccuracy:changedCorrectMatches          avgt    5     486035.000                     #
+EnglishStemmerComparisonBenchmarkQuality.snowballOriginalPorterAccuracy:changedEvaluatedTokens         avgt    5    1042700.000                     #
+EnglishStemmerComparisonBenchmarkQuality.snowballOriginalPorterAccuracy:correctMatches                 avgt    5    1985095.000                     #
+EnglishStemmerComparisonBenchmarkQuality.snowballOriginalPorterAccuracy:evaluatedTokens                avgt    5    5012070.000                     #
+EnglishStemmerComparisonBenchmarkQuality.snowballOriginalPorterAccuracy:rootEvaluatedTokens            avgt    5    3969370.000                     #
+EnglishStemmerComparisonBenchmarkQuality.snowballOriginalPorterAccuracy:rootPreservedMatches           avgt    5    1499060.000                     #
+
+Benchmark result is saved to /home/runner/work/Radixor/Radixor/build/reports/jmh/jmh-results.csv

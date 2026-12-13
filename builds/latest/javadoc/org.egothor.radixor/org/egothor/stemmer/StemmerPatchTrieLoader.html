@@ -1686,7 +1686,10 @@ loadScripts(document, 'script');</script>
  Serialized patch commands are compiled while the binary graph is read, so the
  returned trie is materialized directly without an intermediate
  <code>FrequencyTrie&lt;String&gt;</code> or a second node graph.
- </p></div>
+ </p>
+
+ Supports v7 dictionary tries and Radixor v8 tries, selected by the
+ file header.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>path</code> - path to the compressed binary trie file</dd>
@@ -1745,7 +1748,13 @@ loadScripts(document, 'script');</script>
  <p>
  Serialized patch commands are compiled directly into the final node graph.
  The dense lookup override is applied during that graph materialization.
- </p></div>
+ </p>
+
+ Supports v7 dictionary tries and Radixor v8 tries, selected by the
+ file header.
+
+ The dense lookup span override applies to dictionary tries. Version 8
+ uses its own edge layout.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>path</code> - path to the compressed binary trie file</dd>
@@ -1797,7 +1806,10 @@ loadScripts(document, 'script');</script>
  <p>
  Serialized patch commands are compiled while the binary graph is read, so no
  intermediate String-valued trie is constructed.
- </p></div>
+ </p>
+
+ Supports v7 dictionary tries and Radixor v8 tries, selected by the
+ file header.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>fileName</code> - file name or path string</dd>
@@ -1856,7 +1868,13 @@ loadScripts(document, 'script');</script>
  <p>
  Serialized patch commands are compiled directly into the final node graph.
  The dense lookup override is applied during that graph materialization.
- </p></div>
+ </p>
+
+ Supports v7 dictionary tries and Radixor v8 tries, selected by the
+ file header.
+
+ The dense lookup span override applies to dictionary tries. Version 8
+ uses its own edge layout.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>fileName</code> - file name or path string</dd>
@@ -1907,7 +1925,12 @@ loadScripts(document, 'script');</script>
  Serialized patch commands are compiled while the binary graph is read, so the
  returned trie is materialized directly without an intermediate
  <code>FrequencyTrie&lt;String&gt;</code> or graph-mapping pass.
- </p></div>
+ </p>
+
+ Supports v7 dictionary tries and Radixor v8 tries, selected by the
+ file header.
+
+ This method closes the source stream.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>inputStream</code> - source input stream</dd>

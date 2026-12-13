@@ -107,7 +107,10 @@ loadScripts(document, 'script');</script>
  Reconstruction operates on the compiled form. Therefore, if the compiled trie
  was produced using a reduction mode that merged semantically equivalent
  subtrees, the recreated builder reflects that reduced compiled state rather
- than the exact original unreduced insertion history.</div>
+ than the exact original unreduced insertion history.
+
+ <p>The dictionary graph operations in this class require a dictionary trie.
+ Compiled Radixor v8 tries support lookup through <a href="FrequencyTrie.html" title="class in org.egothor.stemmer"><code>FrequencyTrie</code></a>.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">

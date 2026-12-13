@@ -97,7 +97,7 @@ loadScripts(document, 'script');</script>
 <dd><code>V</code> - value type</dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name type-name-label">FrequencyTrie&lt;V&gt;</span>
+<div class="type-signature"><span class="modifiers">public sealed class </span><span class="element-name type-name-label">FrequencyTrie&lt;V&gt;</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">Read-only trie mapping <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link"><code>String</code></a> keys to one or more values with
  frequency tracking.
@@ -133,6 +133,15 @@ loadScripts(document, 'script');</script>
  <a href="#withLookupMode(org.egothor.stemmer.LookupMode)">lookup-mode view</a> shares the same
  compiled node graph and changes only which applicable node or nodes a read
  selects. Returned arrays and collections are caller-owned or immutable.
+ </p>
+
+ <p>
+ A compiled Radixor v8 trie supplies one patch for each key in its compiled
+ domain, regardless of lookup mode. Its grammar operates on the original
+ key, including for the normalized lookup methods. Lookups that evaluate a key
+ beyond <a href="#maxInputLength()"><code>maxInputLength()</code></a> throw <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link"><code>IllegalArgumentException</code></a>.
+ Dictionary graph serialization and <a href="FrequencyTrieBuilders.html" title="class in org.egothor.stemmer"><code>FrequencyTrieBuilders</code></a> graph
+ operations require a dictionary trie.
  </p></div>
 </section>
 <section class="summary">
@@ -290,46 +299,51 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the read-time command-selection policy of this trie.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TrieMetadata.html" title="class in org.egothor.stemmer">TrieMetadata</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#metadata()" class="member-name-link">metadata</a>()</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#maxInputLength()" class="member-name-link">maxInputLength</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the maximum original key length covered by this trie's compilation.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TrieMetadata.html" title="class in org.egothor.stemmer">TrieMetadata</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#metadata()" class="member-name-link">metadata</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns immutable persisted metadata associated with this trie.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static &lt;V&gt;&nbsp;<a href="FrequencyTrie.html" title="class in org.egothor.stemmer">FrequencyTrie</a><wbr>&lt;V&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#readFrom(java.io.InputStream,java.util.function.IntFunction,org.egothor.stemmer.FrequencyTrie.ValueStreamCodec)" class="member-name-link">readFrom</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/InputStream.html" title="class or interface in java.io" class="external-link">InputStream</a>&nbsp;inputStream,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static &lt;V&gt;&nbsp;<a href="FrequencyTrie.html" title="class in org.egothor.stemmer">FrequencyTrie</a><wbr>&lt;V&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#readFrom(java.io.InputStream,java.util.function.IntFunction,org.egothor.stemmer.FrequencyTrie.ValueStreamCodec)" class="member-name-link">readFrom</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/InputStream.html" title="class or interface in java.io" class="external-link">InputStream</a>&nbsp;inputStream,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/function/IntFunction.html" title="class or interface in java.util.function" class="external-link">IntFunction</a>&lt;V[]&gt;&nbsp;arrayFactory,
  <a href="FrequencyTrie.ValueStreamCodec.html" title="interface in org.egothor.stemmer">FrequencyTrie.ValueStreamCodec</a>&lt;V&gt;&nbsp;valueCodec)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Reads a compiled trie from the supplied input stream.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static &lt;V&gt;&nbsp;<a href="FrequencyTrie.html" title="class in org.egothor.stemmer">FrequencyTrie</a><wbr>&lt;V&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#readFrom(java.io.InputStream,java.util.function.IntFunction,org.egothor.stemmer.FrequencyTrie.ValueStreamCodec,int)" class="member-name-link">readFrom</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/InputStream.html" title="class or interface in java.io" class="external-link">InputStream</a>&nbsp;inputStream,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static &lt;V&gt;&nbsp;<a href="FrequencyTrie.html" title="class in org.egothor.stemmer">FrequencyTrie</a><wbr>&lt;V&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#readFrom(java.io.InputStream,java.util.function.IntFunction,org.egothor.stemmer.FrequencyTrie.ValueStreamCodec,int)" class="member-name-link">readFrom</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/InputStream.html" title="class or interface in java.io" class="external-link">InputStream</a>&nbsp;inputStream,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/function/IntFunction.html" title="class or interface in java.util.function" class="external-link">IntFunction</a>&lt;V[]&gt;&nbsp;arrayFactory,
  <a href="FrequencyTrie.ValueStreamCodec.html" title="interface in org.egothor.stemmer">FrequencyTrie.ValueStreamCodec</a>&lt;V&gt;&nbsp;valueCodec,
  int&nbsp;maxExpandedIndex)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Reads a compiled trie from the supplied input stream, optionally overriding
  dense child-index span configuration.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#size()" class="member-name-link">size</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#size()" class="member-name-link">size</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the number of canonical compiled nodes reachable from the root.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="WordTraversalDirection.html" title="enum class in org.egothor.stemmer">WordTraversalDirection</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#traversalDirection()" class="member-name-link">traversalDirection</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="WordTraversalDirection.html" title="enum class in org.egothor.stemmer">WordTraversalDirection</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#traversalDirection()" class="member-name-link">traversalDirection</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the logical key traversal direction used by this trie.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="FrequencyTrie.html" title="class in org.egothor.stemmer">FrequencyTrie</a><wbr>&lt;<a href="FrequencyTrie.html" title="type parameter in FrequencyTrie">V</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withLookupMode(org.egothor.stemmer.LookupMode)" class="member-name-link">withLookupMode</a><wbr>(<a href="LookupMode.html" title="enum class in org.egothor.stemmer">LookupMode</a>&nbsp;mode)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="FrequencyTrie.html" title="class in org.egothor.stemmer">FrequencyTrie</a><wbr>&lt;<a href="FrequencyTrie.html" title="type parameter in FrequencyTrie">V</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withLookupMode(org.egothor.stemmer.LookupMode)" class="member-name-link">withLookupMode</a><wbr>(<a href="LookupMode.html" title="enum class in org.egothor.stemmer">LookupMode</a>&nbsp;mode)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns a view of this trie that selects commands according to <code>mode</code>.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writeTo(java.io.OutputStream,org.egothor.stemmer.FrequencyTrie.ValueStreamCodec)" class="member-name-link">writeTo</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/OutputStream.html" title="class or interface in java.io" class="external-link">OutputStream</a>&nbsp;outputStream,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writeTo(java.io.OutputStream,org.egothor.stemmer.FrequencyTrie.ValueStreamCodec)" class="member-name-link">writeTo</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/OutputStream.html" title="class or interface in java.io" class="external-link">OutputStream</a>&nbsp;outputStream,
  <a href="FrequencyTrie.ValueStreamCodec.html" title="interface in org.egothor.stemmer">FrequencyTrie.ValueStreamCodec</a>&lt;<a href="FrequencyTrie.html" title="type parameter in FrequencyTrie">V</a>&gt;&nbsp;valueCodec)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Writes this compiled trie to the supplied output stream.</div>
 </div>
 </div>
@@ -392,6 +406,18 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>current trie stream format version</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="maxInputLength()">
+<h3>maxInputLength</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">maxInputLength</span>()</div>
+<div class="block">Returns the maximum original key length covered by this trie's compilation.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the bound in UTF-16 code units, or <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Integer.html#MAX_VALUE" title="class or interface in java.lang" class="external-link"><code>Integer.MAX_VALUE</code></a> when
+         the trie declares no limit</dd>
 </dl>
 </section>
 </li>
@@ -839,7 +865,7 @@ loadScripts(document, 'script');</script>
 <dd><code>valueCodec</code> - codec used to write values</dd>
 <dt>Throws:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/NullPointerException.html" title="class or interface in java.lang" class="external-link">NullPointerException</a></code> - if any argument is <code>null</code></dd>
-<dd><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></code> - if writing fails</dd>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></code> - if writing fails or this is a Radixor v8 trie</dd>
 </dl>
 </section>
 </li>
