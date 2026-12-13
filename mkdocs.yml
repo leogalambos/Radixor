@@ -95,7 +95,6 @@ nav:
           - Candidate evaluation: benchmarks/reference/candidates.md
 
   - Integrate:
-      - Compile a Snowball grammar: snowball-tries.md
       - Java:
           - Production integration: quick-start.md
           - Integration lifecycle: integration-deep-dive.md
@@ -106,6 +105,7 @@ nav:
           - Extending and persistence: programmatic-extending-and-persistence.md
           - Migration guide: migration-and-backward-compatibility.md
           - CLI compilation: cli-compilation.md
+          - Optional Snowball grammar compilation: snowball-tries.md
       - Python runtimes:
           - Compare Python runtimes: python/index.md
           - Python (PyO3):
