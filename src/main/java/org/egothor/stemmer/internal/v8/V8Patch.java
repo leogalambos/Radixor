@@ -1,14 +1,45 @@
-/*
+/*******************************************************************************
  * Copyright (C) 2026, Leo Galambos
- * SPDX-License-Identifier: BSD-3-Clause
- */
+ * All rights reserved.
+ *
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions are met:
+ *
+ * 1. Redistributions of source code must retain the above copyright notice,
+ *    this list of conditions and the following disclaimer.
+ *
+ * 2. Redistributions in binary form must reproduce the above copyright notice,
+ *    this list of conditions and the following disclaimer in the documentation
+ *    and/or other materials provided with the distribution.
+ *
+ * 3. Neither the name of the copyright holder nor the names of its contributors
+ *    may be used to endorse or promote products derived from this software
+ *    without specific prior written permission.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+ * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+ * IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ * ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE
+ * LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+ * CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+ * SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+ * INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+ * CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ * ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+ * POSSIBILITY OF SUCH DAMAGE.
+ ******************************************************************************/
 package org.egothor.stemmer.internal.v8;
 
 import java.io.IOException;
 import org.egothor.stemmer.CompiledPatchCommand;
 import org.egothor.stemmer.WordTraversalDirection;
 
+/** Holds a validated backward patch and the lengths required to apply it. */
 final class V8Patch {
+
+    private static final String NO_OPERATION = "Na";
+    private static final char FIRST_COUNT_ARGUMENT = 'a';
+    private static final char DELETE = 'D';
 
     private final int consumed;
     private final int lengthDelta;
@@ -20,8 +51,8 @@ final class V8Patch {
         this.command = command;
     }
 
-    static V8Patch compile(final String value) throws IOException {
-        if (value.equals("Na")) {
+    /* default */ static V8Patch compile(final String value) throws IOException {
+        if (NO_OPERATION.equals(value)) {
             return new V8Patch(0, 0, null);
         }
         if (value.isEmpty() || (value.length() & 1) != 0) {
@@ -34,13 +65,13 @@ final class V8Patch {
             final char opcode = value.charAt(offset);
             final char operand = value.charAt(offset + 1);
             switch (opcode) {
-                case '-', 'D' -> {
-                    if (operand < 'a') {
+                case '-', DELETE -> {
+                    if (operand < FIRST_COUNT_ARGUMENT) {
                         throw new IOException("Radixor v8 patch has an invalid count operand.");
                     }
-                    final int count = operand - 'a' + 1;
+                    final int count = operand - FIRST_COUNT_ARGUMENT + 1;
                     consumed += count;
-                    if (opcode == 'D') {
+                    if (opcode == DELETE) {
                         lengthDelta -= count;
                         changes = true;
                     }
@@ -62,7 +93,7 @@ final class V8Patch {
         return new V8Patch(consumed, lengthDelta, command);
     }
 
-    String apply(final String key, final int lengthCap) {
+    /* default */ String apply(final String key, final int lengthCap) {
         final long length = (long) key.length() + this.lengthDelta;
         if (this.consumed > key.length() || length > lengthCap) {
             throw new IllegalStateException("Radixor v8 patch cannot be applied within the compiled bounds.");

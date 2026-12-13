@@ -1,7 +1,33 @@
-/*
+/*******************************************************************************
  * Copyright (C) 2026, Leo Galambos
- * SPDX-License-Identifier: BSD-3-Clause
- */
+ * All rights reserved.
+ *
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions are met:
+ *
+ * 1. Redistributions of source code must retain the above copyright notice,
+ *    this list of conditions and the following disclaimer.
+ *
+ * 2. Redistributions in binary form must reproduce the above copyright notice,
+ *    this list of conditions and the following disclaimer in the documentation
+ *    and/or other materials provided with the distribution.
+ *
+ * 3. Neither the name of the copyright holder nor the names of its contributors
+ *    may be used to endorse or promote products derived from this software
+ *    without specific prior written permission.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+ * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+ * IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ * ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE
+ * LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+ * CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+ * SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+ * INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+ * CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ * ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+ * POSSIBILITY OF SUCH DAMAGE.
+ ******************************************************************************/
 package org.egothor.stemmer.internal.v8;
 
 import java.util.Arrays;
@@ -13,6 +39,7 @@ import org.egothor.stemmer.internal.v8.V8RewriteFilter.Rule;
 /** Immutable one-unit dispatch compiled from a context-free rewrite pass. */
 final class V8ScalarRewrite {
 
+    private static final char NO_REPLACEMENT = '\0';
     private static final int PAGE_BITS = Byte.SIZE;
     private static final int PAGE_SIZE = 1 << PAGE_BITS;
     private static final int MAX_RULES = 256;
@@ -34,7 +61,7 @@ final class V8ScalarRewrite {
         this.rewriteLimit = rewriteLimit;
     }
 
-    static V8ScalarRewrite tryCreate(final Rule[] rules, final int rewriteLimit, final LongPredicate reserveBytes) {
+    /* default */ static V8ScalarRewrite tryCreate(final Rule[] rules, final int rewriteLimit, final LongPredicate reserveBytes) {
         if (rules.length > MAX_RULES) {
             return null;
         }
@@ -58,7 +85,7 @@ final class V8ScalarRewrite {
                 first = Math.min(first, units[0]);
                 last = Math.max(last, units[units.length - 1]);
             }
-            fixed &= rule.replacement().length() == 1 && rule.replacement().charAt(0) != '\0';
+            fixed &= rule.replacement().length() == 1 && rule.replacement().charAt(0) != NO_REPLACEMENT;
         }
         if (last < first || (rewriteLimit != 0 && rewritesItsOwnOutput(rules))) {
             return null;
@@ -67,21 +94,27 @@ final class V8ScalarRewrite {
         // The owning pass is also replaced when the decoder selects this representation.
         final long overhead = 2 * OBJECT_OVERHEAD + ARRAY_OVERHEAD;
         if (fixed && span <= MAX_DENSE_SPAN) {
-            if (!reserveBytes.test(overhead + (long) span * Character.BYTES)) {
-                return null;
-            }
-            final char[] replacements = new char[span];
-            for (final Rule rule : rules) {
-                for (final char unit : rule.pattern()[0].characters()) {
-                    if (replacements[unit - first] == '\0') {
-                        replacements[unit - first] = rule.replacement().charAt(0);
-                    }
-                }
-            }
-            return new V8ScalarRewrite(first, replacements, null, rewriteLimit);
+            return fixed(rules, first, span, rewriteLimit, overhead, reserveBytes);
         }
         return paged(rules, first >>> PAGE_BITS, (last >>> PAGE_BITS) - (first >>> PAGE_BITS) + 1,
                 rewriteLimit, overhead, reserveBytes);
+    }
+
+    private static V8ScalarRewrite fixed(final Rule[] rules, final int first, final int span, final int rewriteLimit,
+            final long overhead, final LongPredicate reserveBytes) {
+        if (!reserveBytes.test(overhead + (long) span * Character.BYTES)) {
+            return null;
+        }
+        final char[] replacements = new char[span];
+        for (final Rule rule : rules) {
+            for (final char unit : rule.pattern()[0].characters()) {
+                final int index = unit - first;
+                if (replacements[index] == NO_REPLACEMENT) {
+                    replacements[index] = rule.replacement().charAt(0);
+                }
+            }
+        }
+        return new V8ScalarRewrite(first, replacements, null, rewriteLimit);
     }
 
     private static V8ScalarRewrite paged(final Rule[] rules, final int firstPage, final int pageCount,
@@ -108,7 +141,7 @@ final class V8ScalarRewrite {
         return new V8ScalarRewrite(firstPage, null, table, rewriteLimit);
     }
 
-    private static boolean rewritesItsOwnOutput(final Rule[] rules) {
+    private static boolean rewritesItsOwnOutput(final Rule... rules) {
         // A restart pass visits every emitted unit, so streaming is equivalent only if none can match.
         for (final Rule rule : rules) {
             final String output = rule.replacement();
@@ -125,28 +158,31 @@ final class V8ScalarRewrite {
         return false;
     }
 
-    String apply(final String input, final int cap) {
+    /* default */ String apply(final String input, final int cap) {
         return this.fixed == null ? replaceVariable(input, cap) : replaceFixed(input);
     }
 
     private String replaceFixed(final String input) {
         char[] result = null;
         int remaining = this.rewriteLimit;
-        for (int i = 0, length = input.length(); i < length; i++) {
+        final int length = input.length();
+        for (int i = 0; i < length; i++) {
             final char unit = input.charAt(i);
             final int index = unit - this.first;
-            if (index >= 0 && index < this.fixed.length) {
-                final char replacement = this.fixed[index];
-                if (replacement != '\0' && replacement != unit) {
-                    if (this.rewriteLimit != 0 && remaining-- == 0) {
-                        throw V8RewriteFilter.rewriteLimitExceeded();
-                    }
-                    if (result == null) {
-                        result = input.toCharArray();
-                    }
-                    result[i] = replacement;
-                }
+            if (index < 0 || index >= this.fixed.length) {
+                continue;
             }
+            final char replacement = this.fixed[index];
+            if (replacement == NO_REPLACEMENT || replacement == unit) {
+                continue;
+            }
+            if (this.rewriteLimit != 0 && remaining-- == 0) {
+                throw V8RewriteFilter.rewriteLimitExceeded();
+            }
+            if (result == null) {
+                result = input.toCharArray();
+            }
+            result[i] = replacement;
         }
         return result == null ? input : new String(result);
     }
@@ -156,7 +192,8 @@ final class V8ScalarRewrite {
         int remaining = this.rewriteLimit;
         int copied = 0;
         int currentLength = input.length();
-        for (int i = 0, length = input.length(); i < length; i++) {
+        final int length = input.length();
+        for (int i = 0; i < length; i++) {
             final char unit = input.charAt(i);
             final String replacement = replacement(unit);
             if (replacement == null || (replacement.length() == 1 && replacement.charAt(0) == unit)) {
@@ -170,7 +207,7 @@ final class V8ScalarRewrite {
                 V8RewriteFilter.checkLength(currentLength, cap);
             }
             if (builder == null) {
-                builder = new StringBuilder(Math.min(cap, length + 8));
+                builder = resultBuffer(cap, length);
             }
             V8RewriteFilter.checkLength(builder.length() + i - copied + replacement.length(), cap);
             builder.append(input, copied, i).append(replacement);
@@ -182,6 +219,10 @@ final class V8ScalarRewrite {
         V8RewriteFilter.checkLength(currentLength, cap);
         builder.append(input, copied, input.length());
         return input.contentEquals(builder) ? input : builder.toString();
+    }
+
+    private static StringBuilder resultBuffer(final int cap, final int length) {
+        return new StringBuilder(Math.min(cap, length + 8));
     }
 
     private String replacement(final char unit) {

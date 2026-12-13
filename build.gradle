@@ -576,6 +576,12 @@ tasks.named('check') {
     // no-default, only on-demand: dependsOn(tasks.named('dependencyCheckAnalyze'))
 }
 
+tasks.named('jar', Jar) {
+    from('LICENSE') {
+        into 'META-INF'
+    }
+}
+
 tasks.register('verifyCoreJarExcludesModels') {
     group = 'verification'
     description = 'Verifies that the root Radixor JAR contains no language dictionary bytes.'
@@ -599,6 +605,7 @@ tasks.register('verifyJavaLicenseHeaders') {
     inputs.files(fileTree('src/main/java') { include '**/*.java' })
     inputs.files(fileTree('src/test/java') { include '**/*.java' })
     inputs.files(fileTree('src/jmh/java') { include '**/*.java' })
+    inputs.files(fileTree('snowball/compiler/src') { include '**/*.java' })
     outputs.file(layout.buildDirectory.file('reports/license/java-license-headers.txt'))
     doLast {
         String canonicalHeader = layout.projectDirectory.file('gradle/java-license-header.txt')
@@ -611,7 +618,8 @@ tasks.register('verifyJavaLicenseHeaders') {
         List<File> maintainedSources = files(
                 fileTree('src/main/java') { include '**/*.java' },
                 fileTree('src/test/java') { include '**/*.java' },
-                fileTree('src/jmh/java') { include '**/*.java' })
+                fileTree('src/jmh/java') { include '**/*.java' },
+                fileTree('snowball/compiler/src') { include '**/*.java' })
                 .files.toList().sort { File left, File right ->
                     relativePath(left) <=> relativePath(right)
                 }
@@ -681,6 +689,7 @@ tasks.register('verifySoftwareLicenseHeaders') {
             fileTree('.') { include '*.gradle' },
             fileTree('build-logic') { include '*.gradle', 'src/**/*.groovy' },
             fileTree('gradle') { include '*.gradle' },
+            files('snowball/compiler/build.gradle'),
             fileTree('models') { include '*/build.gradle' },
             fileTree('python-c/src') { include '**/*.c', '**/*.h' },
             fileTree('docs/assets') { include '**/*.css', '**/*.js' },
@@ -696,7 +705,8 @@ tasks.register('verifySoftwareLicenseHeaders') {
             fileTree('tools') { include '**/*.py', '**/*.sh'; exclude '**/__pycache__/**' },
             fileTree('experiments') { include '**/*.py'; exclude '**/__pycache__/**' },
             fileTree('python/src') { include '**/*.rs' },
-            files('docs/overrides/landing.html', 'src/main/javadoc/overview.html'))
+            files('docs/assets/vendor/mermaid/LICENSE', 'docs/overrides/landing.html',
+                    'src/main/javadoc/overview.html'))
     outputs.file(layout.buildDirectory.file('reports/license/software-license-headers.txt'))
     doLast {
         String blockHeader = layout.projectDirectory.file('gradle/java-license-header.txt')
@@ -712,12 +722,37 @@ tasks.register('verifySoftwareLicenseHeaders') {
         List<String> classifications = []
         List<String> failures = []
 
+        Map<String, Map<String, String>> mitNotices = [
+                'docs/assets/javascripts/mathjax.js': [
+                        path: 'docs/assets/javascripts/mathjax.js',
+                        sha256: '94188a2f4dbccf27621153cb6e9e3bb371b692121b0a675587f003df8d7d3b26'
+                ],
+                'docs/assets/vendor/mermaid/mermaid-11.14.0.min.js': [
+                        path: 'docs/assets/vendor/mermaid/LICENSE',
+                        sha256: 'ec9fb67dcb25eccc416ed56e1aab819222c805a2a4bfe4cb19e7556bf2ffde80'
+                ]
+        ]
         def verifyPrefix = { Collection<File> sourceFiles, String expectedHeader, String classification ->
             sourceFiles.toList().sort { File left, File right ->
                 relativePath(left) <=> relativePath(right)
             }.each { File sourceFile ->
                 String relative = relativePath(sourceFile)
-                if (sourceFile.getText('UTF-8').startsWith(expectedHeader)) {
+                Map<String, String> mitNotice = mitNotices[relative]
+                if (mitNotice != null) {
+                    File noticeFile = file(mitNotice.path)
+                    String notice = noticeFile.isFile() ? noticeFile.getText('UTF-8').replace('\r\n', '\n') : ''
+                    if (mitNotice.path == relative) {
+                        int commentEnd = notice.indexOf('*/')
+                        notice = notice.startsWith('/*') && commentEnd >= 0 ? notice.substring(0, commentEnd + 2) : ''
+                    }
+                    String digest = java.security.MessageDigest.getInstance('SHA-256')
+                            .digest(notice.getBytes('UTF-8')).encodeHex().toString()
+                    if (digest == mitNotice.sha256) {
+                        classifications.add("THIRD_PARTY_MIT ${relative} ${mitNotice.path}")
+                    } else {
+                        failures.add("${relative}: the upstream MIT notice in ${mitNotice.path} is missing or changed")
+                    }
+                } else if (sourceFile.getText('UTF-8').startsWith(expectedHeader)) {
                     classifications.add("${classification} ${relative}")
                 } else {
                     failures.add("${relative}: does not begin with ${classification}")
@@ -743,6 +778,7 @@ tasks.register('verifySoftwareLicenseHeaders') {
                 fileTree('.') { include '*.gradle' },
                 fileTree('build-logic') { include '*.gradle', 'src/**/*.groovy' },
                 fileTree('gradle') { include '*.gradle' },
+                files('snowball/compiler/build.gradle'),
                 fileTree('models') { include '*/build.gradle' },
                 fileTree('python-c/src') { include '**/*.c', '**/*.h' },
                 fileTree('docs/assets') { include '**/*.css', '**/*.js' },

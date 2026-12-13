@@ -1,7 +1,33 @@
-/*
+/*******************************************************************************
  * Copyright (C) 2026, Leo Galambos
- * SPDX-License-Identifier: BSD-3-Clause
- */
+ * All rights reserved.
+ *
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions are met:
+ *
+ * 1. Redistributions of source code must retain the above copyright notice,
+ *    this list of conditions and the following disclaimer.
+ *
+ * 2. Redistributions in binary form must reproduce the above copyright notice,
+ *    this list of conditions and the following disclaimer in the documentation
+ *    and/or other materials provided with the distribution.
+ *
+ * 3. Neither the name of the copyright holder nor the names of its contributors
+ *    may be used to endorse or promote products derived from this software
+ *    without specific prior written permission.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+ * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+ * IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ * ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE
+ * LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+ * CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+ * SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+ * INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+ * CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ * ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+ * POSSIBILITY OF SUCH DAMAGE.
+ ******************************************************************************/
 package org.egothor.stemmer;
 
 import java.io.IOException;
@@ -29,7 +55,7 @@ final class V8FrequencyTrie extends FrequencyTrie<CompiledPatchCommand> {
     private final CompiledTrieV8 model;
 
     /** Constructs a view of one verified v8 model. */
-    V8FrequencyTrie(final CompiledTrieV8 model) {
+    /* default */ V8FrequencyTrie(final CompiledTrieV8 model) {
         super(CompiledPatchCommand[]::new, METADATA);
         this.model = model;
     }
@@ -126,7 +152,7 @@ final class V8FrequencyTrie extends FrequencyTrie<CompiledPatchCommand> {
     }
 
     @Override
-    CompiledNode<CompiledPatchCommand> root() {
+    /* default */ CompiledNode<CompiledPatchCommand> root() {
         throw new UnsupportedOperationException("A v8 trie has no dictionary node graph.");
     }
 
@@ -150,11 +176,7 @@ final class V8FrequencyTrie extends FrequencyTrie<CompiledPatchCommand> {
      * and replace the middle using a linear scan instead of edit distance.
      */
     private static CompiledPatchCommand command(final String word, final String stem) {
-        final int shorterLength = Math.min(word.length(), stem.length());
-        int prefix = 0;
-        while (prefix < shorterLength && word.charAt(prefix) == stem.charAt(prefix)) {
-            prefix++;
-        }
+        final int prefix = sharedPrefixLength(word, stem);
         if (prefix == word.length() && prefix == stem.length()) {
             return NO_CHANGE;
         }
@@ -182,6 +204,15 @@ final class V8FrequencyTrie extends FrequencyTrie<CompiledPatchCommand> {
             patch.append('I').append(stem.charAt(--targetEnd));
         }
         return CompiledPatchCommand.compile(patch.toString(), DIRECTION);
+    }
+
+    private static int sharedPrefixLength(final String word, final String stem) {
+        final int shorterLength = Math.min(word.length(), stem.length());
+        int prefix = 0;
+        while (prefix < shorterLength && word.charAt(prefix) == stem.charAt(prefix)) {
+            prefix++;
+        }
+        return prefix;
     }
 
     // v8 bounds the source word to 4096 UTF-16 code units.

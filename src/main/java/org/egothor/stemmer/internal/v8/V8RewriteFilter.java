@@ -1,18 +1,45 @@
-/*
+/*******************************************************************************
  * Copyright (C) 2026, Leo Galambos
- * SPDX-License-Identifier: BSD-3-Clause
- */
+ * All rights reserved.
+ *
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions are met:
+ *
+ * 1. Redistributions of source code must retain the above copyright notice,
+ *    this list of conditions and the following disclaimer.
+ *
+ * 2. Redistributions in binary form must reproduce the above copyright notice,
+ *    this list of conditions and the following disclaimer in the documentation
+ *    and/or other materials provided with the distribution.
+ *
+ * 3. Neither the name of the copyright holder nor the names of its contributors
+ *    may be used to endorse or promote products derived from this software
+ *    without specific prior written permission.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+ * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+ * IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ * ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE
+ * LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+ * CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+ * SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+ * INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+ * CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ * ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+ * POSSIBILITY OF SUCH DAMAGE.
+ ******************************************************************************/
 package org.egothor.stemmer.internal.v8;
 
 import java.util.Arrays;
 import java.util.function.LongPredicate;
 
+/** Applies ordered rewrite passes within the limits of the compiled trie. */
 final class V8RewriteFilter {
 
     private final Pass[] passes;
     private final int lengthCap;
 
-    V8RewriteFilter(final Pass[] passes, final int lengthCap, final LongPredicate reserveBytes) {
+    /* default */ V8RewriteFilter(final Pass[] passes, final int lengthCap, final LongPredicate reserveBytes) {
         this.passes = passes;
         this.lengthCap = lengthCap;
         for (int i = 0; i < this.passes.length; i++) {
@@ -20,7 +47,7 @@ final class V8RewriteFilter {
         }
     }
 
-    String apply(final String value) {
+    /* default */ String apply(final String value) {
         checkLength(value.length(), this.lengthCap);
         String current = value;
         for (final Pass pass : this.passes) {
@@ -78,8 +105,7 @@ final class V8RewriteFilter {
                 final String replacement = matched.replacement;
                 if (builder == null && (replacement.length() != matched.pattern.length
                         || !input.regionMatches(offset, replacement, 0, replacement.length()))) {
-                    builder = new StringBuilder(Math.min(cap, input.length() + 16));
-                    builder.append(input, 0, offset);
+                    builder = copyPrefix(input, offset, cap);
                 }
                 if (builder != null) {
                     checkLength(written + replacement.length(), cap);
@@ -89,6 +115,10 @@ final class V8RewriteFilter {
             }
         }
         return unchangedOrResult(input, builder);
+    }
+
+    private static StringBuilder copyPrefix(final String input, final int offset, final int cap) {
+        return new StringBuilder(Math.min(cap, input.length() + 16)).append(input, 0, offset);
     }
 
     private static Rule chooseStreamRule(final Pass pass, final String input, final int offset, final char left) {
@@ -112,8 +142,6 @@ final class V8RewriteFilter {
     }
 
     private static String restart(final Pass pass, final String input, final int cap) {
-        StringBuilder builder = null;
-        CharSequence current = input;
         int offset = 0;
         if (pass.restartTrigger >= 0) {
             final int displacement = pass.rules[0].left.tag == 2 ? 1 : 0;
@@ -124,6 +152,8 @@ final class V8RewriteFilter {
             offset = first - displacement;
         }
         int remaining = pass.rewriteLimit;
+        StringBuilder builder = null;
+        CharSequence current = input;
         while (offset < current.length()) {
             final Rule rule = chooseRestartRule(pass, current, offset);
             if (rule == null) {
@@ -136,13 +166,17 @@ final class V8RewriteFilter {
             remaining--;
             checkLength(current.length() - rule.pattern.length + rule.replacement.length(), cap);
             if (builder == null) {
-                builder = new StringBuilder(input);
+                builder = copyInput(input);
                 current = builder;
             }
             final int start = rule.left.tag == 2 ? offset + 1 : offset;
             builder.replace(start, start + rule.pattern.length, rule.replacement);
         }
         return unchangedOrResult(input, builder);
+    }
+
+    private static StringBuilder copyInput(final String input) {
+        return new StringBuilder(input);
     }
 
     private static Rule chooseRestartRule(final Pass pass, final CharSequence input, final int offset) {
@@ -173,28 +207,29 @@ final class V8RewriteFilter {
         return builder == null || original.contentEquals(builder) ? original : builder.toString();
     }
 
-    static IllegalStateException rewriteLimitExceeded() {
+    /* default */ static IllegalStateException rewriteLimitExceeded() {
         return new IllegalStateException("Radixor v8 restart filter exceeded its rewrite limit.");
     }
 
-    static void checkLength(final int length, final int cap) {
+    /* default */ static void checkLength(final int length, final int cap) {
         if (length > cap) {
             throw new IllegalStateException("Radixor v8 filter exceeded its compiled length cap.");
         }
     }
 
-    record Pass(int minimumLength, int rewriteLimit, Rule[] rules, boolean prefixOnly, int restartTrigger,
+    /* default */ record Pass(int minimumLength, int rewriteLimit, Rule[] rules, boolean prefixOnly, int restartTrigger,
                 V8ScalarRewrite scalar, int[] masks, int maskBase, int outsideMask) {
 
+        private static final int BOUNDARY = 1;
         private static final int MAX_INDEX_SPAN = 512;
         private static final int MIN_PREFIX_INDEX_RULES = 8;
 
-        Pass(final int minimumLength, final int rewriteLimit, final Rule[] rules) {
+        /* default */ Pass(final int minimumLength, final int rewriteLimit, final Rule... rules) {
             this(minimumLength, rewriteLimit, rules, rewriteLimit == 0 && onlyBoundaryRules(rules),
                     restartTrigger(rewriteLimit, rules), null, null, 0, 0);
         }
 
-        private static int restartTrigger(final int rewriteLimit, final Rule[] rules) {
+        private static int restartTrigger(final int rewriteLimit, final Rule... rules) {
             if (rewriteLimit == 0 || rules.length != 1) {
                 return -1;
             }
@@ -202,9 +237,9 @@ final class V8RewriteFilter {
             return !first.negated && first.characters.length == 1 ? first.characters[0] : -1;
         }
 
-        private static boolean onlyBoundaryRules(final Rule[] rules) {
+        private static boolean onlyBoundaryRules(final Rule... rules) {
             for (final Rule rule : rules) {
-                if (rule.left.tag != 1) {
+                if (rule.left.tag != BOUNDARY) {
                     return false;
                 }
             }
@@ -265,9 +300,9 @@ final class V8RewriteFilter {
         }
     }
 
-    record Rule(Context left, CharacterClass[] pattern, Context right, String replacement) {
+    /* default */ record Rule(Context left, CharacterClass[] pattern, Context right, String replacement) {
 
-        boolean matches(final CharSequence input, final int start, final int firstUnchecked) {
+        /* default */ boolean matches(final CharSequence input, final int start, final int firstUnchecked) {
             if (this.pattern.length > input.length() - start) {
                 return false;
             }
@@ -282,9 +317,9 @@ final class V8RewriteFilter {
         }
     }
 
-    record Context(int tag, CharacterClass characters) {
+    /* default */ record Context(int tag, CharacterClass characters) {
 
-        boolean matches(final char unit, final boolean boundary) {
+        /* default */ boolean matches(final char unit, final boolean boundary) {
             return switch (this.tag) {
                 case 0 -> true;
                 case 1 -> boundary;
@@ -295,9 +330,9 @@ final class V8RewriteFilter {
         }
     }
 
-    record CharacterClass(boolean negated, char[] characters) {
+    /* default */ record CharacterClass(boolean negated, char[] characters) {
 
-        boolean matches(final char unit) {
+        /* default */ boolean matches(final char unit) {
             return (Arrays.binarySearch(this.characters, unit) >= 0) != this.negated;
         }
     }

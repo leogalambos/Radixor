@@ -327,7 +327,7 @@ public sealed class FrequencyTrie<V> permits V8FrequencyTrie {
      * @param arrayFactory array factory
      * @param metadata trie metadata
      */
-    FrequencyTrie(final IntFunction<V[]> arrayFactory, final TrieMetadata metadata) {
+    /* default */ FrequencyTrie(final IntFunction<V[]> arrayFactory, final TrieMetadata metadata) {
         this(arrayFactory, metadata, null);
     }
 
@@ -350,7 +350,7 @@ public sealed class FrequencyTrie<V> permits V8FrequencyTrie {
      * @param source original trie
      * @param mode   lookup policy for the new view
      */
-    FrequencyTrie(final FrequencyTrie<V> source, final LookupMode mode) {
+    /* default */ FrequencyTrie(final FrequencyTrie<V> source, final LookupMode mode) {
         this.root = source.root;
         this.metadata = source.metadata;
         this.lookupTraversalDirection = source.lookupTraversalDirection;

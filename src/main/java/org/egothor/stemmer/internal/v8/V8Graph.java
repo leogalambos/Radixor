@@ -1,17 +1,44 @@
-/*
+/*******************************************************************************
  * Copyright (C) 2026, Leo Galambos
- * SPDX-License-Identifier: BSD-3-Clause
- */
+ * All rights reserved.
+ *
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions are met:
+ *
+ * 1. Redistributions of source code must retain the above copyright notice,
+ *    this list of conditions and the following disclaimer.
+ *
+ * 2. Redistributions in binary form must reproduce the above copyright notice,
+ *    this list of conditions and the following disclaimer in the documentation
+ *    and/or other materials provided with the distribution.
+ *
+ * 3. Neither the name of the copyright holder nor the names of its contributors
+ *    may be used to endorse or promote products derived from this software
+ *    without specific prior written permission.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+ * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+ * IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ * ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE
+ * LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+ * CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+ * SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+ * INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+ * CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ * ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+ * POSSIBILITY OF SUCH DAMAGE.
+ ******************************************************************************/
 package org.egothor.stemmer.internal.v8;
 
 import java.util.Arrays;
 import java.util.BitSet;
 import java.util.function.LongPredicate;
 
+/** Executes an immutable backward trie using shared character group tables. */
 final class V8Graph {
 
-    static final int NO_ACTION = -1;
-    static final int RETURN_ORIGINAL = -2;
+    /* default */ static final int NO_ACTION = -1;
+    /* default */ static final int RETURN_ORIGINAL = -2;
 
     private final int[] tableOrRowByNode;
     private final int[] childStartByNode;
@@ -23,7 +50,7 @@ final class V8Graph {
     private final V8Patch[] patches;
     private final int outputLengthCap;
 
-    V8Graph(final int[] tableOrRowByNode, final int[] childStartByNode, final int[] children, final int[] endActions,
+    /* default */ V8Graph(final int[] tableOrRowByNode, final int[] childStartByNode, final int[] children, final int[] endActions,
             final int[] earlyActions, final GroupTable[] groups, final PackedGroups packedGroups,
             final V8Patch[] patches, final int outputLengthCap) {
         this.tableOrRowByNode = tableOrRowByNode;
@@ -37,7 +64,7 @@ final class V8Graph {
         this.outputLengthCap = outputLengthCap;
     }
 
-    int action(final String key) {
+    /* default */ int action(final String key) {
         final PackedGroups packed = this.packedGroups;
         return packed == null ? groupedAction(key) : packedAction(key, packed);
     }
@@ -99,21 +126,22 @@ final class V8Graph {
         return new IllegalStateException("Radixor v8 graph has no action for the trie key.");
     }
 
-    String apply(final int action, final String key) {
+    /* default */ String apply(final int action, final String key) {
         return this.patches[action].apply(key, this.outputLengthCap);
     }
 
-    static final class GroupTable {
+    /** Maps UTF-16 code units to transitions using dense or sparse storage. */
+    /* default */ static final class GroupTable {
 
-        final int groupCount;
+        /* default */ final int groupCount;
 
         private final int defaultGroup;
         private final int firstCharacter;
         private final char[] sparseCharacters;
         private final int[] lookup;
 
-        GroupTable(final int groupCount, final int defaultGroup, final int firstCharacter,
-                final char[] sparseCharacters, final int[] lookup) {
+        /* default */ GroupTable(final int groupCount, final int defaultGroup, final int firstCharacter,
+                final char[] sparseCharacters, final int... lookup) {
             this.groupCount = groupCount;
             this.defaultGroup = defaultGroup;
             this.firstCharacter = firstCharacter;
@@ -121,7 +149,7 @@ final class V8Graph {
             this.lookup = lookup;
         }
 
-        int find(final char character) {
+        /* default */ int find(final char character) {
             if (this.sparseCharacters == null) {
                 final int offset = character - this.firstCharacter;
                 return offset >= 0 && offset < this.lookup.length ? this.lookup[offset] : this.defaultGroup;
@@ -135,7 +163,8 @@ final class V8Graph {
         }
     }
 
-    static final class PackedGroups {
+    /** Maps UTF-16 units through a shared alphabet to compact rows of group identifiers. */
+    /* default */ static final class PackedGroups {
 
         private static final int MAX_ORDINAL_SPAN = 4096;
         private static final int MAX_BYTE = 255;
@@ -155,7 +184,7 @@ final class V8Graph {
             this.width = width;
         }
 
-        static PackedGroups tryCreate(final GroupTable[] tables, final LongPredicate reserveBytes) {
+        /* default */ static PackedGroups tryCreate(final GroupTable[] tables, final LongPredicate reserveBytes) {
             if (tables.length == 0 || tables.length > MAX_ENTRIES) {
                 return null;
             }
@@ -177,6 +206,11 @@ final class V8Graph {
             if (span > MAX_ORDINAL_SPAN || (long) span + tables.length > originalBytes) {
                 return tryCreatePaged(tables, span, originalBytes, reserveBytes);
             }
+            return tryCreateDense(tables, span, originalBytes, reserveBytes);
+        }
+
+        private static PackedGroups tryCreateDense(final GroupTable[] tables, final int span, final long originalBytes,
+                final LongPredicate reserveBytes) {
             if (!reserveBytes.test(ARRAY_CHARGE + span)) {
                 return null;
             }
@@ -213,7 +247,7 @@ final class V8Graph {
             final int pageCount = (span + MAX_BYTE) >>> Byte.SIZE;
             final long directoryBytes = ARRAY_CHARGE + (long) pageCount * Integer.BYTES;
             if (directoryBytes + tables.length > originalBytes
-                    || !reserveBytes.test(64 + ARRAY_CHARGE + ((span + Long.SIZE - 1L) / Long.SIZE) * Long.BYTES)) {
+                    || !reserveBytes.test(64 + ARRAY_CHARGE + (span + Long.SIZE - 1L) / Long.SIZE * Long.BYTES)) {
                 return null;
             }
             final BitSet members = new BitSet(span);
@@ -227,7 +261,8 @@ final class V8Graph {
             final int width = members.cardinality() + 1;
             final long entries = (long) tables.length * width;
             int units = 0;
-            for (int start = members.nextSetBit(0); start >= 0;) {
+            int start = members.nextSetBit(0);
+            while (start >= 0) {
                 final int nextPage = (start | MAX_BYTE) + 1;
                 units += members.previousSetBit(nextPage - 1) - start + 1;
                 start = members.nextSetBit(nextPage);
@@ -240,7 +275,8 @@ final class V8Graph {
             final int[] pages = new int[pageCount];
             int base = 0;
             int ordinal = 1;
-            for (int start = members.nextSetBit(0); start >= 0;) {
+            start = members.nextSetBit(0);
+            while (start >= 0) {
                 final int nextPage = (start | MAX_BYTE) + 1;
                 final int last = members.previousSetBit(nextPage - 1);
                 // High bits address the compact slice. Low bytes delimit the slice within its UTF-16 page.
@@ -258,7 +294,7 @@ final class V8Graph {
             return packed;
         }
 
-        private void fillRows(final GroupTable[] tables) {
+        private void fillRows(final GroupTable... tables) {
             int row = 0;
             for (final GroupTable table : tables) {
                 Arrays.fill(this.groupsByRow, row, row + this.width, (byte) (table.defaultGroup + 1));
@@ -272,11 +308,11 @@ final class V8Graph {
             }
         }
 
-        int rowStart(final int table) {
+        /* default */ int rowStart(final int table) {
             return table * this.width;
         }
 
-        int find(final int rowStart, final char unit) {
+        /* default */ int find(final int rowStart, final char unit) {
             return Byte.toUnsignedInt(this.groupsByRow[rowStart + ordinal(unit)]) - 1;
         }
 
