@@ -37,11 +37,15 @@ model data carries its model-specific audited license and notice, while PoliMorf
 separate BSD-2-Clause license. The UniMorph notice preserves upstream attribution and identifies the
 Radixor transformations and limited protectable contributions without claiming the underlying data.
 
-Only IDs in the public model topology can be selected this way. Filtered
-alternatives are local experiments, and prohibited/quarantined dictionaries are
-private benchmark inputs with unresolved redistribution evidence. Neither has a
-supported Maven coordinate, registry descriptor, BOM/catalog entry, or Python
-package. See [Model categories and lifecycle](stemmer-models.md#model-categories-and-lifecycle).
+The [model categories and lifecycle table](stemmer-models.md#model-categories-and-lifecycle)
+defines which artifacts can be installed and selected.
+
+| If you need… | Use this path |
+| --- | --- |
+| A published filtered v7 dictionary candidate | Add its [Java runtime dependency](filtered-models.md), or explicitly opt into the filtered aggregate, and load its exact model ID. |
+| A local custom v7 dictionary | [Compile your dictionary](cli-compilation.md) and load the resulting file. |
+| A result for a benchmark-only dictionary | Read the [benchmark](benchmarks/languages/index.md#benchmark-only-prohibited-dictionaries). Quarantined dictionary inputs have unresolved redistribution evidence and lack a supported Maven coordinate, catalog entry, or Python package. |
+| A v8 grammar profile with rewrite filters | [Build the grammar-derived trie](snowball-tries.md#build-a-trie) and load the file. The filters transform tokens during v8 lookup. |
 
 ## Choose runtime dependencies
 

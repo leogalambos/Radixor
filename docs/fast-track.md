@@ -26,43 +26,56 @@ groupId:    org.egothor
 artifactId: radixor
 ```
 
-Use the latest published Radixor/Java release. Resolve the runtime and model
-placeholders below from the
-[Maven Central artifact page](https://central.sonatype.com/artifact/org.egothor/radixor)
-and the [model catalog](stemmer-model-catalog.md), respectively.
-
-For a Gradle project:
+This example uses Radixor **4.4.0** and the English dictionary model
+**1.0.1**. Use JDK 21 or newer. From an empty directory, save this
+`build.gradle.kts` and create `src/main/java/` for the Java example below.
 
 ```kotlin
+plugins {
+    application
+}
+
+repositories {
+    mavenCentral()
+}
+
 dependencies {
-    implementation("org.egothor:radixor:<latest-java-version>")
-    runtimeOnly("org.egothor:radixor-model-us-uk-default:<compatible-model-version>")
+    implementation("org.egothor:radixor:4.4.0")
+    runtimeOnly("org.egothor:radixor-model-us-uk-default:1.0.1")
+}
+
+application {
+    mainClass = "RadixorFirstStem"
 }
 ```
 
-For a Maven project:
+Maven users can use the same verified release coordinates:
 
 ```xml
 <dependency>
     <groupId>org.egothor</groupId>
     <artifactId>radixor</artifactId>
-    <version>REPLACE_WITH_LATEST_JAVA_VERSION</version>
+    <version>4.4.0</version>
 </dependency>
 <dependency>
     <groupId>org.egothor</groupId>
     <artifactId>radixor-model-us-uk-default</artifactId>
-    <version>REPLACE_WITH_COMPATIBLE_MODEL_VERSION</version>
+    <version>1.0.1</version>
     <scope>runtime</scope>
 </dependency>
 ```
 
-Radixor targets modern Java and has a dependency-light runtime core. The project documentation and
-benchmarks assume a current JDK; Java 21 or newer is the practical baseline for current releases.
+For upgrades, check the [Maven Central core release](https://central.sonatype.com/artifact/org.egothor/radixor)
+and the [model catalog](stemmer-model-catalog.md) independently.
 
 ## 2. Load an external model dictionary
 
 The fastest path is to use a registered model through `StemmerPatchTrieLoader.Language`.
-This example uses `US_UK`, whose default ID is `us-uk-default`; the runtime model dependency above must be present.
+This example uses `US_UK`, whose default ID is `us-uk-default`. The
+model JAR contains the dictionary resource. Radixor reads it and builds the
+immutable in-memory trie when the application starts.
+
+Save this as `src/main/java/RadixorFirstStem.java`.
 
 ```java
 import java.io.IOException;
@@ -91,6 +104,13 @@ public final class RadixorFirstStem {
         System.out.println(token + " -> " + stem);
     }
 }
+```
+
+Run `gradle run` from the directory containing `build.gradle.kts`, or
+`./gradlew run` if you added a Gradle wrapper there. The program prints:
+
+```text
+running -> run
 ```
 
 The loaded `FrequencyTrie<CompiledPatchCommand>` has no mutating API. Load it once during application startup, publish it safely through application-owned lifecycle code, and reuse it for indexing and query processing.

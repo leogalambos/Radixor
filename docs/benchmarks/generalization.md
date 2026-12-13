@@ -17,6 +17,14 @@ out-of-distribution text. See the [methodology and limitations](reference/genera
 
 ## All-language summary
 
+For example, train on `axe ⇥ axes` and withhold `axis ⇥ axes`. The
+withheld row includes `axes`, while the unseen-surface count excludes it
+because training already exposed that form. See the
+[evaluation scopes](reference/generalization-methodology.md#evaluation-scopes).
+At 100% training coverage the withheld set is empty, so the unseen
+metrics are `n/a`. The reported minimum–maximum range over five frozen
+splits describes how results vary between those splits.
+
 Each cell is the language-macro mean across languages with a defined denominator, so large
 dictionaries do not dominate small ones. Changed-form exactness is the most demanding
 measure because it excludes words whose expected root is already the input token.

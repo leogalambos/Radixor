@@ -7,11 +7,27 @@ word-to-stem transformations. The runtime artifact is not a flat table that can
 only answer words already present in that evidence. It is a compact,
 deterministic **trie of patch commands**.
 
-That distinction is the shortest way to understand the project.
+## A first patch command
 
-Applications that need Snowball's stemming rules can compile a Snowball
-grammar into a v8 trie and load it in any Radixor runtime. See the
-[Snowball guide](snowball-tries.md) and [Java comparison](benchmarks/snowball-v8-all-languages.md).
+In a dictionary row, `run ⇥ running` pairs the form `running` with its
+target `run`. The `⇥` represents a tab. Radixor learns and stores `Dd`.
+`D` means delete and `d` means four. Reading from the right, the command
+removes `g`, `n`, `i`, and `n`, leaving **`run`**.
+
+The command for `feet → foot` is `-aRoRo`. Keep the final `t`, replace
+the two `e` units with `o`, and preserve the initial `f`. A patch can
+edit letters inside a token. The result is a stem used to group tokens.
+Stems can be artificial strings, and studying a token alone gives no
+context for selecting its meaning.
+
+Dictionary training derives patches from form–target pairs. The
+[Snowball grammar compiler](snowball-tries.md) starts with an existing
+stemming algorithm and compiles it into a v8 trie over a declared input
+domain. The [Java comparison](benchmarks/snowball-v8-all-languages.md)
+checks two implementations of that same algorithm.
+
+Next, [work through two ways to score four stems](benchmarks/reference/linguistic-quality.md#four-forms-two-scores)
+or study [the lookup path for `kubernetes`](programmatic-querying-and-ambiguity.md#selecting-commands-along-the-path-lookup-mode).
 
 ## A learned transformation stemmer
 
@@ -137,7 +153,10 @@ Uniform subtrees can be contracted into accepting leaves. When lookup reaches an
 accepting leaf whose preferred patch command is already determined, the runtime
 can apply that command even with input characters remaining. This is one of the
 ways the compiled model can generalize beyond explicitly observed dictionary
-forms.
+forms. For example, suppose a backward trie reaches an accepting `-ed`
+node that holds `Db`. It can delete the final two letters of `glinted`
+to yield `glint` even if that form was absent from training. This trace
+illustrates a possible compiled trie, independent of any distributed model.
 
 Generalization is not a promise that every arbitrary unknown token has a useful
 stem. No practical stemmer can make that guarantee. The important property is

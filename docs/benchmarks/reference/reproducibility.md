@@ -1,5 +1,35 @@
 # Reproducibility and raw data
 
+## Audit a result, render tables, or rerun a measurement
+
+| Your goal | What you need |
+| --- | --- |
+| Audit a published cell | The exact model ID, candidate, metric and selected snapshot. Read the stored counts and check the file hash. |
+| Render the documentation tables | The checked-in data and the publishers listed below. No new measurements are required. |
+| Rerun a measurement | The original workload and the [benchmark environment](environment.md). Record your platform and compare runs with matching workloads. |
+
+### Worked audit of a Czech result
+
+On the [Czech accuracy table](../languages/czech.md#accuracy), pick the
+`Changed exact` cell for Radixor `cs-cz-default`. In the
+[active snapshot manifest](../data/active-snapshots.properties), the Java
+accuracy entry points to the
+[2026-09-11 accuracy CSV](../data/java-stemmer-accuracy-2026-09-11.csv).
+Filter `Param: candidateName` to `CZECH_RADIXOR`. The two entries
+whose `Benchmark` names end in `changedCorrectMatches` and
+`changedEvaluatedTokens` give 46,302 and 46,563. Their ratio rounds to
+**99.439%**. For official Snowball 3.1.0 direct, select
+`SNOWBALL_CZECH_DIRECT` to find 8,468 of the same 46,563 tokens (**18.186%**). Verify the file against the
+[performance checksum manifest](../data/performance-snapshots.sha256).
+
+For latency, use the [speed CSV](../data/java-stemmer-speed-2026-09-11.csv)
+and the [same-language timed rows](../languages/czech.md#speed).
+The changed-token workload yields 91.4 ns/token for Radixor and
+99.2 ns/token for official Snowball 3.1.0. Their 99.9% JMH intervals
+overlap. The [Radixor v8 comparison](../snowball-v8-all-languages.md#benchmark-inputs)
+uses Snowball 3.2.1, the same grammar in both arms, and its own input
+manifest and trie fingerprints.
+
 ## Published quality snapshot
 
 - Active machine-readable CSV: [stemming-quality-2026-09-13.csv](../data/stemming-quality-2026-09-13.csv)

@@ -1,36 +1,72 @@
-# Build and compare a Snowball trie
+# Compile a Snowball grammar into a Radixor trie
 
 The optional Java compiler turns a supported Snowball grammar into a
 Radixor v8 trie. Build the compiler from the Radixor checkout using a
 JDK and the repository's Gradle wrapper. The compiler and Radixor core
 target Java 21. Regular Radixor models continue to use v7.
 
+## Availability
+
+Radixor **4.5.0** introduces v8 loading for Java, PyO3, and Python-C.
+The **4.4.0** releases support v7. To use v8 before the 4.5.0 release,
+build the compiler and loader from a checkout that includes the v8 reader.
+
+| Task | What to use |
+| --- | --- |
+| Build a v8 trie | [Radixor checkout](https://github.com/leogalambos/Radixor), JDK 21 or newer, and the Java compiler below. |
+| Load in Java | Build the core JAR with `./gradlew :jar` from that checkout. |
+| Load in Python (PyO3) | [Build and install the PyO3 package from the checkout](python/installation.md#install-or-build-from-the-github-source-repository). |
+| Load in Python-C | [Build and install the C package from the checkout](python-c/installation.md#build-from-the-repository). |
+
+Deploy the generated v8 file with the runtime you chose. Python deployment
+uses the installed native extension and the file. Java is needed in the
+preparation environment to compile the grammar.
+
 ## Build a trie
 
-Install the Java launcher locally.
+Choose the compilation path before running any commands.
+
+| Your input | Command | Scope of the output |
+| --- | --- | --- |
+| A published grammar with a documented profile | `compile-published` | Uses the pinned upstream grammar. Some profiles use filters qualified on the [published vocabulary and generated cases](benchmarks/data/snowball-v8-differential.tsv). |
+| Your own supported stateless grammar | `compile` | Builds an unfiltered trie if exact compilation is possible within the configured bounds. |
+
+The default profile allows five loop iterations (`Q=5`) and at most
+12 UTF-16 code units in the original token (`R=12`). A filtered profile
+also has lexical input conventions. For example, the filtered Arabic
+profile reserves leading U+E000 as an internal marker. Unfiltered
+compilation still has declared bounds.
+
+Install the Java launcher locally from the checkout.
 
 ```sh
 ./gradlew :snowball:compiler:installDist
 compiler=snowball/compiler/build/install/radixor-snowball/bin/radixor-snowball
 ```
 
-Compile the pinned Czech grammar. The first command obtains the published
-Snowball source archive by HTTPS. The second uses a local copy. Run one
-of these commands. The compiler checks the archive and grammar SHA-256
-values. The source and reference archive URLs and hashes are in the
+Choose one way to provide the pinned Czech grammar. The compiler checks
+the archive and grammar SHA-256 values against the
 [benchmark inputs](benchmarks/snowball-v8-all-languages.md#benchmark-inputs).
 
-```sh
-"$compiler" compile-published --language czech --output build/snowball/czech.radixor-v8.gz
+=== "Download the release archive"
 
-"$compiler" compile-published --language czech --archive /path/to/snowball-3.2.1.tar.gz \
-  --output build/snowball/czech.radixor-v8.gz
-```
+    ```sh
+    "$compiler" compile-published --language czech --output build/snowball/czech.radixor-v8.gz
+    ```
+
+=== "Use a local release archive"
+
+    ```sh
+    "$compiler" compile-published --language czech --archive /path/to/snowball-3.2.1.tar.gz \
+      --output build/snowball/czech.radixor-v8.gz
+    ```
 
 `compile-published --source` accepts a local `.sbl` file or Snowball
 source checkout and checks the selected grammar against the same manifest.
 To compile a custom local grammar, use `compile --input /path/to/example.sbl`
-with `--output`. Use `inspect` to print the resulting artifact's metadata.
+with `--output`. Record the file fingerprint, the reported
+`maxInputLength` (`R`), and the `filtered` flag from `inspect`. For a
+published grammar, also record the profile ID and the source revision.
 
 ```sh
 "$compiler" inspect build/snowball/czech.radixor-v8.gz
@@ -74,6 +110,16 @@ channels. Power-loss recovery guarantees depend on filesystem support.
 The same loader reads Radixor v7 and v8 tries and selects the reader
 from the file header.
 
+| Token and result | Runtime outcome | Application policy |
+| --- | --- | --- |
+| Within `R`, with a changed result | Returns the resulting stem when the encoded operation succeeds. | Use the stem. |
+| Within `R`, with an unchanged or completely deleted result | Returns the original token. | Keep the token. |
+| Beyond `R` | Java lookup raises `IllegalArgumentException`. Python and Python-C raise `ValueError`. | Reject the token or explicitly pass it through. Use the same policy for indexing and queries. |
+
+With `R=12`, 12 ASCII characters use all 12 units. Eleven ASCII
+characters followed by U+1F600 use 13 UTF-16 units. This example shows how
+to count units. Each grammar defines its own input conventions.
+
 ### Java
 
 Use the Radixor core on the Java classpath. Load the file once and
@@ -110,7 +156,13 @@ from radixor import Stemmer
 # With Python-C, import Stemmer from radixor_c.
 
 stemmer = Stemmer(compiled="build/snowball/czech.radixor-v8.gz")
-print(stemmer.stem("obcemi"))
+limit = 12  # maxInputLength returned by inspect for this file
+
+def stem_or_keep(word: str) -> str:
+    units = len(word.encode("utf-16-le", errors="surrogatepass")) // 2
+    return word if units > limit else stemmer.stemWord(word)
+
+print(stem_or_keep("obcemi"))
 ```
 
 For v8 tries, `Stemmer` applies any model filters and returns

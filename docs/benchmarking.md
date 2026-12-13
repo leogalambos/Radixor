@@ -4,12 +4,28 @@ This page is the entry point for benchmark interpretation. Detailed tables and l
 
 <span id="benchmark-documentation-map"></span>
 
-## Three independent evidence streams
+## Choose evidence by question
+
+| Question | Start here | What the result describes |
+| --- | --- | --- |
+| Do related forms group as the dictionary intends? | [Pairwise quality](benchmarks/reference/linguistic-quality.md#gold-standard-pairs) | Agreement with a relation derived from the training resource. |
+| Does the output equal the specified reference string? | [Exact-root methodology](benchmarks/reference/methodology.md#exact-root-quality-and-interpretation) | The string-agreement part of dictionary-reference evidence. |
+| Do learned commands transfer to withheld families? | [Dictionary-family generalization](benchmarks/generalization.md) | Transfer within the same lexical resource. |
+| What does stemming cost at runtime? | [Java language timings](benchmarks/languages/index.md) and [Python batch timings](python/performance.md#what-is-measured) | Timing for the declared machine, runtime, and workload. |
+| Does Radixor v8 match the same Snowball grammar? | [Same-grammar Java comparison](benchmarks/snowball-v8-all-languages.md#workload-and-correctness) | Output agreement within the checked profile and separate timing for two Java engines. |
+
+[Retrieval studies](scientific-results.md#topic-8-retrieval-quality-ranking-depth-and-adaptable-lexical-policy)
+evaluate search outcomes using queries and relevance judgments. Dictionary
+pair agreement and exact-root accuracy measure properties of stemming output.
+
+<span id="three-independent-evidence-streams"></span>
+
+## Three separate evidence streams
 
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 320}}}%%
 flowchart LR
-    accTitle: Three independent benchmark evidence streams
+    accTitle: Three separate benchmark evidence streams
     accDescr: Reference agreement, held-out generalization, and runtime timing each answer a different question, report a distinct result, and carry a separate limitation. The streams must be read together and never collapsed into one score.
 
     START["Read all three<br/>evidence streams"]
@@ -21,7 +37,7 @@ flowchart LR
     RUN --> BOUNDARY
 ```
 
-Radixor does not publish a single composite benchmark score. Reference agreement asks whether predicted group relationships match a dictionary-derived relation. Held-out generalization asks whether learned commands transfer to withheld families from that resource. Runtime timing measures execution cost on a declared machine and workload. Each stream has its own inputs, methods, limitations, and provenance; none substitutes for another.
+Radixor does not publish a single composite benchmark score. Reference agreement covers both predicted group relationships and exact matches to specified reference strings. Held-out generalization asks whether learned commands transfer to withheld families from that resource. Runtime timing measures execution cost on a declared machine and workload. Each stream has its own inputs, methods, limitations, and provenance; none substitutes for another.
 
 ## Key takeaways
 

@@ -58,6 +58,16 @@ trie.getAllNormalized(token, 0, token.length, (patch, count, rank) -> {
 
 ## Selecting commands along the path: lookup mode
 
+- **Lookup scope.** `FIRST`, `LAST`, and `ALL` select commands along a v7
+  lookup path.
+- **Reduction contract.** Ranked, unordered, and dominant modes define
+  what must be preserved when the compiler merges equivalent subtrees.
+- **Uniform-subtree contraction.** A contracted accepting leaf can accept
+  additional suffix continuations. It preserves the preferred command
+  on the original covered inputs.
+- **v8 grammar tries** use a single deterministic action for each input
+  in their compiled domain.
+
 A key's path can pass through several value-bearing nodes: shallow contracted accepting nodes (suffix generalizations that accept any remaining input) and, when the key is fully consumed, a deep exact terminal. `LookupMode` decides which of these the `get` / `getAll` family selects. `FrequencyTrie.withLookupMode(LookupMode)` returns a lightweight view over the same immutable compiled structure; the policy is a read-time concern and is never persisted, so one trie can be queried under any mode.
 
 - `LookupMode.FIRST` (default) — the shallowest accepting node short-circuits descent. This is the historical behavior; the bundled models are validated against it.

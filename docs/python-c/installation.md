@@ -51,6 +51,17 @@ python -m pip install build setuptools wheel
 python -m build python-c
 ```
 
+To build and install Python-C directly from the checkout, run this from
+the repository root in an active virtual environment:
+
+```bash
+python -m pip install ./python-c
+```
+
+For v8 support, use a checkout with the v8 reader. The
+[availability table](../snowball-tries.md#availability) identifies the released
+and source-build paths.
+
 No Rust or Java runtime is required to use the resulting package. Java/Gradle
 remains the repository orchestration entry point and is also one option for
 preparing custom compiled models.

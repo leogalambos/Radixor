@@ -1630,6 +1630,43 @@ def update_reproducibility_release_identity(
     publication.write(path, text)
 
 
+def render_language_evidence_map(text: str, language: str, date: str) -> str:
+    """Point to the measured evidence available on one language page."""
+    transfer = (
+        "[held-out dictionary-family transfer](#dictionary-family-generalization-conclusion)"
+        if "## Dictionary-family generalization conclusion" in text
+        else "[held-out dictionary-family transfer](../generalization.md)"
+    )
+    reference = "[exact-root agreement](#accuracy)"
+    if "## Stemming quality" in text:
+        reference += " and [pairwise agreement](#stemming-quality)"
+    lines = [
+        f"    - **Reference agreement.** See {reference} for the named model and candidates.",
+        f"    - **Held-out transfer.** See {transfer} for the within-resource protocol.",
+        "    - **Runtime.** Use the [speed table](#speed) with the timing input and campaign above.",
+        "    - The [corpus](#dictionary-corpus) and [patch-command distribution](#radixor-patch-command-distribution)"
+        " describe the model. Stars show dictionary size.",
+    ]
+    if "## Edit costs and dictionary-knowledge generalization" in text:
+        lines.append(
+            "    - The [edit-cost experiment](#edit-costs-and-dictionary-knowledge-generalization) "
+            "uses a separate frozen protocol. Read its 10–90% curve with that protocol."
+        )
+    if language == "CS_CZ" and date == "2026-09-11":
+        # The authoritative numbers and interpretation live in the audited example.
+        lines.append(
+            "    - [Trace a Czech result](../reference/reproducibility.md#worked-audit-of-a-czech-result) "
+            "to the 2026-09-11 snapshot. The [v8 comparison](../snowball-v8-all-languages.md#workload-and-correctness) "
+            "runs the same grammar in both arms against Java Snowball 3.2.1."
+        )
+    if language == "PL_PL" and "## Optional PoliMorf" in text:
+        lines.append(
+            "    - The default is `pl-pl-unimorph`. Results for [optional PoliMorf](#optional-polimorf-model) "
+            "use `pl-pl-polimorf` and are reported separately."
+        )
+    return "\n".join(lines)
+
+
 def update_language_pages(
     docs_root: Path,
     corpora: dict[str, dict[str, object]],
@@ -1701,32 +1738,7 @@ def update_language_pages(
         )
         if count != 1:
             raise ValueError(f"No benchmark identity paragraph found in {path}.")
-        has_rich_experiments = all(
-            heading in text
-            for heading in (
-                "## Dictionary-family generalization conclusion",
-                "## Edit costs and dictionary-knowledge generalization",
-                "## Stemming quality",
-            )
-        )
-        if has_rich_experiments:
-            guidance = (
-                "    Start with the [corpus](#dictionary-corpus) and "
-                "[patch-command distribution](#radixor-patch-command-distribution), then compare "
-                "[exact-root agreement](#accuracy) with [runtime](#speed). The "
-                "[dictionary-family experiment](#dictionary-family-generalization-conclusion), "
-                "[edit-cost experiment](#edit-costs-and-dictionary-knowledge-generalization), and "
-                "[pairwise linguistic evaluation](#stemming-quality) answer separate questions. "
-                "Their 10–90% curves use independent frozen protocols and must not be substituted "
-                "for one another."
-            )
-        else:
-            guidance = (
-                "    Start with the [corpus](#dictionary-corpus) and "
-                "[patch-command distribution](#radixor-patch-command-distribution), then compare "
-                "[exact-root agreement](#accuracy) with [runtime](#speed). Dictionary-size stars "
-                "are contextual metadata, not an accuracy result."
-            )
+        guidance = render_language_evidence_map(text, language, date)
         evidence = (
             "<!-- BENCHMARK-EVIDENCE-MAP:START -->\n"
             "!!! info \"How to read this page\"\n"

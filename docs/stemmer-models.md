@@ -164,9 +164,10 @@ The Maven dependency BOM is not a software bill of materials. The root `cycloned
 `models/build/` is an ignored Gradle output directory for the implicit lifecycle parent `:models`, not a source module. CycloneDX direct tasks exposed on subprojects by the root plugin are disabled, so the supported build does not write an SBOM there. Aggregate model reports are owned by the root project under `build/reports/models/`; individual model reports and publication files stay under `models/<model-id>/build/`.
 
 Filtered alternatives under `models/*-filtered` are complete, individually
-published opt-in modules. They remain outside the active topology, registry,
-JMH language defaults, standard and extended aggregates, and Python packages;
-the filtered aggregate and BOM expose their exact IDs. Their construction,
+published opt-in modules. They stay outside the active topology, default model
+selection, JMH language defaults, standard and extended aggregates, and Python
+packages. The filtered aggregate and BOM expose their exact IDs. Once installed,
+they can be selected by exact ID. Their construction,
 measured results, loading procedure, and promotion boundary are documented on the
 [Filtered Candidate Models](filtered-models.md) page.
 

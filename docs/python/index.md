@@ -7,19 +7,21 @@ stemming semantics. They are complementary, not successive package names.
 |---|---|---|
 | Distribution | `radixor` | `radixor-c` |
 | Native implementation | Rust/PyO3 | CPython C API |
-| Primary strength | High throughput through batch processing | Low overhead for individual word calls |
+| Primary strength | Batch processing and model customization | Scalar and batch stemming from prepared models |
 | Text dictionary compilation | Yes | No; load a prepared compiled model |
 | [Compiled model](../data-formats.md) loading | Yes | Yes |
 | [Radixor v8 trie loading](../snowball-tries.md#python-and-python-c) | `radixor.Stemmer(compiled=path)` | `radixor_c.Stemmer(compiled=path)` |
-| Scope | Batch stemming and Python-side model compilation | Scalar stemming from prepared compiled models |
+| Batch API | Yes | Yes |
 | Import | `from radixor import Stemmer` | `from radixor_c import Stemmer` |
 
-Use [Python-C](../python-c/index.md) for simple, fast scalar stemming from
-prepared models. Use the `radixor` package described below for batch-oriented
-processing and Python-side model compilation. Java remains the primary and most
-complete implementation.
+Use [Python-C](../python-c/index.md) when you primarily stem tokens from
+prepared models. It also exposes batch calls. Choose PyO3 when you need
+dictionary compilation or its richer pipeline API. The
+[published timing campaign](performance.md#what-is-measured) measures batches
+of 100 with caching disabled. Compare both on your own call pattern for a
+scalar speed decision. Java remains the complete model-development implementation.
 
-Both Python runtimes can load the same Radixor v8 artifact. Build the
+Both Python runtimes can load the same Radixor v8 artifact with a [v8-capable build](../snowball-tries.md#availability). Build the
 trie once with the [Java Snowball grammar compiler](../snowball-tries.md#build-a-trie).
 
 ## Python (PyO3)

@@ -80,6 +80,11 @@ The interoperability path is file-based: Java or Python (PyO3) compiles a text d
 The outer GZip bytes may differ between compressors without changing the model.
 Java also owns migration and compatibility facilities for older project formats.
 
+A Java model JAR supplies a descriptor and a dictionary resource. The loader
+builds the in-memory trie at startup. The standard Python wheel supplies
+already compiled v7 trie files. The file format version, the runtime release,
+and the model package version identify different things.
+
 ## Compiled Radixor version 8 trie
 
 The Java Snowball grammar compiler is one producer of Radixor v8 tries. Java uses

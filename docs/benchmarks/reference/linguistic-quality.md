@@ -13,6 +13,22 @@ Model identity is part of the candidate identity. Default Polish means `pl-pl-un
 
 Within one language and dictionary mode, every adapter receives the same original included forms. A distinct surface string is one evaluated item even when it occurs in several rows; those occurrences become multiple gold-group memberships. Candidate strings use exact `String.equals`, with no evaluation-only lowercasing, normalization, accent removal, or gold-label-aware selection. Adapter preprocessing and lifecycle match the JMH comparison path.
 
+## Four forms, two scores
+
+Consider the families {walk, walked} and {talk, talked}, with reference
+outputs `[walk, walk, talk, talk]` in that order. There are two pairs
+within families and four across families. These invented outputs illustrate
+the metrics.
+
+| Outputs | Exact-root matches | Related pairs separated | Unrelated pairs joined |
+| --- | ---: | ---: | ---: |
+| `[W, W, T, T]` | 0 of 4 | 0 of 2 | 0 of 4 |
+| `[walk, walk, talk, walk]` | 3 of 4 | 1 of 2 | 2 of 4 |
+
+In the second row, `talked` separates from `talk` and joins both
+`walk` and `walked`. The first row gets the grouping right with stem
+strings absent from the source dictionary.
+
 ## Gold-standard pairs
 
 ```mermaid

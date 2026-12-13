@@ -11,6 +11,8 @@ Radixor is easiest to understand when separated into two related concerns:
 
 Radixor does not keep a large flat table of final stems. Instead, it converts dictionary entries into **patch commands**, stores them in a trie, reduces equivalent subtrees, and freezes the result into an immutable compiled structure.
 
+### Dictionary construction (v7)
+
 The preparation and runtime lanes are:
 
 ```mermaid
@@ -62,6 +64,23 @@ release boundaries.
 Explicit descriptors and stable model IDs now use the same compiled-value path as language defaults. `loadCompiled(descriptor, ...)` and `loadCompiled(modelId, ...)` first build with serialized patch commands and then map those values to `CompiledPatchCommand` while preserving metadata, reduction semantics, and ranked `getAll` order. Very large inputs can have a high temporary construction peak; PoliMorf is verified in an isolated 6 GiB JVM rather than increasing ordinary test or Gradle daemon heaps.
 
 At runtime, the compiled trie does not directly return the final stem string. It returns one or more stored patch commands for the addressed key, and those commands are then applied to the original input word.
+
+### Grammar compilation (v8)
+
+```mermaid
+flowchart LR
+    accTitle: Build once and load a Radixor v8 trie
+    accDescr: A supported Snowball grammar goes through the Java grammar compiler. The resulting v8 file can be loaded by Java, PyO3, or Python-C.
+    GRAMMAR["Supported Snowball grammar"] --> COMPILER["Java grammar compiler"]
+    COMPILER --> ARTIFACT["Radixor v8 file"]
+    ARTIFACT --> RUNTIME["Java, PyO3, or Python-C"]
+```
+
+A v8 trie runs the encoded grammar within a bounded input domain and returns
+one deterministic action. The dictionary-builder and editing APIs apply to
+the v7 workflow. See [data formats](data-formats.md) and the [grammar compiler
+guide](snowball-tries.md). The labels v7 and v8 identify persisted file
+formats. Runtime releases and model package versions are versioned separately.
 
 ## Why this matters
 

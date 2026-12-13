@@ -80,7 +80,7 @@ nav:
           - Edit-cost sensitivity: benchmarks/edit-cost-sensitivity.md
           - English coverage and speed: benchmarks/reference/english-coverage.md
       - Python runtime performance: python/performance.md
-      - Snowball v8 benchmark: benchmarks/snowball-v8-all-languages.md
+      - Radixor v8 and Snowball comparison: benchmarks/snowball-v8-all-languages.md
       - Language explorer: benchmarks/languages/index.md
       - Methods and provenance:
           - Overview: benchmarks/reference/index.md
@@ -95,7 +95,7 @@ nav:
           - Candidate evaluation: benchmarks/reference/candidates.md
 
   - Integrate:
-      - Build and load Snowball tries: snowball-tries.md
+      - Compile a Snowball grammar: snowball-tries.md
       - Java:
           - Production integration: quick-start.md
           - Integration lifecycle: integration-deep-dive.md
@@ -108,18 +108,16 @@ nav:
           - CLI compilation: cli-compilation.md
       - Python runtimes:
           - Compare Python runtimes: python/index.md
-          - First Python result: python/fast-track.md
           - Python (PyO3):
               - Production integration: python/quick-start.md
               - Installation and builds: python/installation.md
-              - Usage and API: python/usage.md
+              - API reference: python/usage.md
               - Dictionary compilation: python/model-compilation.md
               - Customize dictionaries: python/customization.md
           - Python-C:
               - Runtime scope: python-c/index.md
-              - First result: python-c/quick-start.md
               - Installation and builds: python-c/installation.md
-              - Usage and API: python-c/usage.md
+              - API reference: python-c/usage.md
 
   - Models and dictionaries:
       - Concepts and ownership: stemmer-models.md

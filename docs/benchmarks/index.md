@@ -22,9 +22,7 @@ measure agreement with the model's lexical reference.
 
 ## Read this first
 
-Start with [Benchmarking](../benchmarking.md) for the high-level interpretation model. Three
-separate dimensions must be read together: pairwise linguistic quality, exact-root agreement, and
-runtime. The principal quality benchmark tests whether forms in the same annotated dictionary
+Start with the [question-to-evidence map](../benchmarking.md#choose-evidence-by-question) to choose between pairwise linguistic quality, exact-root agreement, held-out transfer, runtime, and same-grammar verification. The principal quality benchmark tests whether forms in the same annotated dictionary
 group—a morphological family, not a semantic or synonym set—receive the same stem, while forms with
 no shared group membership remain separated. It does not require the resulting stem to equal one
 prescribed dictionary root; exact-root agreement is reported separately. Many competing stemmers

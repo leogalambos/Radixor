@@ -11,19 +11,24 @@ Together, the papers characterize Radixor as a **lexicon-trained transformation 
 
 ## The research program at a glance
 
-| Research question | Principal contribution | Paper |
-|---|---|---:|
-| Does a lexicon-trained stemmer transform genuinely unseen lexical families? | Controlled multilingual evidence of within-resource, out-of-training-family transformation transfer | 1 |
-| Are edit costs merely implementation constants? | Multilingual evidence that edit costs act as structural hyperparameters and that nominal settings can collapse to identical induced behavior | 2 |
-| How should under- and over-conflation trade-offs be compared? | Recursive Pareto strata and error-regime classification in the pairwise lexical-conflation error space | 3 |
-| Can the same architecture learn a different stemming objective from different reference policy? | Controlled German evidence of policy-conditioned relational generalization | 4 |
-| Does lexicon size imply dictionary-like online cost? | Runtime evidence relating execution cost more closely to compiled structure than to raw training size | 5 |
-| Can internal resource-consistency evidence simplify the learned transformation vocabulary? | A multilingual audit connecting resource-local filtering to distinct patch-command vocabulary | 6 |
-| What exactly is preserved or generalized by trie reduction? | Formal semantics for mode-specific canonicalization and accepting-leaf contraction | 7 |
-| Is retrieval quality a property of a fixed stemmer, or of the jointly chosen lexical policy, ranker, and evaluation depth? | Controlled MIRACL evidence that an adapted Radixor policy can outperform the standard dictionary across all recorded retrieval metrics, with explicit scorer and objective sensitivity | 8 |
-| Can a standard compiled stemming model be adapted in both directions and its realized policy verified after compilation? | Positive assignments, negative membership boundaries, persistence, closure checks, and a technical prior-art comparison of transformation expressivity | 9 |
+| Research question | Principal contribution | Evidence type | Paper |
+|---|---|---|---:|
+| Does a lexicon-trained stemmer transform genuinely unseen lexical families? | Controlled multilingual evidence of within-resource, out-of-training-family transformation transfer | Within-resource holdout | [Paper 1](#topic-1-generalization-beyond-the-training-lexicon) |
+| Are edit costs merely implementation constants? | Multilingual evidence that edit costs act as structural hyperparameters and that nominal settings can collapse to identical induced behavior | Frozen edit-cost sensitivity | [Paper 2](#topic-2-edit-costs-as-model-structure-controls) |
+| How should under- and over-conflation trade-offs be compared? | Recursive Pareto strata and error-regime classification in the pairwise lexical-conflation error space | Frozen intrinsic comparison | [Paper 3](#topic-3-multi-objective-stemmer-comparison) |
+| Can the same architecture learn a different stemming objective from different reference policy? | Controlled German evidence of policy-conditioned relational generalization | Within-resource policy adaptation | [Paper 4](#topic-4-the-stemming-policy-is-learned-from-data) |
+| Does lexicon size imply dictionary-like online cost? | Runtime evidence relating execution cost more closely to compiled structure than to raw training size | Runtime experiment | [Paper 5](#topic-5-compiled-structure-and-runtime-efficiency) |
+| Can internal resource-consistency evidence simplify the learned transformation vocabulary? | A multilingual audit connecting resource-local filtering to distinct patch-command vocabulary | Resource and command-vocabulary audit | [Paper 6](#topic-6-lexical-resource-consistency-and-transformation-vocabulary) |
+| What exactly is preserved or generalized by trie reduction? | Formal semantics for mode-specific canonicalization and accepting-leaf contraction | Formal compiler semantics | [Paper 7](#topic-7-formal-semantics-of-the-compiler) |
+| Is retrieval quality a property of a fixed stemmer, or of the jointly chosen lexical policy, ranker, and evaluation depth? | Controlled MIRACL evidence that an adapted Radixor policy can outperform the standard dictionary across all recorded retrieval metrics, with explicit scorer and objective sensitivity. The same MIRACL development judgments were used to select and report the policy | In-sample retrieval | [Paper 8](#topic-8-retrieval-quality-ranking-depth-and-adaptable-lexical-policy) |
+| Can a standard compiled stemming model be adapted in both directions and its realized policy verified after compilation? | Positive assignments, negative membership boundaries, persistence, closure checks, and a technical prior-art comparison of transformation expressivity. It reuses the MIRACL case to assess the realized policy | Observed-inventory closure | [Paper 9](#topic-9-two-sided-adaptation-and-verified-stemming-policies) |
 
 The sequence is intentional. Papers 1–6 establish empirical properties and measurement boundaries from different directions; Paper 7 isolates the formal compiler semantics that explain what the reduced patch-command trie preserves and what accepting leaves are allowed to generalize. Paper 8 moves from intrinsic and structural properties to downstream retrieval, showing why stemming effectiveness depends on the lexical policy, ranker, evaluation objective, and ranking depth. Paper 9 then isolates the engineering and semantic mechanism that turns a standard compiled model into a positively and negatively adaptable, verifiable stemming policy.
+
+
+For a retrieval experiment, use separate development and final evaluation
+judgments to assess transfer to new queries. For deployment, see the
+[integration guide](integration-deep-dive.md).
 
 ---
 

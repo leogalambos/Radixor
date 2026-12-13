@@ -41,6 +41,12 @@ resources such as Persian (69 rows) and Yiddish (802 rows).
 
 ## Evaluation scopes
 
+Suppose training contains `axe ⇥ axes` and the withheld set contains
+`axis ⇥ axes`. The withheld-row denominator includes the occurrence of
+`axes` from the second row. The unseen-surface denominator excludes that
+occurrence because its normalized surface appeared in training. It can
+still include `axis` if that form is absent from every training row.
+
 Three raw scopes are retained:
 
 - **Whole dictionary** includes trained and withheld rows. It is an operating

@@ -27,6 +27,13 @@ The original 20 measured pages include experimental sections that do not merely 
 
 ## Languages
 
+The stars show relative dictionary size. Read the **Availability** column or
+the [model catalog](../../stemmer-model-catalog.md) to find an installable
+artifact. A benchmark can also describe an input that is unavailable for
+installation. For example, the [Basque dictionary](eus.md) is benchmark-only.
+The [Basque v8 grammar profile](../snowball-v8-all-languages.md#results) is a
+separate build path.
+
 | Language | Java enum | Model ID | Relative dictionary size | Availability | Benchmark page |
 | --- | --- | --- | --- | --- | --- |
 | Adyghe | `ADY` | `ady-default` | <span class="dictionary-rating" role="img" aria-label="Relative dictionary size 4 of 5; 20,347 distinct usable word forms" title="Relative dictionary size 4 of 5; 20,347 distinct usable word forms">★★★★☆</span> (20,347) | Extended aggregate | [Adyghe](ady.md) |

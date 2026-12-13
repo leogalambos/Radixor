@@ -130,6 +130,21 @@ Retain the raw input independently of the trie key because an input filter
 may already have run to determine the action. The encoder emits tag 1 for
 a symbolically empty result.
 
+### Trace a lookup
+
+Consider an input filter that rewrites the raw token `X` to the key `xy`.
+The original token is checked against `R`. The filtered key must fit the
+key cap. Two possible actions illustrate what can happen next:
+
+- **Return raw input.** The action returns `X` directly.
+- **Apply a patch.** The backward patch `Da` deletes the last unit from
+  `xy`, yielding `x` before any output filter. The result and any
+  output-filter intermediate values must fit the output cap.
+
+This trace illustrates the representations. The preceding action definitions
+specify the actual execution rules. The grammar digest identifies source
+bytes. The payload fingerprint validates the compiled bytes.
+
 ## Filter encoding and execution
 
 A filter starts with an `i32` pass count. Each pass contains a mode

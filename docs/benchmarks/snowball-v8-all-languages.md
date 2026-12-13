@@ -1,10 +1,39 @@
-# Snowball v8 benchmark
+# Radixor v8 and Snowball on the same grammar
 
 This Java benchmark compares Radixor v8 with the official Snowball 3.2.1
 implementation across all 39 grammar profiles in the
 [pinned manifest](data/snowball-v8-candidates.csv), including algorithm
 variants. The Radixor tries were built locally. The Lovins reference was
 generated from the same upstream release.
+
+## Workload and correctness
+
+Both engines execute the same grammar in Java. The 39 profiles include
+algorithm variants. The speed measurements time direct stemming after
+loading and use the same timed workload for both engines within a profile.
+Use the [dictionary evidence](../benchmarking.md#choose-evidence-by-question)
+for grouping and exact-root questions, and the Python campaign for Python timings.
+
+The tries use `Q=5` and `R=12` UTF-16 code units. The
+[differential results](data/snowball-v8-differential.tsv) show matching
+stem output for all 11,335,935 in-range vocabulary entries and 78,039
+generated cases. Both engines
+return the original word for a completely deleted result under the
+comparison policy. The 371,074 entries above the declared length bound
+are outside this comparison.
+
+Both timing arms use the same word array for each profile. Arabic uses
+262,144 entries sampled evenly from its 9,163,489 in-range vocabulary
+entries. For consecutive sample index `j`, take the zero-based entry at
+`floor((2j + 1) * 9163489 / (2 * 262144))`. The sample is encoded as UTF-8
+with LF line endings and a final LF. Its SHA-256 is
+`09c4aef10b3314c565299744ea24fe309d01c771b27dbab384a8100bbb19d549`.
+The full Arabic vocabulary is used for correctness verification.
+
+The measurements cover stemming latency and allocation within the
+[documented profile limits](../snowball-tries.md#build-a-trie).
+Retrieval precision and recall depend on the target collection and search
+pipeline.
 
 ## Results
 
@@ -55,29 +84,6 @@ ranged from 1.33 to 8.56 times Java Snowball's throughput.
 
 The [complete results table](data/snowball-v8-speed.tsv) contains per-profile
 latency, allocation, and confidence intervals.
-
-## Workload and correctness
-
-The tries use `Q=5` and `R=12` UTF-16 code units. The
-[differential results](data/snowball-v8-differential.tsv) show matching
-stem output for all 11,335,935 in-range vocabulary entries and 78,039
-generated cases. Both engines
-return the original word for a completely deleted result under the
-comparison policy. The 371,074 entries above the declared length bound
-are outside this comparison.
-
-Both timing arms use the same word array for each profile. Arabic uses
-262,144 entries sampled evenly from its 9,163,489 in-range vocabulary
-entries. For consecutive sample index `j`, take the zero-based entry at
-`floor((2j + 1) * 9163489 / (2 * 262144))`. The sample is encoded as UTF-8
-with LF line endings and a final LF. Its SHA-256 is
-`09c4aef10b3314c565299744ea24fe309d01c771b27dbab384a8100bbb19d549`.
-The full Arabic vocabulary is used for correctness verification.
-
-The measurements cover stemming latency and allocation within the
-[documented profile limits](../snowball-tries.md#build-a-trie).
-Retrieval precision and recall depend on the target collection and search
-pipeline.
 
 ## Timing method
 
