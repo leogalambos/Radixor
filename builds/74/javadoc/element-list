@@ -1,0 +1,4 @@
+module:org.egothor.radixor
+org.egothor.stemmer
+org.egothor.stemmer.internal.v8
+org.egothor.stemmer.trie
