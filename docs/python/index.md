@@ -10,6 +10,7 @@ stemming semantics. They are complementary, not successive package names.
 | Primary strength | High throughput through batch processing | Low overhead for individual word calls |
 | Text dictionary compilation | Yes | No; load a prepared compiled model |
 | [Compiled model](../data-formats.md) loading | Yes | Yes |
+| [Radixor v8 trie loading](../snowball-tries.md#python-and-python-c) | `radixor.Stemmer(compiled=path)` | `radixor_c.Stemmer(compiled=path)` |
 | Scope | Batch stemming and Python-side model compilation | Scalar stemming from prepared compiled models |
 | Import | `from radixor import Stemmer` | `from radixor_c import Stemmer` |
 
@@ -17,6 +18,9 @@ Use [Python-C](../python-c/index.md) for simple, fast scalar stemming from
 prepared models. Use the `radixor` package described below for batch-oriented
 processing and Python-side model compilation. Java remains the primary and most
 complete implementation.
+
+Both Python runtimes can load the same Radixor v8 artifact. Build the
+trie once with the [Java Snowball grammar compiler](../snowball-tries.md#build-a-trie).
 
 ## Python (PyO3)
 
@@ -76,7 +80,7 @@ stated explicitly. **Neither is “better”** — they target different runtime
 | Extending a compiled trie | **Supported** — add words/transformations to an already-compiled trie without recompiling | **Not exposed** — compile from a dictionary (or load a compiled binary) |
 | Model resolution | `ServiceLoader` registry, descriptors, SHA‑256 integrity checks | Separate standard data package; catalog/format/SHA‑256 validation before synchronous native load |
 | Normalization control | Case and diacritic modes fully configurable | `lowercase` toggle; diacritics `AS_IS` (models are built this way) |
-| Binary format | `StemmerPatchTrieBinaryIO` v7 read/write (versioned, fingerprinted) | v7 read/write, **inner stream byte-identical** to Java; **v7 only** (no legacy v1–v6) |
+| Binary format | `StemmerPatchTrieBinaryIO` v7 read/write and `StemmerPatchTrieLoader.loadBinaryCompiled` for v7/v8 | v7 read/write, **inner stream byte-identical** to Java; v7/v8 loading with [`Stemmer`](../snowball-tries.md#python-and-python-c) |
 | Multiple stems | `getAll(...)` | `stem_all()` / `stem_all_batch()` |
 
 ### Runtime capabilities that differ
@@ -89,7 +93,7 @@ To avoid surprises, these Java capabilities are **not** in the Python package:
 - **Selectable reduction modes.** Only the production `DOMINANT` mode is used.
 - **Pluggable provider discovery.** Python currently resolves one known
   standard provider directly; entry-point plugins are not yet exposed.
-- **Legacy binary versions.** Only stream version 7 is read/written.
+- **Legacy binary versions.** Dictionary model interoperability uses stream version 7. The same `Stemmer` constructor reads Radixor v8.
 - **Diacritic-removal modes** beyond `AS_IS` (the bundled models are `AS_IS`).
 
 ### Python-specific capabilities

@@ -87,8 +87,6 @@ import org.apache.lucene.analysis.tokenattributes.PositionIncrementAttribute;
 import org.egothor.stemmer.FrequencyTrie;
 import org.egothor.stemmer.ReductionMode;
 import org.egothor.stemmer.StemmerPatchTrieLoader;
-import org.egothor.stemmer.benchmark.snowball.ext.englishStemmer;
-import org.egothor.stemmer.benchmark.snowball.ext.porterStemmer;
 import org.openjdk.jmh.annotations.AuxCounters;
 import org.openjdk.jmh.annotations.Benchmark;
 import org.openjdk.jmh.annotations.BenchmarkMode;
@@ -564,8 +562,8 @@ public class StemmerComparisonBenchmarkQuality {
             }
 
             return switch (this) {
-                case ENGLISH_SNOWBALL_ORIGINAL_PORTER -> direct(new SnowballStemmerAdapter(porterStemmer::new)::stem);
-                case ENGLISH_SNOWBALL_PORTER2 -> direct(new SnowballStemmerAdapter(englishStemmer::new)::stem);
+                case ENGLISH_SNOWBALL_ORIGINAL_PORTER -> direct(new SnowballStemmerAdapter("porter")::stem);
+                case ENGLISH_SNOWBALL_PORTER2 -> direct(new SnowballStemmerAdapter("english")::stem);
                 case ENGLISH_LUCENE_PORTER_COPIED -> direct(new LucenePorterStemmerCopied()::stem);
                 case ENGLISH_LUCENE_PORTER_FILTER -> tokenFilter(PorterStemFilter::new);
                 case ENGLISH_LUCENE_KSTEM_FILTER -> tokenFilter(KStemFilter::new);

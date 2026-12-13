@@ -36,8 +36,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Objects;
-
-import org.egothor.stemmer.benchmark.snowball.SnowballStemmer;
+import java.util.function.UnaryOperator;
 
 /** Produces exact-root evidence for prohibited models with an official Snowball peer. */
 public final class ProhibitedSnowballAccuracyApplication {
@@ -65,7 +64,7 @@ public final class ProhibitedSnowballAccuracyApplication {
             final ProhibitedModelBenchmarkManifest.Entry entry = find(entries, languageCase);
             final LanguageBenchmarkCorpus.Corpus corpus =
                     LanguageBenchmarkCorpus.createFullCorpus(entry.dictionary());
-            final SnowballStemmer stemmer = languageCase.createStemmer();
+            final UnaryOperator<String> stemmer = languageCase.createStemmer();
             long alreadyRoot = 0L;
             long allExact = 0L;
             long changedExact = 0L;
@@ -77,9 +76,7 @@ public final class ProhibitedSnowballAccuracyApplication {
                 if (!changed) {
                     alreadyRoot++;
                 }
-                stemmer.setCurrent(tokens[index]);
-                stemmer.stem();
-                if (Objects.equals(stemmer.getCurrent(), roots[index])) {
+                if (Objects.equals(stemmer.apply(tokens[index]), roots[index])) {
                     allExact++;
                     if (changed) {
                         changedExact++;

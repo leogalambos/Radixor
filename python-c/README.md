@@ -78,6 +78,18 @@ radixor.compile("domain.tsv.gz", "models/domain-english.rxc", language="en")
 
 The resulting model can be loaded by all three implementations.
 
+The same loader also accepts a Radixor v8 trie built by the Java Snowball grammar compiler:
+
+```python
+from radixor_c import Stemmer
+
+stemmer = Stemmer(compiled="models/czech.radixor-v8.gz")
+print(stemmer.stem("obcemi"))
+```
+
+See the [Snowball grammar compiler guide](https://leogalambos.github.io/Radixor/snowball-tries/)
+for compilation and runtime limits.
+
 ## API at a glance
 
 | API | Purpose |

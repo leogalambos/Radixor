@@ -1924,6 +1924,9 @@ public final class StemmerPatchTrieLoader {
      * {@code FrequencyTrie<String>} or a second node graph.
      * </p>
      *
+     * Supports v7 dictionary tries and Radixor v8 tries, selected by the
+     * file header.
+     *
      * @param path path to the compressed binary trie file
      * @return compiled patch-command trie with runtime-specialized values
      * @throws NullPointerException if {@code path} is {@code null}
@@ -1970,6 +1973,12 @@ public final class StemmerPatchTrieLoader {
      * The dense lookup override is applied during that graph materialization.
      * </p>
      *
+     * Supports v7 dictionary tries and Radixor v8 tries, selected by the
+     * file header.
+     *
+     * The dense lookup span override applies to dictionary tries. Version 8
+     * uses its own edge layout.
+     *
      * @param path             path to the compressed binary trie file
      * @param maxExpandedIndex dense lookup span override; negative values use
      *                         {@link FrequencyTrie#DEFAULT_MAX_EXPANDED_INDEX}
@@ -2011,6 +2020,9 @@ public final class StemmerPatchTrieLoader {
      * Serialized patch commands are compiled while the binary graph is read, so no
      * intermediate String-valued trie is constructed.
      * </p>
+     *
+     * Supports v7 dictionary tries and Radixor v8 tries, selected by the
+     * file header.
      *
      * @param fileName file name or path string
      * @return compiled patch-command trie with runtime-specialized values
@@ -2059,6 +2071,12 @@ public final class StemmerPatchTrieLoader {
      * The dense lookup override is applied during that graph materialization.
      * </p>
      *
+     * Supports v7 dictionary tries and Radixor v8 tries, selected by the
+     * file header.
+     *
+     * The dense lookup span override applies to dictionary tries. Version 8
+     * uses its own edge layout.
+     *
      * @param fileName         file name or path string
      * @param maxExpandedIndex dense lookup span override; negative values use
      *                         {@link FrequencyTrie#DEFAULT_MAX_EXPANDED_INDEX}
@@ -2099,6 +2117,11 @@ public final class StemmerPatchTrieLoader {
      * returned trie is materialized directly without an intermediate
      * {@code FrequencyTrie<String>} or graph-mapping pass.
      * </p>
+     *
+     * Supports v7 dictionary tries and Radixor v8 tries, selected by the
+     * file header.
+     *
+     * This method closes the source stream.
      *
      * @param inputStream source input stream
      * @return compiled patch-command trie with runtime-specialized values

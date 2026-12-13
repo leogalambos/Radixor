@@ -49,12 +49,16 @@ import importlib.metadata as metadata
 import json
 import re
 from contextlib import contextmanager
+from os import PathLike, fspath
 from pathlib import Path
 from typing import Any, Iterable, Iterator, Optional, overload
 
 from radixor._radixor import StemmerCore
 from radixor._radixor import TrieBuilder as _TrieBuilder
 from radixor._radixor import compile as _compile
+from radixor._trie_v8 import (
+    CompiledTrieV8, TrieV8Metadata, _load_if_v8, _TrieV8StemmerCore,
+)
 
 _PYSTEMMER_MODEL_MAP: tuple[tuple[str, bool, tuple[str, ...], tuple[str, ...]], ...] = (
     # (model ID, PyStemmer-compatible model, pystemmer aliases, native-only aliases)
@@ -290,9 +294,10 @@ class Stemmer:
         ``.rxc`` trie (Java-interoperable v7 format); the format is
         auto-detected.  Takes precedence over ``language``.
     compiled:
-        Alias for ``path`` intended for compiled ``.rxc`` files (see
-        :func:`compile`).  For compiled input, ``backward`` / ``store_original``
-        are baked into the file and ignored.
+        Alias for ``path`` for compiled v7 dictionary tries and v8 tries.
+        The file header selects the reader. For compiled input, ``backward``
+        and ``store_original`` are stored in the file. The v8 trie applies its
+        own normalization and returns a single deterministic result.
     backward:
         Traversal direction override. ``None`` (default) selects BACKWARD for
         natural-language suffixes in every writing system. Only consulted for
@@ -328,8 +333,8 @@ class Stemmer:
         language: Optional[str] = None,
         maxCacheSize: Optional[int] = None,
         *,
-        path: Optional[str] = None,
-        compiled: Optional[str] = None,
+        path: Optional[str | PathLike[str]] = None,
+        compiled: Optional[str | PathLike[str]] = None,
         backward: Optional[bool] = None,
         store_original: bool = True,
         lowercase: bool = True,
@@ -346,7 +351,7 @@ class Stemmer:
         elif cache_size < 0:
             raise ValueError("cache_size must be non-negative")
         if source is not None:
-            model_path = source
+            model_path = fspath(source)
             is_backward = True if backward is None else backward
         elif language is not None:
             if language in _LANGUAGE_ALIASES:
@@ -375,6 +380,9 @@ class Stemmer:
         self._source_path = model_path
         self._model_id = None if source is not None else model_id
         self._core_factory = None
+        self._trie_v8 = _load_if_v8(model_path) if model_path is not None else None
+        if self._trie_v8 is not None and lookup not in ("first", "last", "all"):
+            raise ValueError(f"invalid lookup mode {lookup!r}; expected 'first', 'last', or 'all'")
         self._core = self._create_core(cache_size)
 
     @classmethod
@@ -404,10 +412,13 @@ class Stemmer:
         self._model_id = None
         self._lookup = lookup
         self._core_factory = factory
+        self._trie_v8 = None
         self._core = factory(cache_size)
         return self
 
-    def _create_core(self, cache_size: int) -> StemmerCore:
+    def _create_core(self, cache_size: int) -> StemmerCore | _TrieV8StemmerCore:
+        if self._trie_v8 is not None:
+            return _TrieV8StemmerCore(self._trie_v8, cache_size)
         if self._core_factory is not None:
             return self._core_factory(cache_size)
         if self._source_path is not None:
@@ -443,7 +454,7 @@ class Stemmer:
         self._core = self._create_core(size)
 
     def stem(self, word: str) -> Optional[str]:
-        """Return a stem, or ``None`` when no patch command applies."""
+        """Return the stem of word, or ``None`` for an unmatched dictionary word."""
         return self._core.stem(word)
 
     def stem_batch(self, words: list[str]) -> list[Optional[str]]:
@@ -498,6 +509,8 @@ class Stemmer:
         A stemmer created from raw bytes with no retained source cannot be
         reopened this way.
         """
+        if self._trie_v8 is not None:
+            raise ValueError("A compiled v8 trie cannot be reopened as a dictionary builder.")
         if self._source_path is not None:
             return TrieBuilder(
                 path=self._source_path,
@@ -751,4 +764,7 @@ def compile(
     _compile(source, out_path, backward, store_original, lowercase)
 
 
-__all__ = ["Stemmer", "TrieBuilder", "algorithms", "compile", "version"]
+__all__ = [
+    "CompiledTrieV8", "TrieV8Metadata", "Stemmer", "TrieBuilder",
+    "algorithms", "compile", "version",
+]

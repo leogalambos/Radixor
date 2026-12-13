@@ -40,8 +40,6 @@ import org.apache.lucene.analysis.en.EnglishPossessiveFilter;
 import org.apache.lucene.analysis.en.KStemFilter;
 import org.apache.lucene.analysis.en.PorterStemFilter;
 import org.apache.lucene.analysis.tokenattributes.CharTermAttribute;
-import org.egothor.stemmer.benchmark.snowball.ext.englishStemmer;
-import org.egothor.stemmer.benchmark.snowball.ext.porterStemmer;
 
 import org.openjdk.jmh.annotations.Benchmark;
 import org.openjdk.jmh.annotations.BenchmarkMode;
@@ -149,8 +147,8 @@ public class EnglishStemmerComparisonBenchmark {
          */
         @Setup(Level.Trial)
         public void setUp() {
-            this.porterStemmer = new SnowballStemmerAdapter(porterStemmer::new);
-            this.englishPorterStemmer = new SnowballStemmerAdapter(englishStemmer::new);
+            this.porterStemmer = new SnowballStemmerAdapter("porter");
+            this.englishPorterStemmer = new SnowballStemmerAdapter("english");
             this.lucenePorter = new LucenePorterStemmerCopied();
             this.paiceHuskLancaster = new PaiceHuskLancasterStemmer();
             this.openNlpPorterStemmer = new opennlp.tools.stemmer.PorterStemmer();

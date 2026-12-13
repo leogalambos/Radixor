@@ -34,10 +34,10 @@ import java.io.IOException;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.UnaryOperator;
 
 import org.egothor.stemmer.benchmark.ProhibitedModelBenchmarkManifest;
 import org.egothor.stemmer.benchmark.ProhibitedSnowballLanguageCase;
-import org.egothor.stemmer.benchmark.snowball.SnowballStemmer;
 
 /** Produces pairwise quality evidence for exact prohibited Snowball peers. */
 public final class ProhibitedSnowballQualityApplication {
@@ -63,10 +63,10 @@ public final class ProhibitedSnowballQualityApplication {
             final List<GoldStandardGroup> groups = BundledGoldStandardLoader.loadPath(
                     entry.dictionary(), entry.modelId());
             for (ProcessingMode mode : ProcessingMode.values()) {
-                final SnowballStemmer stemmer = languageCase.createStemmer();
+                final UnaryOperator<String> stemmer = languageCase.createStemmer();
                 results.add(QualityEvaluator.evaluate(
                         languageCase.candidate(), entry.language(), mode, groups,
-                        token -> stem(stemmer, token)).withModelProvenance(
+                        stemmer::apply).withModelProvenance(
                                 entry.modelId(), entry.modelVersion(), entry.modelSha256()));
             }
         }
@@ -86,9 +86,4 @@ public final class ProhibitedSnowballQualityApplication {
                 "Guarded prohibited manifest omits exact Snowball case " + languageCase.modelId() + ".");
     }
 
-    private static String stem(final SnowballStemmer stemmer, final String token) {
-        stemmer.setCurrent(token);
-        stemmer.stem();
-        return stemmer.getCurrent();
-    }
 }

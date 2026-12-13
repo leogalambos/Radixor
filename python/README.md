@@ -151,6 +151,10 @@ s = Stemmer(path="/data/custom.gz")        # custom gzipped dictionary
 s = Stemmer(compiled="/data/custom.rxc")   # prepared v7 binary
 ```
 
+The same `Stemmer(compiled=path)` call loads a
+[Radixor v8 model](https://leogalambos.github.io/Radixor/snowball-tries/#python-and-python-c)
+built with the Java Snowball compiler.
+
 `backward` selects the traversal direction; when left as `None` it defaults to
 BACKWARD for suffix-oriented data in every writing system. Set it to `False`
 only for deliberately prefix-oriented custom data. `store_original` (default

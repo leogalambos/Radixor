@@ -9,6 +9,10 @@ deterministic **trie of patch commands**.
 
 That distinction is the shortest way to understand the project.
 
+Applications that need Snowball's stemming rules can compile a Snowball
+grammar into a v8 trie and load it in any Radixor runtime. See the
+[Snowball guide](snowball-tries.md) and [Java comparison](benchmarks/snowball-v8-all-languages.md).
+
 ## A learned transformation stemmer
 
 A conventional dictionary lookup stores a relationship such as:

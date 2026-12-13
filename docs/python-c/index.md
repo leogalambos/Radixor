@@ -43,3 +43,4 @@ capability distinction, not a model-quality distinction.
 - [Python-C usage and API](usage.md)
 - [Shared Python Performance](../python/performance.md)
 - [Shared Data Formats](../data-formats.md)
+- [Load a Radixor v8 trie](../snowball-tries.md#python-and-python-c)

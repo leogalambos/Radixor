@@ -237,9 +237,7 @@ public final class StemmerPatchTrieBinaryIO {
     /* default */ static FrequencyTrie<CompiledPatchCommand> readCompiled(final Path path) throws IOException {
         Objects.requireNonNull(path, PATH_PARAMETER);
 
-        try (InputStream fileInputStream = Files.newInputStream(path)) {
-            return readCompiled(fileInputStream);
-        }
+        return CompiledTrieFileLoader.load(path, -1);
     }
 
     /**
@@ -259,9 +257,7 @@ public final class StemmerPatchTrieBinaryIO {
             throws IOException {
         Objects.requireNonNull(path, PATH_PARAMETER);
 
-        try (InputStream fileInputStream = Files.newInputStream(path)) {
-            return readCompiled(fileInputStream, maxExpandedIndex);
-        }
+        return CompiledTrieFileLoader.load(path, maxExpandedIndex);
     }
 
     /**
@@ -327,7 +323,7 @@ public final class StemmerPatchTrieBinaryIO {
      */
     /* default */ static FrequencyTrie<CompiledPatchCommand> readCompiled(final InputStream inputStream,
             final int maxExpandedIndex) throws IOException {
-        return readCompiled(inputStream, maxExpandedIndex, CompiledPatchCommand::compile);
+        return CompiledTrieFileLoader.load(Objects.requireNonNull(inputStream, "inputStream"), maxExpandedIndex);
     }
 
     /**

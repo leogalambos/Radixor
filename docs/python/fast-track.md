@@ -78,4 +78,5 @@ migration when PyStemmer is absent; otherwise use
 - Continue with the [Python-C Quick Start](../python-c/quick-start.md) for the
   scalar-oriented C runtime.
 - Use [Python (PyO3) Usage and API](usage.md) as the method reference.
+- To use a Snowball grammar, [load its compiled v8 trie](../snowball-tries.md#python-and-python-c) in either Python runtime.
 - Review the reproducible [Python performance results](performance.md).

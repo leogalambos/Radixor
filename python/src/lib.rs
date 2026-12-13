@@ -36,6 +36,7 @@ mod dict;
 mod encoder;
 mod patch;
 mod serial;
+mod trie_v8;
 mod trie;
 
 use flate2::read::GzDecoder;
@@ -1236,6 +1237,7 @@ fn compile(
 #[pymodule]
 fn _radixor(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<StemmerCore>()?;
+    m.add_class::<trie_v8::TrieV8Core>()?;
     m.add_class::<TrieBuilder>()?;
     m.add_function(wrap_pyfunction!(compile, m)?)?;
     Ok(())

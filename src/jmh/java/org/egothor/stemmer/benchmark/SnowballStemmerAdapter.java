@@ -31,8 +31,7 @@
 package org.egothor.stemmer.benchmark;
 
 import java.util.Objects;
-
-import org.egothor.stemmer.benchmark.snowball.SnowballStemmer;
+import java.util.function.UnaryOperator;
 
 /**
  * Small adapter around a Snowball stemmer instance used by benchmarks.
@@ -52,25 +51,40 @@ final class SnowballStemmerAdapter {
     interface Factory {
 
         /**
-         * Creates a new Snowball stemmer instance.
+         * Creates a new thread-confined Snowball stemmer.
          *
-         * @return new Snowball stemmer
+         * @param algorithm upstream algorithm identifier
+         * @return stemmer function
          */
-        SnowballStemmer create();
+        UnaryOperator<String> create(String algorithm);
     }
 
     /**
      * Reusable Snowball stemmer instance.
      */
-    private final SnowballStemmer stemmer;
+    private final UnaryOperator<String> stemmer;
 
     /**
      * Creates a new adapter.
      *
-     * @param factory factory creating the concrete Snowball stemmer
+     * @param algorithm upstream algorithm identifier
      */
-    SnowballStemmerAdapter(final Factory factory) {
-        this.stemmer = Objects.requireNonNull(factory, "factory").create();
+    SnowballStemmerAdapter(final String algorithm) {
+        Objects.requireNonNull(algorithm, "algorithm");
+        this.stemmer = loadFactory().create(algorithm);
+    }
+
+    private static Factory loadFactory() {
+        try {
+            // The benchmark harness builds offline. Resolve the optional binding once during state setup.
+            return Class.forName("org.egothor.stemmer.benchmark.OfficialSnowballReference")
+                    .asSubclass(Factory.class)
+                    .getDeclaredConstructor()
+                    .newInstance();
+        } catch (ReflectiveOperationException exception) {
+            throw new IllegalStateException(
+                    "Prepare the official Snowball benchmark classpath with writeJmhRuntimeClasspath.", exception);
+        }
     }
 
     /**
@@ -80,8 +94,6 @@ final class SnowballStemmerAdapter {
      * @return produced stem
      */
     String stem(final String token) {
-        this.stemmer.setCurrent(token);
-        this.stemmer.stem();
-        return this.stemmer.getCurrent();
+        return this.stemmer.apply(token);
     }
 }

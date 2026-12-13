@@ -141,6 +141,7 @@ Continue with:
 
 - [Integration lifecycle](integration-deep-dive.md) for production lifecycle guidance.
 - [Loading and building stemmers](programmatic-loading-and-building.md) for all loading APIs.
+- [Compile a Snowball grammar into a Radixor v8 trie](snowball-tries.md) or [load an existing v8 trie](snowball-tries.md#load-and-stem).
 - [Model selection and loading](model-selection-and-loading.md) for model dependencies, variants, and failures.
 - [Built-in languages](built-in-languages.md) for defaults and optional variants.
 - [Benchmarking](benchmarking.md) for speed and quality interpretation.

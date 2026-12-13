@@ -21,21 +21,27 @@ but differ in integration surface and model-management capabilities.
 | Move from PyStemmer without changing familiar method names | [Python migration methods](python/fast-track.md#3-use-pystemmer-compatible-fallback-semantics) |
 | Select a published model | [Model selection and loading](model-selection-and-loading.md) |
 | Compile a source dictionary | [CLI compilation](cli-compilation.md) or [Python model compilation](python/model-compilation.md) |
+| Compile a Snowball grammar or use a compiled v8 trie | [Compile a grammar into a Radixor v8 trie](snowball-tries.md) or [load a v8 trie](snowball-tries.md#load-and-stem) |
 | Deploy an interoperable compiled model | [Compiled data formats](data-formats.md) |
 | Evaluate measured quality and throughput | [Current benchmark results](benchmarks/index.md) and [Python runtime performance](python/performance.md) |
 | Review support, security, or release policy | [Trust, security, and support](trust-security-and-support.md) |
 
 | Implementation | Role | Best fit | Performance model | Model capabilities |
 |---|---|---|---|---|
-| **Java** (`org.egothor:radixor`) | Complete reference implementation | JVM applications and model development | Direct JVM calls; allocation-conscious APIs | Complete functionality: selectable reduction and normalization, trie construction, extension and persistence |
-| **Python (PyO3)** (`radixor`) | Native Python runtime with batch, compilation, and customization APIs | Python pipelines that need model compilation, rich results, or high batch throughput | Batch methods amortize the Python/native boundary | Loads compiled models, compiles dictionaries, and supports custom rules |
-| **Python-C** (`radixor-c`) | Focused runtime implemented against the CPython C API | Python applications that primarily consume prepared models | Low native-call overhead, including calls for individual words | Loads compiled models and stems text; it does not expose trie compilation or modification |
+| **Java** (`org.egothor:radixor`) | Complete reference implementation | JVM applications and model development | Direct JVM calls; allocation-conscious APIs | Selectable reduction and normalization, dictionary trie construction, extension, and persistence. Loads v7 and v8 tries. The separate Java compiler builds v8 tries from Snowball grammars. |
+| **Python (PyO3)** (`radixor`) | Native Python runtime with batch, compilation, and customization APIs | Python pipelines that need model compilation, rich results, or high batch throughput | Batch methods amortize the Python/native boundary | Loads compiled v7 and v8 tries, compiles dictionaries, and supports custom rules |
+| **Python-C** (`radixor-c`) | Focused runtime implemented against the CPython C API | Python applications that primarily consume prepared models | Low native-call overhead, including calls for individual words | Loads compiled v7 and v8 tries and stems text; it does not expose trie compilation or modification |
 
 Java is the complete reference implementation. `radixor-c` is not a
 reduced-quality stemmer: it uses the same compiled models and produces the same
 stemming results. Its smaller **management API** is an intentional runtime
 boundary. Use `radixor` when a Python application must compile or customize a
 model; use `radixor-c` when it only needs to load and execute one.
+
+For applications that use Snowball stemming, compile the grammar in Java
+and use the resulting v8 trie in any runtime. The [Snowball v8 benchmark](benchmarks/snowball-v8-all-languages.md)
+compares the two Java engines on the same inputs and reports output agreement
+and throughput across 39 profiles.
 
 <span id="supported-releases-and-versioning"></span>
 

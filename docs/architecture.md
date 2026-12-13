@@ -15,7 +15,8 @@ for the supported public boundary.
 
 | Component | Responsibility |
 |---|---|
-| Root Radixor core | Patch commands, dictionary parser, trie construction/lookup, descriptor and registry APIs, loaders; no language data |
+| Root Radixor core | Patch commands, dictionary parser, trie construction and lookup, descriptor and registry APIs, and built-in v7 and v8 readers. Language data is packaged separately. |
+| Snowball grammar compiler (`:snowball:compiler`) | Optional Java command-line tool that produces Radixor v8 tries from Snowball grammars. |
 | Individual model module | Immutable source input and license; publishes one independently versioned resource JAR |
 | `StemmerModelRegistry` | Deterministic index/descriptor discovery and selection by model ID or language default |
 | `StemmerModelDescriptor` | Immutable public view of validated runtime identity, format, resource, checksum, and source URL |
@@ -41,10 +42,9 @@ JARs, `ServiceLoader`, descriptors, or the Java registry.
 `Stemmer("<alias>")` resolves and synchronously loads a compiled standard model;
 it does not parse a textual dictionary at application startup.
 `radixor.compile(...)` remains available for application-owned textual
-dictionaries, and `Stemmer(compiled=...)` loads the resulting version 7
-artifact. The Java, Python, and Python-C in-memory layouts are intentionally different;
-the shared dictionary syntax and version 7 binary stream are their
-interoperability boundaries. See [Radixor for Python](python/index.md) and
+dictionaries. Both Python ports use `Stemmer(compiled=...)` to load v7
+and v8. The Java, Python, and Python-C runtimes share the persisted formats
+and use distinct in-memory layouts. See [Radixor for Python](python/index.md) and
 [Compiling Dictionaries in Python](python/model-compilation.md).
 
 ## Runtime model discovery and loading

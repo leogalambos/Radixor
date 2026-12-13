@@ -56,3 +56,7 @@ radixor.compile("domain.tsv.gz", "models/domain-english.rxc", language="en")
 ```
 
 See [Data Formats](../data-formats.md) for the complete workflow.
+
+The same `Stemmer(compiled=...)` call also opens a
+[Radixor v8 trie](../snowball-tries.md#python-and-python-c) produced by
+the Java compiler.

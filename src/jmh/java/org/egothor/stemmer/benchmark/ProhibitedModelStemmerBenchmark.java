@@ -34,10 +34,10 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.concurrent.TimeUnit;
+import java.util.function.UnaryOperator;
 
 import org.egothor.stemmer.ReductionMode;
 import org.egothor.stemmer.StemmerPatchTrieLoader;
-import org.egothor.stemmer.benchmark.snowball.SnowballStemmer;
 import org.openjdk.jmh.annotations.Benchmark;
 import org.openjdk.jmh.annotations.BenchmarkMode;
 import org.openjdk.jmh.annotations.Level;
@@ -74,7 +74,7 @@ public class ProhibitedModelStemmerBenchmark {
 
         private String[] tokens;
         private RadixorBenchmarkStemmer stemmer;
-        private SnowballStemmer snowballStemmer;
+        private UnaryOperator<String> snowballStemmer;
 
         /**
          * Loads one staged dictionary without consulting the production registry.
@@ -138,14 +138,12 @@ public class ProhibitedModelStemmerBenchmark {
      */
     @Benchmark
     public void snowballDirect(final ModelState state, final Blackhole blackhole) {
-        final SnowballStemmer snowball = state.snowballStemmer;
+        final UnaryOperator<String> snowball = state.snowballStemmer;
         if (snowball == null) {
             throw new IllegalStateException("No exact prohibited Snowball case exists for " + state.modelId + ".");
         }
         for (String token : state.tokens) {
-            snowball.setCurrent(token);
-            snowball.stem();
-            blackhole.consume(snowball.getCurrent());
+            blackhole.consume(snowball.apply(token));
         }
     }
 }

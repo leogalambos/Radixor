@@ -1963,6 +1963,8 @@ static PyTypeObject StemmerCoreType = {
 
 /* Module initialization. */
 
+int radixor_add_trie_v8_core(PyObject *module);
+
 static PyModuleDef _radixor_c_module = {
     .m_base = PyModuleDef_HEAD_INIT,
     .m_name = "_radixor_c",
@@ -1988,6 +1990,10 @@ PyMODINIT_FUNC PyInit__radixor_c(void)
     Py_INCREF(&StemmerCoreType);
     if (PyModule_AddObject(m, "StemmerCore", (PyObject *)&StemmerCoreType) < 0) {
         Py_DECREF(&StemmerCoreType);
+        Py_DECREF(m);
+        return NULL;
+    }
+    if (radixor_add_trie_v8_core(m) < 0) {
         Py_DECREF(m);
         return NULL;
     }

@@ -37,7 +37,6 @@ import java.util.concurrent.TimeUnit;
 import org.egothor.stemmer.FrequencyTrie;
 import org.egothor.stemmer.ReductionMode;
 import org.egothor.stemmer.StemmerPatchTrieLoader;
-import org.egothor.stemmer.benchmark.snowball.ext.porterStemmer;
 import org.openjdk.jmh.annotations.AuxCounters;
 import org.openjdk.jmh.annotations.Benchmark;
 import org.openjdk.jmh.annotations.BenchmarkMode;
@@ -101,7 +100,7 @@ public class EnglishStemmerComparisonBenchmarkQuality {
             this.radixorStemmer = new RadixorBenchmarkStemmer(StemmerPatchTrieLoader.loadCompiled(
                     StemmerPatchTrieLoader.Language.US_UK, true,
                     ReductionMode.MERGE_SUBTREES_WITH_EQUIVALENT_RANKED_GET_ALL_RESULTS));
-            this.porterStemmer = new SnowballStemmerAdapter(porterStemmer::new);
+            this.porterStemmer = new SnowballStemmerAdapter("porter");
         }
     }
 

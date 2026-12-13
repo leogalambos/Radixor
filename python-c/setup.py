@@ -46,7 +46,7 @@ else:
 
 ext = Extension(
     "radixor_c._radixor_c",
-    sources=["src/_radixor_c.c"],
+    sources=["src/_radixor_c.c", "src/trie_v8.c"],
     extra_compile_args=extra_compile_args,
     extra_link_args=extra_link_args,
 )

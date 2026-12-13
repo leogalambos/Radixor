@@ -31,34 +31,6 @@
 package org.egothor.stemmer.benchmark;
 
 import org.egothor.stemmer.StemmerPatchTrieLoader;
-import org.egothor.stemmer.benchmark.snowball.ext.arabicStemmer;
-import org.egothor.stemmer.benchmark.snowball.ext.armenianStemmer;
-import org.egothor.stemmer.benchmark.snowball.ext.catalanStemmer;
-import org.egothor.stemmer.benchmark.snowball.ext.czechStemmer;
-import org.egothor.stemmer.benchmark.snowball.ext.danishStemmer;
-import org.egothor.stemmer.benchmark.snowball.ext.dutchStemmer;
-import org.egothor.stemmer.benchmark.snowball.ext.englishStemmer;
-import org.egothor.stemmer.benchmark.snowball.ext.estonianStemmer;
-import org.egothor.stemmer.benchmark.snowball.ext.finnishStemmer;
-import org.egothor.stemmer.benchmark.snowball.ext.frenchStemmer;
-import org.egothor.stemmer.benchmark.snowball.ext.germanStemmer;
-import org.egothor.stemmer.benchmark.snowball.ext.greekStemmer;
-import org.egothor.stemmer.benchmark.snowball.ext.hungarianStemmer;
-import org.egothor.stemmer.benchmark.snowball.ext.indonesianStemmer;
-import org.egothor.stemmer.benchmark.snowball.ext.irishStemmer;
-import org.egothor.stemmer.benchmark.snowball.ext.italianStemmer;
-import org.egothor.stemmer.benchmark.snowball.ext.lithuanianStemmer;
-import org.egothor.stemmer.benchmark.snowball.ext.norwegianStemmer;
-import org.egothor.stemmer.benchmark.snowball.ext.persianStemmer;
-import org.egothor.stemmer.benchmark.snowball.ext.polishStemmer;
-import org.egothor.stemmer.benchmark.snowball.ext.portugueseStemmer;
-import org.egothor.stemmer.benchmark.snowball.ext.russianStemmer;
-import org.egothor.stemmer.benchmark.snowball.ext.romanianStemmer;
-import org.egothor.stemmer.benchmark.snowball.ext.sesothoStemmer;
-import org.egothor.stemmer.benchmark.snowball.ext.spanishStemmer;
-import org.egothor.stemmer.benchmark.snowball.ext.swedishStemmer;
-import org.egothor.stemmer.benchmark.snowball.ext.turkishStemmer;
-import org.egothor.stemmer.benchmark.snowball.ext.yiddishStemmer;
 
 /**
  * Maps Radixor dictionary languages to matching official Snowball algorithms.
@@ -66,153 +38,153 @@ import org.egothor.stemmer.benchmark.snowball.ext.yiddishStemmer;
 enum SnowballLanguageCase {
 
     /** Arabic Snowball stemming over the Radixor Arabic dictionary. */
-    ARABIC("Arabic", StemmerPatchTrieLoader.Language.AR, arabicStemmer::new, "Arabic",
+    ARABIC("Arabic", StemmerPatchTrieLoader.Language.AR, "arabic", "Arabic",
             "snowballDirect[ARABIC]", "SNOWBALL_ARABIC_DIRECT"),
 
     /** Armenian Snowball stemming over the Radixor Armenian dictionary. */
-    ARMENIAN("Armenian", StemmerPatchTrieLoader.Language.HY_AM, armenianStemmer::new, "Armenian",
+    ARMENIAN("Armenian", StemmerPatchTrieLoader.Language.HY_AM, "armenian", "Armenian",
             "snowballDirect[ARMENIAN]", "SNOWBALL_ARMENIAN_DIRECT"),
 
     /** Catalan Snowball stemming over the Radixor Catalan dictionary. */
-    CATALAN("Catalan", StemmerPatchTrieLoader.Language.CA_ES, catalanStemmer::new, "Catalan",
+    CATALAN("Catalan", StemmerPatchTrieLoader.Language.CA_ES, "catalan", "Catalan",
             "snowballDirect[CATALAN]", "SNOWBALL_CATALAN_DIRECT"),
 
     /**
      * Czech Snowball stemming over the Radixor Czech dictionary.
      */
-    CZECH("Czech", StemmerPatchTrieLoader.Language.CS_CZ, czechStemmer::new, null,
+    CZECH("Czech", StemmerPatchTrieLoader.Language.CS_CZ, "czech", null,
             "snowballDirect[CZECH]", "SNOWBALL_CZECH_DIRECT"),
 
     /**
      * Danish Snowball stemming over the Radixor Danish dictionary.
      */
-    DANISH("Danish", StemmerPatchTrieLoader.Language.DA_DK, danishStemmer::new, "Danish",
+    DANISH("Danish", StemmerPatchTrieLoader.Language.DA_DK, "danish", "Danish",
             "snowballDirect[DANISH]", "SNOWBALL_DANISH_DIRECT"),
 
     /**
      * Dutch Snowball stemming over the Radixor Dutch dictionary.
      */
-    DUTCH("Dutch", StemmerPatchTrieLoader.Language.NL_NL, dutchStemmer::new, "Dutch",
+    DUTCH("Dutch", StemmerPatchTrieLoader.Language.NL_NL, "dutch", "Dutch",
             "snowballDirect[DUTCH]", "SNOWBALL_DUTCH_DIRECT"),
 
     /** Estonian Snowball stemming over the Radixor Estonian dictionary. */
-    ESTONIAN("Estonian", StemmerPatchTrieLoader.Language.ET_EE, estonianStemmer::new, "Estonian",
+    ESTONIAN("Estonian", StemmerPatchTrieLoader.Language.ET_EE, "estonian", "Estonian",
             "snowballDirect[ESTONIAN]", "SNOWBALL_ESTONIAN_DIRECT"),
 
     /** English Porter2 Snowball stemming over the Radixor English dictionary. */
-    ENGLISH("English", StemmerPatchTrieLoader.Language.US_UK, englishStemmer::new, "English",
+    ENGLISH("English", StemmerPatchTrieLoader.Language.US_UK, "english", "English",
             "snowballEnglishPorter2", "ENGLISH_SNOWBALL_PORTER2"),
 
     /**
      * Finnish Snowball stemming over the Radixor Finnish dictionary.
      */
-    FINNISH("Finnish", StemmerPatchTrieLoader.Language.FI_FI, finnishStemmer::new, "Finnish",
+    FINNISH("Finnish", StemmerPatchTrieLoader.Language.FI_FI, "finnish", "Finnish",
             "snowballDirect[FINNISH]", "SNOWBALL_FINNISH_DIRECT"),
 
     /**
      * French Snowball stemming over the Radixor French dictionary.
      */
-    FRENCH("French", StemmerPatchTrieLoader.Language.FR_FR, frenchStemmer::new, "French",
+    FRENCH("French", StemmerPatchTrieLoader.Language.FR_FR, "french", "French",
             "snowballDirect[FRENCH]", "SNOWBALL_FRENCH_DIRECT"),
 
     /**
      * German Snowball stemming over the Radixor German dictionary.
      */
-    GERMAN("German", StemmerPatchTrieLoader.Language.DE_DE, germanStemmer::new, "German",
+    GERMAN("German", StemmerPatchTrieLoader.Language.DE_DE, "german", "German",
             "snowballDirect[GERMAN]", "SNOWBALL_GERMAN_DIRECT"),
 
     /** Greek Snowball stemming over the Radixor Greek dictionary. */
-    GREEK("Greek", StemmerPatchTrieLoader.Language.EL_GR, greekStemmer::new, "Greek",
+    GREEK("Greek", StemmerPatchTrieLoader.Language.EL_GR, "greek", "Greek",
             "snowballDirect[GREEK]", "SNOWBALL_GREEK_DIRECT"),
 
     /**
      * Hungarian Snowball stemming over the Radixor Hungarian dictionary.
      */
-    HUNGARIAN("Hungarian", StemmerPatchTrieLoader.Language.HU_HU, hungarianStemmer::new, "Hungarian",
+    HUNGARIAN("Hungarian", StemmerPatchTrieLoader.Language.HU_HU, "hungarian", "Hungarian",
             "snowballDirect[HUNGARIAN]", "SNOWBALL_HUNGARIAN_DIRECT"),
 
     /** Indonesian Snowball stemming over the Radixor Indonesian dictionary. */
-    INDONESIAN("Indonesian", StemmerPatchTrieLoader.Language.ID_ID, indonesianStemmer::new, "Indonesian",
+    INDONESIAN("Indonesian", StemmerPatchTrieLoader.Language.ID_ID, "indonesian", "Indonesian",
             "snowballDirect[INDONESIAN]", "SNOWBALL_INDONESIAN_DIRECT"),
 
     /** Irish Snowball stemming over the Radixor Irish dictionary. */
-    IRISH("Irish", StemmerPatchTrieLoader.Language.GA_IE, irishStemmer::new, "Irish",
+    IRISH("Irish", StemmerPatchTrieLoader.Language.GA_IE, "irish", "Irish",
             "snowballDirect[IRISH]", "SNOWBALL_IRISH_DIRECT"),
 
     /**
      * Italian Snowball stemming over the Radixor Italian dictionary.
      */
-    ITALIAN("Italian", StemmerPatchTrieLoader.Language.IT_IT, italianStemmer::new, "Italian",
+    ITALIAN("Italian", StemmerPatchTrieLoader.Language.IT_IT, "italian", "Italian",
             "snowballDirect[ITALIAN]", "SNOWBALL_ITALIAN_DIRECT"),
 
     /** Lithuanian Snowball stemming over the Radixor Lithuanian dictionary. */
-    LITHUANIAN("Lithuanian", StemmerPatchTrieLoader.Language.LT_LT, lithuanianStemmer::new, "Lithuanian",
+    LITHUANIAN("Lithuanian", StemmerPatchTrieLoader.Language.LT_LT, "lithuanian", "Lithuanian",
             "snowballDirect[LITHUANIAN]", "SNOWBALL_LITHUANIAN_DIRECT"),
 
     /**
      * Norwegian Snowball stemming over the Radixor Bokmal dictionary.
      */
-    NORWEGIAN_BOKMAL("Norwegian Bokmal", StemmerPatchTrieLoader.Language.NB_NO, norwegianStemmer::new,
+    NORWEGIAN_BOKMAL("Norwegian Bokmal", StemmerPatchTrieLoader.Language.NB_NO, "norwegian",
             "Norwegian", "snowballDirect[NORWEGIAN_BOKMAL]", "SNOWBALL_NORWEGIAN_BOKMAL_DIRECT"),
 
     /**
      * Norwegian Snowball stemming over the Radixor Nynorsk dictionary.
      */
-    NORWEGIAN_NYNORSK("Norwegian Nynorsk", StemmerPatchTrieLoader.Language.NN_NO, norwegianStemmer::new,
+    NORWEGIAN_NYNORSK("Norwegian Nynorsk", StemmerPatchTrieLoader.Language.NN_NO, "norwegian",
             "Norwegian", "snowballDirect[NORWEGIAN_NYNORSK]", "SNOWBALL_NORWEGIAN_NYNORSK_DIRECT"),
 
     /**
      * Persian Snowball stemming over the Radixor Persian dictionary.
      */
-    PERSIAN("Persian", StemmerPatchTrieLoader.Language.FA_IR, persianStemmer::new, null,
+    PERSIAN("Persian", StemmerPatchTrieLoader.Language.FA_IR, "persian", null,
             "snowballDirect[PERSIAN]", "SNOWBALL_PERSIAN_DIRECT"),
 
     /**
      * Polish Snowball stemming over the Radixor Polish dictionary.
      */
-    POLISH("Polish", StemmerPatchTrieLoader.Language.PL_PL, polishStemmer::new, null,
+    POLISH("Polish", StemmerPatchTrieLoader.Language.PL_PL, "polish", null,
             "snowballDirect[POLISH]", "SNOWBALL_POLISH_DIRECT"),
 
     /**
      * Portuguese Snowball stemming over the Radixor Portuguese dictionary.
      */
-    PORTUGUESE("Portuguese", StemmerPatchTrieLoader.Language.PT_PT, portugueseStemmer::new, "Portuguese",
+    PORTUGUESE("Portuguese", StemmerPatchTrieLoader.Language.PT_PT, "portuguese", "Portuguese",
             "snowballDirect[PORTUGUESE]", "SNOWBALL_PORTUGUESE_DIRECT"),
 
     /**
      * Russian Snowball stemming over the Radixor Russian dictionary.
      */
-    RUSSIAN("Russian", StemmerPatchTrieLoader.Language.RU_RU, russianStemmer::new, "Russian",
+    RUSSIAN("Russian", StemmerPatchTrieLoader.Language.RU_RU, "russian", "Russian",
             "snowballDirect[RUSSIAN]", "SNOWBALL_RUSSIAN_DIRECT"),
 
     /** Romanian Snowball stemming over the Radixor Romanian dictionary. */
-    ROMANIAN("Romanian", StemmerPatchTrieLoader.Language.RO_RO, romanianStemmer::new, "Romanian",
+    ROMANIAN("Romanian", StemmerPatchTrieLoader.Language.RO_RO, "romanian", "Romanian",
             "snowballDirect[ROMANIAN]", "SNOWBALL_ROMANIAN_DIRECT"),
 
     /** Southern Sotho Snowball stemming over the matching Radixor dictionary. */
-    SESOTHO("Southern Sotho", StemmerPatchTrieLoader.Language.ST_ZA, sesothoStemmer::new, null,
+    SESOTHO("Southern Sotho", StemmerPatchTrieLoader.Language.ST_ZA, "sesotho", null,
             "snowballDirect[SESOTHO]", "SNOWBALL_SESOTHO_DIRECT"),
 
     /**
      * Spanish Snowball stemming over the Radixor Spanish dictionary.
      */
-    SPANISH("Spanish", StemmerPatchTrieLoader.Language.ES_ES, spanishStemmer::new, "Spanish",
+    SPANISH("Spanish", StemmerPatchTrieLoader.Language.ES_ES, "spanish", "Spanish",
             "snowballDirect[SPANISH]", "SNOWBALL_SPANISH_DIRECT"),
 
     /**
      * Swedish Snowball stemming over the Radixor Swedish dictionary.
      */
-    SWEDISH("Swedish", StemmerPatchTrieLoader.Language.SV_SE, swedishStemmer::new, "Swedish",
+    SWEDISH("Swedish", StemmerPatchTrieLoader.Language.SV_SE, "swedish", "Swedish",
             "snowballDirect[SWEDISH]", "SNOWBALL_SWEDISH_DIRECT"),
 
     /** Turkish Snowball stemming over the Radixor Turkish dictionary. */
-    TURKISH("Turkish", StemmerPatchTrieLoader.Language.TR_TR, turkishStemmer::new, "Turkish",
+    TURKISH("Turkish", StemmerPatchTrieLoader.Language.TR_TR, "turkish", "Turkish",
             "snowballDirect[TURKISH]", "SNOWBALL_TURKISH_DIRECT"),
 
     /**
      * Yiddish Snowball stemming over the Radixor Yiddish dictionary.
      */
-    YIDDISH("Yiddish", StemmerPatchTrieLoader.Language.YI, yiddishStemmer::new, "Yiddish",
+    YIDDISH("Yiddish", StemmerPatchTrieLoader.Language.YI, "yiddish", "Yiddish",
             "snowballDirect[YIDDISH]", "SNOWBALL_YIDDISH_DIRECT");
 
     /**
@@ -226,9 +198,9 @@ enum SnowballLanguageCase {
     private final StemmerPatchTrieLoader.Language radixorLanguage;
 
     /**
-     * Factory for the isolated benchmark-only Snowball implementation.
+     * Algorithm identifier for the isolated benchmark-only Snowball implementation.
      */
-    private final SnowballStemmerAdapter.Factory directFactory;
+    private final String directAlgorithm;
 
     /**
      * Lucene SnowballFilter algorithm name.
@@ -249,17 +221,17 @@ enum SnowballLanguageCase {
      *
      * @param displayLanguage human-readable language name
      * @param radixorLanguage matching Radixor language resource
-     * @param directFactory direct Snowball stemmer factory
+     * @param directAlgorithm upstream Snowball algorithm identifier
      * @param luceneSnowballName Lucene SnowballFilter algorithm name, or {@code null}
      * @param speedMethod exact speed benchmark method selector
      * @param qualityCandidate exact quality benchmark candidate name
      */
     SnowballLanguageCase(final String displayLanguage, final StemmerPatchTrieLoader.Language radixorLanguage,
-            final SnowballStemmerAdapter.Factory directFactory, final String luceneSnowballName,
+            final String directAlgorithm, final String luceneSnowballName,
             final String speedMethod, final String qualityCandidate) {
         this.displayLanguage = displayLanguage;
         this.radixorLanguage = radixorLanguage;
-        this.directFactory = directFactory;
+        this.directAlgorithm = directAlgorithm;
         this.luceneSnowballName = luceneSnowballName;
         this.speedMethod = speedMethod;
         this.qualityCandidate = qualityCandidate;
@@ -308,7 +280,7 @@ enum SnowballLanguageCase {
      * @return direct Snowball adapter
      */
     SnowballStemmerAdapter createDirectStemmer() {
-        return new SnowballStemmerAdapter(this.directFactory);
+        return new SnowballStemmerAdapter(this.directAlgorithm);
     }
 
     /**

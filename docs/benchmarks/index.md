@@ -12,6 +12,14 @@ three layers:
 This structure keeps methodology separate from per-language result pages, while preserving all
 measured data and the command-class analysis for each Radixor default model.
 
+## Snowball grammar benchmark
+
+The [Snowball v8 benchmark](snowball-v8-all-languages.md) compares Radixor
+and official Java Snowball using the same Snowball grammar and input words.
+It reports stem agreement on verified inputs and throughput for all 39
+profiles in the release manifest. The dictionary-model results below
+measure agreement with the model's lexical reference.
+
 ## Read this first
 
 Start with [Benchmarking](../benchmarking.md) for the high-level interpretation model. Three

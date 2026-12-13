@@ -266,13 +266,14 @@ Dictionary compilation is usually a one-time preparation step and is generally f
 - [Programmatic Usage](programmatic-usage.md)
 - [Dictionary format](dictionary-format.md)
 - [CLI compilation](cli-compilation.md)
+- [Build a Snowball trie or use the common v7/v8 loader](snowball-tries.md)
 - [Built-in languages](built-in-languages.md)
 - [Architecture and reduction](architecture-and-reduction.md)
 
 
 ## Persisted trie metadata
 
-Every compiled trie artifact stores a `TrieMetadata` descriptor together with the immutable trie payload. That metadata currently records the binary format version, the `WordTraversalDirection`, the `ReductionSettings` used during compilation, the declared `DiacriticProcessingMode`, and the selected `CaseProcessingMode`. Traversal, case processing, and diacritic processing are applied during runtime lookup (`get`, `getAll`), and case/diacritic processing are also applied during dictionary insertion when a trie is built.
+Every compiled dictionary trie artifact stores a `TrieMetadata` descriptor together with the immutable trie payload. That metadata currently records the binary format version, the `WordTraversalDirection`, the `ReductionSettings` used during compilation, the declared `DiacriticProcessingMode`, and the selected `CaseProcessingMode`. Traversal, case processing, and diacritic processing are applied during runtime lookup (`get`, `getAll`), and case/diacritic processing are also applied during dictionary insertion when a trie is built. [Radixor v8 tries](radixor-v8-format.md#payload-header) expose their own metadata, including the input bound in UTF-16 code units.
 
 `DiacriticProcessingMode.AS_IS` keeps dictionary keys and lookup keys unchanged. `DiacriticProcessingMode.REMOVE` strips diacritics from dictionary keys and lookup keys (for Czech diacritics and broad European Latin-script variants). `DiacriticProcessingMode.AS_IS_AND_STRIPPED_FALLBACK` is currently not supported and raises an `UnsupportedOperationException`.
 !!! note "Radixor 4 model artifacts"

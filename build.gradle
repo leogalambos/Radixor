@@ -1610,6 +1610,7 @@ tasks.register('writeJmhRuntimeClasspath') {
     group = 'verification'
     description = 'Writes the complete modular JMH runtime classpath for isolated direct JMH execution.'
     dependsOn(tasks.named('jmhJar'))
+    dependsOn('snowballReferenceClasses')
     dependsOn(modelProjects().collect { Project modelProject -> modelProject.tasks.named('jar') })
     outputs.file(layout.buildDirectory.file('reports/jmh/jmh-runtime-classpath.txt'))
     doLast {
@@ -1617,7 +1618,8 @@ tasks.register('writeJmhRuntimeClasspath') {
         report.parentFile.mkdirs()
         File executable = tasks.named('jmhJar', Jar).get().archiveFile.get().asFile
         report.setText(executable.absolutePath + File.pathSeparator
-                + sourceSets.jmh.runtimeClasspath.asPath + System.lineSeparator(), 'UTF-8')
+                + sourceSets.jmh.runtimeClasspath.asPath + File.pathSeparator
+                + sourceSets.snowballReference.output.asPath + System.lineSeparator(), 'UTF-8')
     }
 }
 
@@ -1626,6 +1628,7 @@ tasks.register('writeProhibitedBenchmarkRuntimeClasspath') {
     description = 'Writes the private runtime classpath for the guarded prohibited-model benchmark only.'
     final List<Project> prohibitedProjects = prohibitedModelProjects()
     dependsOn(tasks.named('jmhJar'))
+    dependsOn('snowballReferenceClasses')
     dependsOn(tasks.named('testClasses'))
     dependsOn(prohibitedProjects.collect { Project modelProject -> modelProject.tasks.named('jar') })
     outputs.file(layout.buildDirectory.file('prohibited-model-benchmark/runtime-classpath.txt'))
@@ -1660,6 +1663,7 @@ tasks.register('writeProhibitedBenchmarkRuntimeClasspath') {
         report.setText(executable.absolutePath + File.pathSeparator
                 + sourceSets.test.runtimeClasspath.asPath + File.pathSeparator
                 + sourceSets.jmh.runtimeClasspath.asPath + File.pathSeparator
+                + sourceSets.snowballReference.output.asPath + File.pathSeparator
                 + prohibitedJars.collect { File candidate -> candidate.absolutePath }.join(File.pathSeparator)
                 + System.lineSeparator(), 'UTF-8')
     }
@@ -1850,6 +1854,7 @@ javadoc {
 }
 
 apply from: 'gradle/snowball-benchmarks.gradle'
+apply from: 'gradle/snowball-v8-comparison.gradle'
 apply from: 'gradle/paicehusk-benchmarks.gradle'
 apply from: 'gradle/opennlp-benchmarks.gradle'
 apply from: 'gradle/hunspell-benchmarks.gradle'

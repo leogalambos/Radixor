@@ -82,6 +82,7 @@ version and checksum.
 | Page | Purpose |
 | --- | --- |
 | [Benchmark methodology](benchmarks/reference/methodology.md) | Workload design, speed pass, quality pass, normalization policy, and exact-root metrics. |
+| [Snowball v8 benchmark](benchmarks/snowball-v8-all-languages.md) | Verified output agreement, Java throughput, and allocation when both engines use the same Snowball grammar. |
 | [Linguistic quality methodology](benchmarks/reference/linguistic-quality.md) | Pairwise gold standard, over/under-stemming, candidate policies, metrics, and ranking rules. |
 | [Complete pairwise quality results](benchmarks/reference/quality-results.md) | Lossless 286-row language-mode matrix, placement tables, aggregates, secondary-metric leaders, raw-data links, and provenance. |
 | [Tested stemmers](benchmarks/reference/tested-stemmers.md) | Upstream attribution, tested versions, language coverage, adapter behavior, and limitations. |

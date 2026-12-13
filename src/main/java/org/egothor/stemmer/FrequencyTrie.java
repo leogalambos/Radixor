@@ -97,10 +97,19 @@ import org.egothor.stemmer.trie.ReductionSignature;
  * selects. Returned arrays and collections are caller-owned or immutable.
  * </p>
  *
+ * <p>
+ * A compiled Radixor v8 trie supplies one patch for each key in its compiled
+ * domain, regardless of lookup mode. Its grammar operates on the original
+ * key, including for the normalized lookup methods. Lookups that evaluate a key
+ * beyond {@link #maxInputLength()} throw {@link IllegalArgumentException}.
+ * Dictionary graph serialization and {@link FrequencyTrieBuilders} graph
+ * operations require a dictionary trie.
+ * </p>
+ *
  * @param <V> value type
  */
 @SuppressWarnings({ "PMD.CyclomaticComplexity", "PMD.CouplingBetweenObjects" })
-public final class FrequencyTrie<V> {
+public sealed class FrequencyTrie<V> permits V8FrequencyTrie {
 
     /**
      * Logger of this class.
@@ -118,7 +127,7 @@ public final class FrequencyTrie<V> {
     private static final int FINGERPRINT_FORMAT_VERSION = 2;
 
     /**
-     * Root node of the compiled read-only trie.
+     * Root node of the compiled dictionary trie, or null for a specialized graph.
      */
     private final CompiledNode<V> root;
 
@@ -309,7 +318,22 @@ public final class FrequencyTrie<V> {
      */
     private FrequencyTrie(final IntFunction<V[]> arrayFactory, final CompiledNode<V> root,
             final TrieMetadata metadata) {
-        this.root = Objects.requireNonNull(root, "root");
+        this(arrayFactory, metadata, Objects.requireNonNull(root, "root"));
+    }
+
+    /**
+     * Creates a trie whose immutable graph is managed by its specialized implementation.
+     *
+     * @param arrayFactory array factory
+     * @param metadata trie metadata
+     */
+    FrequencyTrie(final IntFunction<V[]> arrayFactory, final TrieMetadata metadata) {
+        this(arrayFactory, metadata, null);
+    }
+
+    private FrequencyTrie(final IntFunction<V[]> arrayFactory, final TrieMetadata metadata,
+            final CompiledNode<V> dictionaryRoot) {
+        this.root = dictionaryRoot;
         this.metadata = Objects.requireNonNull(metadata, "metadata");
         this.lookupTraversalDirection = metadata.traversalDirection();
         this.lowercasesLookupKeys = metadata.caseProcessingMode() == CaseProcessingMode.LOWERCASE_WITH_LOCALE_ROOT;
@@ -326,7 +350,7 @@ public final class FrequencyTrie<V> {
      * @param source original trie
      * @param mode   lookup policy for the new view
      */
-    private FrequencyTrie(final FrequencyTrie<V> source, final LookupMode mode) {
+    FrequencyTrie(final FrequencyTrie<V> source, final LookupMode mode) {
         this.root = source.root;
         this.metadata = source.metadata;
         this.lookupTraversalDirection = source.lookupTraversalDirection;
@@ -335,6 +359,16 @@ public final class FrequencyTrie<V> {
         this.emptyValues = source.emptyValues;
         this.lookupMode = mode;
         this.backwardLookup = source.backwardLookup;
+    }
+
+    /**
+     * Returns the maximum original key length covered by this trie's compilation.
+     *
+     * @return the bound in UTF-16 code units, or {@link Integer#MAX_VALUE} when
+     *         the trie declares no limit
+     */
+    public int maxInputLength() {
+        return Integer.MAX_VALUE;
     }
 
     /**
@@ -884,7 +918,7 @@ public final class FrequencyTrie<V> {
      * @param outputStream target output stream
      * @param valueCodec   codec used to write values
      * @throws NullPointerException if any argument is {@code null}
-     * @throws IOException          if writing fails
+     * @throws IOException          if writing fails or this is a Radixor v8 trie
      */
     public void writeTo(final OutputStream outputStream, final ValueStreamCodec<V> valueCodec) throws IOException {
         Objects.requireNonNull(outputStream, "outputStream");
@@ -1627,7 +1661,7 @@ public final class FrequencyTrie<V> {
      *
      * @param maxResults maximum result count
      */
-    private static void validateMaxResults(final int maxResults) {
+    /* default */ static void validateMaxResults(final int maxResults) {
         if (maxResults < 0) {
             throw new IllegalArgumentException("maxResults must be non-negative.");
         }

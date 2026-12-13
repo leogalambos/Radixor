@@ -1,0 +1,193 @@
+/*
+ * Copyright (C) 2026, Leo Galambos
+ * SPDX-License-Identifier: BSD-3-Clause
+ */
+package org.egothor.stemmer.internal.v8;
+
+import java.io.BufferedInputStream;
+import java.io.EOFException;
+import java.io.FilterInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.PushbackInputStream;
+import java.util.Objects;
+import java.util.zip.CRC32;
+import java.util.zip.CheckedInputStream;
+import java.util.zip.Inflater;
+import java.util.zip.InflaterInputStream;
+import java.util.zip.ZipException;
+
+final class SingleMemberGzipInputStream extends InflaterInputStream {
+
+    private static final int BUFFER_BYTES = 8192;
+    private static final long COMPRESSED_LIMIT = 64L << 20;
+    private static final long PAYLOAD_LIMIT = 128L << 20;
+    private static final int HEADER_CRC_FLAG = 2;
+    private static final int EXTRA_FLAG = 4;
+    private static final int NAME_FLAG = 8;
+    private static final int COMMENT_FLAG = 16;
+
+    private final PushbackInputStream source;
+    private final CRC32 payloadCrc = new CRC32();
+    private long remaining = PAYLOAD_LIMIT;
+    private boolean finished;
+    private boolean closed;
+
+    private SingleMemberGzipInputStream(final PushbackInputStream source) {
+        super(source, new Inflater(true), BUFFER_BYTES);
+        this.source = source;
+    }
+
+    static SingleMemberGzipInputStream open(final InputStream input) throws IOException {
+        final PushbackInputStream source = new PushbackInputStream(
+                new BufferedInputStream(new BoundedCompressedStream(input), BUFFER_BYTES), BUFFER_BYTES);
+        readHeader(source);
+        return new SingleMemberGzipInputStream(source);
+    }
+
+    private static void readHeader(final PushbackInputStream source) throws IOException {
+        final CRC32 checksum = new CRC32();
+        final CheckedInputStream header = new CheckedInputStream(source, checksum);
+        if (readByte(header) != 0x1f || readByte(header) != 0x8b || readByte(header) != 8) {
+            throw new ZipException("Radixor v8 file must contain one GZIP member using DEFLATE.");
+        }
+        final int flags = readByte(header);
+        if ((flags & 0xe0) != 0) {
+            throw new ZipException("Radixor v8 GZIP member has reserved header bits set.");
+        }
+        discard(header, 6);
+        if ((flags & EXTRA_FLAG) != 0) {
+            final int size = readByte(header) | (readByte(header) << 8);
+            discard(header, size);
+        }
+        if ((flags & NAME_FLAG) != 0) {
+            discardCString(header);
+        }
+        if ((flags & COMMENT_FLAG) != 0) {
+            discardCString(header);
+        }
+        if ((flags & HEADER_CRC_FLAG) != 0) {
+            final int expected = readByte(source) | (readByte(source) << 8);
+            if (expected != (int) (checksum.getValue() & 0xffff)) {
+                throw new ZipException("Radixor v8 GZIP header CRC mismatch.");
+            }
+        }
+    }
+
+    private static void discard(final InputStream input, final int count) throws IOException {
+        for (int index = 0; index < count; index++) {
+            readByte(input);
+        }
+    }
+
+    private static void discardCString(final InputStream input) throws IOException {
+        while (readByte(input) != 0) {
+            // The compressed byte budget also bounds optional header fields.
+        }
+    }
+
+    private static int readByte(final InputStream input) throws IOException {
+        final int value = input.read();
+        if (value < 0) {
+            throw new EOFException("Truncated Radixor v8 GZIP member.");
+        }
+        return value;
+    }
+
+    private static long littleEndianInt(final InputStream input) throws IOException {
+        return readByte(input) | (readByte(input) << 8) | (readByte(input) << 16) | ((long) readByte(input) << 24);
+    }
+
+    @Override
+    public int read(final byte[] target, final int offset, final int length) throws IOException {
+        Objects.checkFromIndexSize(offset, length, target.length);
+        if (this.closed) {
+            throw new IOException("Radixor v8 GZIP decoder is closed.");
+        }
+        if (length == 0) {
+            return 0;
+        }
+        if (this.finished) {
+            return -1;
+        }
+        final int request = (int) Math.min(length, Math.max(1L, this.remaining));
+        final int read = super.read(target, offset, request);
+        if (read < 0) {
+            validateTrailer();
+            this.finished = true;
+        } else {
+            if (read > this.remaining) {
+                throw new ZipException("Radixor v8 uncompressed payload exceeds 128 MiB.");
+            }
+            this.remaining -= read;
+            this.payloadCrc.update(target, offset, read);
+        }
+        return read;
+    }
+
+    private void validateTrailer() throws IOException {
+        if (!this.inf.finished()) {
+            throw new ZipException("Radixor v8 GZIP member ended before the DEFLATE stream finished.");
+        }
+        // The inflater may have read the trailer and subsequent bytes into its input buffer.
+        final int unread = this.inf.getRemaining();
+        this.source.unread(this.buf, this.len - unread, unread);
+        final long checksum = littleEndianInt(this.source);
+        final long size = littleEndianInt(this.source);
+        if (checksum != this.payloadCrc.getValue() || size != PAYLOAD_LIMIT - this.remaining) {
+            throw new ZipException("Radixor v8 GZIP trailer CRC or size mismatch.");
+        }
+        if (this.source.read() != -1) {
+            throw new ZipException("Trailing data after the Radixor v8 GZIP member.");
+        }
+    }
+
+    @Override
+    public void close() {
+        // This stream owns the inflater. The API caller owns the compressed input stream.
+        if (!this.closed) {
+            this.closed = true;
+            this.inf.end();
+        }
+    }
+
+    private static final class BoundedCompressedStream extends FilterInputStream {
+
+        private long remaining = COMPRESSED_LIMIT;
+
+        BoundedCompressedStream(final InputStream input) {
+            super(input);
+        }
+
+        @Override
+        public int read() throws IOException {
+            final int value = this.in.read();
+            if (value >= 0) {
+                if (this.remaining == 0) {
+                    throw limitExceeded();
+                }
+                this.remaining--;
+            }
+            return value;
+        }
+
+        @Override
+        public int read(final byte[] target, final int offset, final int length) throws IOException {
+            if (length == 0) {
+                return 0;
+            }
+            if (this.remaining == 0) {
+                return read();
+            }
+            final int count = this.in.read(target, offset, (int) Math.min(length, this.remaining));
+            if (count > 0) {
+                this.remaining -= count;
+            }
+            return count;
+        }
+
+        private static ZipException limitExceeded() {
+            return new ZipException("Radixor v8 compressed input exceeds 64 MiB.");
+        }
+    }
+}

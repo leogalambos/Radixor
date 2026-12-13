@@ -35,6 +35,8 @@ pluginManagement {
 
 rootProject.name = 'Radixor'
 
+include(':snowball:compiler')
+
 include(':models:standard')
 include(':models:extended')
 include(':models:filtered')

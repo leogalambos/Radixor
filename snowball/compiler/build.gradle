@@ -1,0 +1,73 @@
+plugins {
+    id 'application'
+}
+
+base {
+    archivesName = 'snowball-compiler'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+application {
+    applicationName = 'radixor-snowball'
+    mainClass = 'org.egothor.stemmer.snowball.compiler.SnowballCompiler'
+}
+
+dependencies {
+    implementation project(':')
+    testImplementation platform(libs.junit.bom)
+    testImplementation libs.junit.jupiter
+    testRuntimeOnly libs.junit.platform.launcher
+}
+
+tasks.named('jar', Jar) {
+    manifest.attributes('Implementation-Version': rootProject.version.toString())
+}
+
+tasks.named('processResources') {
+    from(rootProject.file('docs/benchmarks/data')) {
+        include 'snowball-v8-upstream.properties', 'snowball-v8-candidates.csv'
+        into 'snowball-published'
+    }
+}
+
+tasks.withType(Test).configureEach {
+    useJUnitPlatform()
+}
+
+def snowballDistributionArchives = files(
+        tasks.named('jar', Jar).flatMap { it.archiveFile },
+        tasks.named('distZip', Zip).flatMap { it.archiveFile },
+        configurations.runtimeClasspath)
+
+tasks.register('verifySnowballDistributionContents') {
+    group = 'verification'
+    description = 'Checks the compiler distribution and its runtime JARs for upstream Snowball inputs and output tries.'
+    inputs.files(snowballDistributionArchives)
+    doLast {
+        snowballDistributionArchives.files.each { File archive ->
+            if (!archive.isFile() || !(archive.name.endsWith('.jar') || archive.name.endsWith('.zip'))) {
+                throw new GradleException("Expected a Snowball distribution archive at ${archive}.")
+            }
+            new java.util.zip.ZipFile(archive).withCloseable { contents ->
+                contents.entries().each { entry ->
+                    final String path = entry.name
+                    if (path.endsWith('.sbl') || path.endsWith('.radixor-v8.gz')
+                            || (path ==~ /(?:.*\/)?voc\.txt(?:\.gz)?/)
+                            || path.contains('org/tartarus/snowball/')
+                            || path.contains('org/egothor/stemmer/benchmark/snowball/')
+                            || path.contains('libstemmer_java-')) {
+                        throw new GradleException("Unexpected Snowball material '${path}' in ${archive.name}.")
+                    }
+                }
+            }
+        }
+    }
+}
+
+tasks.named('check') {
+    dependsOn(tasks.named('verifySnowballDistributionContents'))
+}

@@ -56,6 +56,9 @@ import org.egothor.stemmer.trie.CompiledNode;
  * was produced using a reduction mode that merged semantically equivalent
  * subtrees, the recreated builder reflects that reduced compiled state rather
  * than the exact original unreduced insertion history.
+ *
+ * <p>The dictionary graph operations in this class require a dictionary trie.
+ * Compiled Radixor v8 tries support lookup through {@link FrequencyTrie}.
  */
 public final class FrequencyTrieBuilders {
 

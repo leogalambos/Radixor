@@ -2,9 +2,10 @@
 
 This page defines the persistence and interoperability boundary between
 editable lexical evidence and the compact runtime artifact. It covers the
-compiled version 7 stream and the runtime support matrix; the complete source
-row grammar belongs to [Dictionary Format](dictionary-format.md), and public
-model artifact ownership belongs to [Stemmer Models](stemmer-models.md).
+compiled version 7 stream, the deterministic Radixor v8 stream, and the runtime
+support matrix. The complete source row grammar belongs to
+[Dictionary Format](dictionary-format.md), and public model artifact
+ownership belongs to [Stemmer Models](stemmer-models.md).
 
 ## Format overview
 
@@ -12,6 +13,7 @@ model artifact ownership belongs to [Stemmer Models](stemmer-models.md).
 |---|---|---|---|---|---|
 | Text dictionary | `.tsv`, `.txt`, optionally `.gz` | Human-editable training data: stem followed by known forms | Read and compile | Read and compile | Not supported |
 | Compiled Radixor trie v7 | `.rxc` or `.radixor.gz` | GZip-framed, self-describing runtime trie | Read and write | Read and write | Read |
+| Compiled Radixor trie v8 | `.radixor-v8.gz` | Deterministic trie with optional rewrite filters | Read in Radixor core. Write with the Java Snowball grammar compiler | Read | Read |
 | Standard model package | model JAR or `radixor-models-standard` wheel | Published collection of prepared models and metadata | Model JARs | Shared Python data wheel | Same shared Python data wheel |
 
 Suffixes communicate intent; detection depends on the content. `.rxc` is the
@@ -76,8 +78,17 @@ flowchart TB
 The interoperability path is file-based: Java or Python (PyO3) compiles a text dictionary into a version 7 artifact, and Java, Python (PyO3), or Python-C loads that artifact. The runtimes do not share an in-memory object layout.
 
 The outer GZip bytes may differ between compressors without changing the model.
-Only v7 is promised across the Python runtimes; Java also owns migration and
-compatibility facilities for older project formats.
+Java also owns migration and compatibility facilities for older project formats.
+
+## Compiled Radixor version 8 trie
+
+The Java Snowball grammar compiler is one producer of Radixor v8 tries. Java uses
+`StemmerPatchTrieLoader.loadBinaryCompiled(path)` and both Python ports use
+`Stemmer(compiled=path)` for v7 and v8. The format uses shared
+character groups and records the maximum
+input length covered by the symbolic compilation. See
+[Build and compare a Snowball trie](snowball-tries.md) and the
+[v8 specification](radixor-v8-format.md).
 
 ## Extending a model
 

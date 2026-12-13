@@ -103,6 +103,22 @@ import org.mockito.MockedStatic;
 @SuppressWarnings("deprecation")
 final class StemmerPatchTrieLoaderTest {
 
+    @Test
+    @SuppressWarnings("deprecation") // The v7 fixture uses the existing textual-patch writer.
+    void loadsCompiledDictionaryForStemmingWithoutTheSnowballRuntime(@TempDir final Path directory)
+            throws IOException {
+        final Path dictionary = Files.writeString(directory.resolve("dictionary.tsv"), "run\trunning\n");
+        final Path compiled = directory.resolve("model");
+        StemmerPatchTrieBinaryIO.write(StemmerPatchTrieLoader.load(dictionary, true,
+                ReductionMode.MERGE_SUBTREES_WITH_EQUIVALENT_RANKED_GET_ALL_RESULTS), compiled);
+
+        final FrequencyTrie<CompiledPatchCommand> trie = StemmerPatchTrieLoader.loadBinaryCompiled(compiled);
+        assertEquals("run", trie.get("running").apply("running"));
+        assertNull(trie.get(""));
+        assertEquals(Integer.MAX_VALUE, trie.maxInputLength());
+        assertThrows(IOException.class, () -> StemmerPatchTrieLoader.loadBinaryCompiled(directory.resolve("missing")));
+    }
+
     /**
      * Temporary directory for filesystem-based tests.
      */

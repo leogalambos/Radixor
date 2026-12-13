@@ -103,7 +103,10 @@ public final class LoadBinaryExample {
 }
 ```
 
-The binary format is the native `FrequencyTrie` serialization wrapped in GZip compression. It includes persisted `TrieMetadata`, so lookup after loading uses the traversal, case-processing, diacritic-processing, and reduction settings captured when the trie was compiled.
+The dictionary trie format is the native `FrequencyTrie` serialization wrapped in GZip compression. It includes persisted `TrieMetadata`, so lookup after loading uses the traversal, case-processing, diacritic-processing, and reduction settings captured when the trie was compiled.
+
+[`StemmerPatchTrieLoader.loadBinaryCompiled(path)`](snowball-tries.md#load-and-stem)
+selects the reader from the Radixor v7 or v8 file header.
 
 ## Tune child lookup density when loading binaries
 

@@ -29,6 +29,7 @@
  * POSSIBILITY OF SUCH DAMAGE.
  ******************************************************************************/
 
+import org.gradle.api.artifacts.component.ProjectComponentIdentifier
 import org.gradle.plugins.ide.eclipse.model.SourceFolder
 
 import java.security.MessageDigest
@@ -79,8 +80,8 @@ def copySnowballSourcesWithPackageIsolation = { final File sourceDirectory, fina
 }
 
 def snowballEclipseClasspathAttributes = [
-        gradle_scope        : 'jmh',
-        gradle_used_by_scope: 'jmh',
+        gradle_scope        : 'snowballReference',
+        gradle_used_by_scope: 'snowballReference',
         test                : 'true'
 ]
 def isAbsoluteClasspathPath = { String path ->
@@ -138,6 +139,12 @@ tasks.register('extractSnowballJava', Copy) {
     into(snowballExtractDirectory)
 }
 
+def referenceAdapterPackage = 'org/egothor/stemmer/benchmark'
+def referenceAdapter = "${referenceAdapterPackage}/OfficialSnowballReference.java"
+def referenceAdapterSource = file("src/jmh/java/${referenceAdapter}")
+
+sourceSets.jmh.java.exclude(referenceAdapter)
+
 tasks.register('generateIsolatedSnowballSources') {
     group = 'build setup'
     description = 'Copies Snowball source to benchmark-only package-isolated package paths.'
@@ -145,6 +152,7 @@ tasks.register('generateIsolatedSnowballSources') {
     dependsOn(tasks.named('extractSnowballJava'))
 
     inputs.dir(snowballJavaSourceDirectory)
+    inputs.file(referenceAdapterSource)
     outputs.dir(snowballGeneratedSourceDirectory)
 
     doLast {
@@ -152,19 +160,59 @@ tasks.register('generateIsolatedSnowballSources') {
                 snowballJavaSourceDirectory.get().asFile,
                 snowballGeneratedSourceDirectory.get().asFile
         )
+        // Gradle and Eclipse use the same isolated source directory.
+        copy {
+            from(referenceAdapterSource)
+            into(snowballGeneratedSourceDirectory.map { it.dir(referenceAdapterPackage) })
+        }
     }
 }
 
 sourceSets {
-    jmh {
+    snowballReference {
+        compileClasspath += sourceSets.jmh.output
         java {
             srcDir(snowballGeneratedSourceDirectory)
         }
     }
 }
 
-tasks.named('compileJmhJava') {
+tasks.named('compileSnowballReferenceJava') {
     dependsOn(tasks.named('generateIsolatedSnowballSources'))
+}
+
+// Ordinary tests and the model-classpath verifier consume the base JMH artifact.
+// Only executable comparison entry points add the upstream Snowball classes.
+tasks.named('jmh') {
+    jmhClasspath.from(sourceSets.snowballReference.output)
+}
+
+tasks.named('stemmingQuality', JavaExec) {
+    classpath(sourceSets.snowballReference.output)
+}
+
+tasks.register('verifySnowballProjectBoundaries') {
+    group = 'verification'
+    description = 'Checks the core and compiler production classpath boundaries.'
+    doLast {
+        Map<String, Set<String>> expected = [
+                ':': [':'] as Set,
+                ':snowball:compiler': [':', ':snowball:compiler'] as Set
+        ]
+        expected.each { String projectPath, Set<String> allowed ->
+            Set<String> projects = project(projectPath).configurations.runtimeClasspath.incoming.resolutionResult
+                    .allComponents.collect { component -> component.id }
+                    .findAll { identifier -> identifier instanceof ProjectComponentIdentifier }
+                    .collect { ProjectComponentIdentifier identifier -> identifier.projectPath } as Set
+            if (projects != allowed) {
+                throw new GradleException("Unexpected production project dependencies for ${projectPath}: ${projects}")
+            }
+        }
+    }
+}
+
+tasks.named('check') {
+    dependsOn(tasks.named('verifySnowballProjectBoundaries'))
 }
 
 eclipse {
@@ -185,7 +233,7 @@ eclipse {
                 }
 
                 SourceFolder snowballEntry = new SourceFolder(generatedIsolatedSnowballPath, null)
-                snowballEntry.output = 'bin/jmh'
+                snowballEntry.output = 'bin/snowballReference'
                 snowballEclipseClasspathAttributes.each { String name, String value ->
                     snowballEntry.entryAttributes[name] = value
                 }

@@ -34,8 +34,8 @@
 Drop-in replacement for ``radixor`` with identical public interface.
 The underlying trie engine is a pure CPython C extension instead of Rust/PyO3.
 
-Only pre-compiled ``.rxc`` trie files are supported.
-Use ``radixor.compile()`` to compile a TSV dictionary.
+Stemmer loads compiled v7 dictionary tries and v8 tries.
+The Java compiler creates v8 tries.
 """
 
 from __future__ import annotations
@@ -47,10 +47,14 @@ import importlib.metadata as metadata
 import json
 import re
 from contextlib import contextmanager
+from os import PathLike, fspath
 from pathlib import Path
 from typing import Any, Iterable, Iterator, Optional, overload
 
 from radixor_c._radixor_c import StemmerCore
+from radixor_c._trie_v8 import (
+    CompiledTrieV8, TrieV8Metadata, _load_if_v8, _TrieV8StemmerCore,
+)
 
 _PYSTEMMER_MODEL_MAP: tuple[tuple[str, bool, tuple[str, ...], tuple[str, ...]], ...] = (
     ("ar-default", True, ("arabic", "ar", "ara"), ()),
@@ -233,6 +237,8 @@ class Stemmer:
     ``"first"`` (legacy/general rule), ``"last"`` (most-specific rule), or
     ``"all"`` (all applicable candidates from :meth:`stem_all`). The policy is
     fixed for the lifetime of this immutable stemmer instance.
+    Explicit paths select the reader from the file header. A v8 trie
+    uses the grammar's normalization and produces one deterministic stem.
     """
 
     def __init__(
@@ -240,8 +246,8 @@ class Stemmer:
         language: Optional[str] = None,
         maxCacheSize: Optional[int] = None,
         *,
-        path: Optional[str] = None,
-        compiled: Optional[str] = None,
+        path: Optional[str | PathLike[str]] = None,
+        compiled: Optional[str | PathLike[str]] = None,
         backward: Optional[bool] = None,
         store_original: bool = True,
         lowercase: bool = True,
@@ -259,7 +265,7 @@ class Stemmer:
             raise ValueError("cache_size must be non-negative")
 
         if source is not None:
-            model_path = source
+            model_path = fspath(source)
             is_backward = True if backward is None else backward
             model_id_val = None
         elif language is not None:
@@ -285,9 +291,14 @@ class Stemmer:
         self._cache_size = cache_size
         self._source_path = model_path
         self._model_id = model_id_val
+        self._trie_v8 = _load_if_v8(model_path) if model_path is not None else None
+        if self._trie_v8 is not None and lookup not in ("first", "last", "all"):
+            raise ValueError(f"invalid lookup mode {lookup!r}; expected 'first', 'last', or 'all'")
         self._core = self._create_core(cache_size)
 
-    def _create_core(self, cache_size: int) -> StemmerCore:
+    def _create_core(self, cache_size: int) -> StemmerCore | _TrieV8StemmerCore:
+        if self._trie_v8 is not None:
+            return _TrieV8StemmerCore(self._trie_v8, cache_size)
         if self._source_path is not None:
             return StemmerCore(
                 self._source_path,
@@ -351,4 +362,7 @@ class Stemmer:
         return self._core.stem_all_batch(words)
 
 
-__all__ = ["Stemmer", "StemmerCore", "algorithms", "version"]
+__all__ = [
+    "CompiledTrieV8", "TrieV8Metadata", "Stemmer", "StemmerCore",
+    "algorithms", "version",
+]

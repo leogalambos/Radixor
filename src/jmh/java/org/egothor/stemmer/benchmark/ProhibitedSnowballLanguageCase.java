@@ -32,10 +32,7 @@ package org.egothor.stemmer.benchmark;
 
 import java.util.Objects;
 import java.util.Optional;
-import java.util.function.Supplier;
-
-import org.egothor.stemmer.benchmark.snowball.SnowballStemmer;
-import org.egothor.stemmer.benchmark.snowball.ext.basqueStemmer;
+import java.util.function.UnaryOperator;
 
 /**
  * Exact official Snowball mappings for documentation-only prohibited models.
@@ -49,24 +46,24 @@ public enum ProhibitedSnowballLanguageCase {
 
     /** Official Basque Snowball over the privately retained Basque dictionary. */
     BASQUE("eus-default", "EUS", "Basque — UniMorph", "Basque",
-            "SNOWBALL_BASQUE_DIRECT", basqueStemmer::new);
+            "SNOWBALL_BASQUE_DIRECT", "basque");
 
     private final String modelId;
     private final String language;
     private final String modelDisplayName;
     private final String displayLanguage;
     private final String candidate;
-    private final Supplier<SnowballStemmer> factory;
+    private final String algorithm;
 
     ProhibitedSnowballLanguageCase(final String modelId, final String language,
             final String modelDisplayName, final String displayLanguage, final String candidate,
-            final Supplier<SnowballStemmer> factory) {
+            final String algorithm) {
         this.modelId = modelId;
         this.language = language;
         this.modelDisplayName = modelDisplayName;
         this.displayLanguage = displayLanguage;
         this.candidate = candidate;
-        this.factory = factory;
+        this.algorithm = algorithm;
     }
 
     /** @return exact prohibited model identifier */
@@ -94,9 +91,9 @@ public enum ProhibitedSnowballLanguageCase {
         return this.candidate;
     }
 
-    /** @return a fresh mutable Snowball stemmer */
-    public SnowballStemmer createStemmer() {
-        return this.factory.get();
+    /** @return a fresh thread-confined Snowball stemmer function */
+    public UnaryOperator<String> createStemmer() {
+        return new SnowballStemmerAdapter(this.algorithm)::stem;
     }
 
     /**

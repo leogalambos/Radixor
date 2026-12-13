@@ -1,0 +1,254 @@
+/*******************************************************************************
+ * Copyright (C) 2026, Leo Galambos
+ * All rights reserved.
+ *
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions are met:
+ *
+ * 1. Redistributions of source code must retain the above copyright notice,
+ *    this list of conditions and the following disclaimer.
+ *
+ * 2. Redistributions in binary form must reproduce the above copyright notice,
+ *    this list of conditions and the following disclaimer in the documentation
+ *    and/or other materials provided with the distribution.
+ *
+ * 3. Neither the name of the copyright holder nor the names of its contributors
+ *    may be used to endorse or promote products derived from this software
+ *    without specific prior written permission.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+ * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+ * IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ * ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE
+ * LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+ * CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+ * SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+ * INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+ * CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ * ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+ * POSSIBILITY OF SUCH DAMAGE.
+ ******************************************************************************/
+import org.gradle.api.attributes.Usage
+
+def release = new Properties()
+file('docs/benchmarks/data/snowball-v8-upstream.properties').withInputStream { stream -> release.load(stream) }
+def languages = file('docs/benchmarks/data/snowball-v8-candidates.csv').readLines('UTF-8')
+        .drop(1).collectEntries { line ->
+    String[] row = line.split(',', -1)
+    [(row[0]): [grammarSha: row[2], comparable: row[6] != 'candidate-no-official-java-reference']]
+}
+def vocabularies = file('docs/benchmarks/data/snowball-v8-vocabulary.sha256').readLines('UTF-8').collectEntries { line ->
+    String[] row = line.split('  ', 2)
+    [(row[1].split('/')[0]): [path: row[1], sha: row[0]]]
+}
+def language = providers.gradleProperty('snowballLanguage').orElse('czech')
+def localSource = providers.gradleProperty('snowballSource')
+def sourceArchive = providers.gradleProperty('snowballSourceArchive')
+def javaArchive = providers.gradleProperty('snowballJavaArchive')
+def vocabulary = providers.gradleProperty('snowballVocabulary')
+def comparisonRoot = layout.buildDirectory.dir('snowball/comparison')
+def trie = comparisonRoot.flatMap { directory ->
+    language.map { id -> directory.file(id ==~ /[a-z][a-z_]*/ ? "${id}.radixor-v8.gz" : 'invalid-language') }
+}
+def referenceClasses = comparisonRoot.map { it.dir('official-java-classes') }
+def benchmarkClasses = comparisonRoot.map { it.dir('benchmarks') }
+def testClasses = comparisonRoot.map { it.dir('benchmark-tests') }
+def generatedClasses = comparisonRoot.map { it.dir('generated-classes') }
+def generatedSources = comparisonRoot.map { it.dir('generated-java') }
+def generatedResources = comparisonRoot.map { it.dir('generated-resources') }
+
+configurations {
+    snowballV8Tool {
+        canBeConsumed = false
+        attributes.attribute(Usage.USAGE_ATTRIBUTE, objects.named(Usage, Usage.JAVA_RUNTIME))
+    }
+    snowballV8Junit {
+        canBeConsumed = false
+        attributes.attribute(Usage.USAGE_ATTRIBUTE, objects.named(Usage, Usage.JAVA_RUNTIME))
+    }
+}
+
+dependencies {
+    snowballV8Tool project(':snowball:compiler')
+    snowballV8Junit platform(libs.junit.bom)
+    snowballV8Junit libs.junit.jupiter
+    snowballV8Junit libs.junit.platform.launcher
+    snowballV8Junit 'org.apiguardian:apiguardian-api:1.1.2'
+}
+
+def checkedLanguage = {
+    final String id = language.get()
+    if (!languages.containsKey(id) || !languages[id].comparable) {
+        throw new GradleException("No published Java Snowball comparison is available for '${id}'.")
+    }
+    id
+}
+
+tasks.register('compileSnowballComparisonTrie', JavaExec) {
+    group = 'verification'
+    description = 'Compiles a pinned published grammar for the dedicated v8 comparison.'
+    classpath = configurations.snowballV8Tool
+    mainClass = 'org.egothor.stemmer.snowball.compiler.SnowballCompiler'
+    inputs.property('language', language)
+    inputs.property('source', localSource.orElse(''))
+    inputs.property('sourceArchive', sourceArchive.orElse(''))
+    inputs.files(provider {
+        if (localSource.isPresent()) {
+            final File source = file(localSource.get())
+            return [source.isDirectory() ? new File(source, "algorithms/${checkedLanguage()}.sbl") : source]
+        }
+        sourceArchive.isPresent() ? [file(sourceArchive.get())] : []
+    })
+    outputs.file(trie)
+    doFirst {
+        final String id = checkedLanguage()
+        if (localSource.isPresent() && sourceArchive.isPresent()) {
+            throw new GradleException('Supply only one of -PsnowballSource and -PsnowballSourceArchive.')
+        }
+        if (gradle.startParameter.offline && !localSource.isPresent() && !sourceArchive.isPresent()) {
+            throw new GradleException('Offline comparison requires -PsnowballSource or -PsnowballSourceArchive.')
+        }
+        final List<String> options = ['compile-published', '--language', id,
+                '--output', trie.get().asFile.absolutePath, '--overwrite']
+        if (localSource.isPresent()) {
+            options.addAll(['--source', file(localSource.get()).absolutePath])
+        }
+        if (sourceArchive.isPresent()) {
+            options.addAll(['--archive', file(sourceArchive.get()).absolutePath])
+        }
+        setArgs(options)
+    }
+}
+
+tasks.register('prepareSnowballV8JavaReference', JavaExec) {
+    group = 'verification'
+    description = 'Prepares the pinned official Snowball 3.2.1 classes for local comparison.'
+    classpath = configurations.snowballV8Tool
+    mainClass = 'org.egothor.stemmer.snowball.compiler.SnowballCompiler'
+    inputs.property('javaArchive', javaArchive.orElse(''))
+    inputs.files(provider { javaArchive.isPresent() ? [file(javaArchive.get())] : [] })
+    outputs.dir(referenceClasses)
+    doFirst {
+        if (gradle.startParameter.offline && !javaArchive.isPresent()) {
+            throw new GradleException('Offline comparison requires -PsnowballJavaArchive.')
+        }
+        final List<String> options = ['prepare-java-reference', '--output', referenceClasses.get().asFile.absolutePath]
+        if (javaArchive.isPresent()) {
+            options.addAll(['--archive', file(javaArchive.get()).absolutePath])
+        }
+        setArgs(options)
+    }
+}
+
+// These comparisons need pinned upstream classes and data supplied by the opt-in tasks.
+def comparisonPackage = 'org/egothor/stemmer/benchmark/v8/**/*.java'
+sourceSets.jmh.java.exclude(comparisonPackage)
+sourceSets.test.java.exclude(comparisonPackage)
+
+def radixorJar = tasks.named('jar', Jar).flatMap { it.archiveFile }
+def comparisonClasspath = files(configurations.jmh, radixorJar, referenceClasses)
+tasks.register('compileSnowballV8Benchmark', JavaCompile) {
+    dependsOn('prepareSnowballV8JavaReference')
+    source = fileTree('src/jmh/java') { include comparisonPackage }
+    classpath = comparisonClasspath
+    destinationDirectory = benchmarkClasses
+    options.encoding = 'UTF-8'
+    options.release = 21
+}
+
+tasks.register('generateSnowballV8JmhSources', JavaExec) {
+    dependsOn('compileSnowballV8Benchmark')
+    classpath = files(comparisonClasspath, benchmarkClasses)
+    mainClass = 'org.openjdk.jmh.generators.bytecode.JmhBytecodeGenerator'
+    outputs.dirs(generatedSources, generatedResources)
+    doFirst {
+        setArgs([benchmarkClasses.get().asFile.absolutePath, generatedSources.get().asFile.absolutePath,
+                generatedResources.get().asFile.absolutePath, 'reflection'])
+    }
+}
+
+tasks.register('compileSnowballV8JmhSources', JavaCompile) {
+    dependsOn('generateSnowballV8JmhSources')
+    source = generatedSources.map { it.asFileTree }
+    classpath = files(comparisonClasspath, benchmarkClasses)
+    destinationDirectory = generatedClasses
+    options.encoding = 'UTF-8'
+    options.release = 21
+}
+
+def comparisonInputs = {
+    final String id = checkedLanguage()
+    if (!vocabulary.isPresent()) {
+        throw new GradleException("Supply -PsnowballVocabulary pointing to pinned ${vocabularies[id].path}.")
+    }
+    [id, trie.get().asFile.absolutePath, file(vocabulary.get()).absolutePath,
+            vocabularies[id].sha, languages[id].grammarSha, release.getProperty('revision')]
+}
+
+tasks.register('prepareSnowballComparison', JavaExec) {
+    group = 'verification'
+    description = 'Runs differential verification against official Java Snowball 3.2.1 before timing.'
+    dependsOn('compileSnowballComparisonTrie', 'compileSnowballV8Benchmark')
+    classpath = files(comparisonClasspath, benchmarkClasses)
+    mainClass = 'org.egothor.stemmer.benchmark.v8.SnowballV8Benchmark'
+    doFirst {
+        setArgs(comparisonInputs())
+    }
+}
+
+tasks.register('compileSnowballV8BenchmarkTests', JavaCompile) {
+    dependsOn('compileSnowballV8Benchmark')
+    source = fileTree('src/test/java') { include comparisonPackage }
+    classpath = files(comparisonClasspath, benchmarkClasses, configurations.snowballV8Junit)
+    destinationDirectory = testClasses
+    options.encoding = 'UTF-8'
+    options.release = 21
+}
+
+tasks.register('testSnowballV8Benchmark', Test) {
+    group = 'verification'
+    description = 'Tests the comparator against the explicitly supplied pinned Snowball release and vocabulary.'
+    dependsOn('compileSnowballComparisonTrie', 'compileSnowballV8BenchmarkTests')
+    classpath = files(comparisonClasspath, benchmarkClasses, testClasses, configurations.snowballV8Junit)
+    testClassesDirs = files(testClasses)
+    inputs.property('language', language)
+    inputs.file(trie)
+    inputs.files(provider { vocabulary.isPresent() ? [file(vocabulary.get())] : [] })
+    // The isolated comparison tests use JUnit and real inputs, without Mockito instrumentation.
+    jvmArgumentProviders.clear()
+    useJUnitPlatform()
+    doFirst {
+        final List<String> inputs = comparisonInputs()
+        final List<String> names = ['Language', 'Trie', 'Vocabulary', 'VocabularySha', 'GrammarSha', 'Revision']
+        for (int index = 0; index < names.size(); index++) {
+            systemProperty("snowballTest${names[index]}", inputs[index])
+        }
+    }
+}
+
+tasks.register('snowballV8Jmh', JavaExec) {
+    group = 'verification'
+    description = 'Measures v8 and official Java Snowball on the same differentially verified words.'
+    dependsOn('prepareSnowballComparison', 'compileSnowballV8JmhSources')
+    classpath = files(comparisonClasspath, benchmarkClasses, generatedClasses, generatedResources)
+    mainClass = 'org.openjdk.jmh.Main'
+    doFirst {
+        final List<String> inputs = comparisonInputs()
+        final List<String> names = ['language', 'triePath', 'vocabularyPath', 'vocabularySha256',
+                'grammarSha256', 'sourceRevision']
+        final File report = comparisonRoot.get().file("jmh-${inputs[0]}.json").asFile
+        final String forks = providers.gradleProperty('snowballBenchmarkForks').getOrElse('5')
+        if (!(forks ==~ /[1-9][0-9]*/)) {
+            throw new GradleException('snowballBenchmarkForks must be a positive number of separate JVM forks.')
+        }
+        final List<String> options = ['.*SnowballV8Benchmark.*', '-f', forks,
+                '-wi', providers.gradleProperty('snowballBenchmarkWarmupIterations').getOrElse('3'),
+                '-i', providers.gradleProperty('snowballBenchmarkMeasurementIterations').getOrElse('5'),
+                '-foe', 'true', '-prof', 'gc', '-rf', 'json', '-rff', report.absolutePath]
+        for (int index = 0; index < names.size(); index++) {
+            options.addAll(['-p', "${names[index]}=${inputs[index]}".toString()])
+        }
+        systemProperty('java.io.tmpdir', temporaryDir.absolutePath)
+        setArgs(options)
+    }
+}
